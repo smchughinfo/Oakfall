@@ -112,3 +112,7 @@ and `tools/card-check-review-state.json`, not just this file.
   safe tile with the game's own `BaseCreature.PushbackSync` (movement type Move) instead of
   `Teleport`, falling back to the teleport if the pushback throws or returns false.
   Confirmed live on a King's Guard and on a Bane.
+- [x] **Feast of Ruin (WYL06) (2026-12-26):** now "+2 Health for each adjacent Bane." (was
+  "+1 Health for each nearby Bane.", which in fact counted every Bane on the map). Done in the
+  plugin's `FeastOfRuin*` patches; Syphon is unchanged. Confirmed live: one adjacent Bane
+  healed 2, distant Banes healed 0. Two or more adjacent Banes not tested live.

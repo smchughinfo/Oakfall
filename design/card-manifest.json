@@ -509,7 +509,7 @@
     },
     "duration": null,
     "mechanic": "GrantHealthForEachBane",
-    "mechanicNote": "+1 Health for each nearby Bane.",
+    "mechanicNote": "+2 Health for each adjacent Bane.",
     "targetText": "Play to Hero",
     "flavorText": "Where Banes gather, the wise flee. The hungry stay.",
     "flavorTextAuthor": "~ Creed of the Blighted",

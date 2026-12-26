@@ -212,8 +212,8 @@
       "effectType": "GrantHealthForEachBane",
       "targetType": "Creature",
       "targetScope": "Self",
-      "amount": "+1",
-      "description": "+1 Health for each nearby Bane.",
+      "amount": "+2",
+      "description": "+2 Health for each adjacent Bane.",
       "flavorText": "Where Banes gather, the wise flee. The hungry stay.",
       "flavorTextAuthor": "~ Creed of the Blighted",
       "targetText": "Play to Hero"

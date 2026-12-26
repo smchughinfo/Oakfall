@@ -475,6 +475,57 @@ namespace ArmelloCustomCards
     }
 #endif
 
+    // Feast of Ruin (WYL06): "+2 Health for each adjacent Bane."
+    // The card uses the base game's GrantHealthForEachBane (as Syphon does). From its
+    // disassembly (2026-12-26): it copies ALL Banes, removes those its filter returns TRUE
+    // for (the filter is "is dead"), then heals 1 per remaining Bane. It does not read
+    // CardsToLose. So while WYL06 resolves we (1) also remove non-adjacent Banes from that
+    // copy and (2) double the Health it grants. Syphon is unchanged.
+    [HarmonyPatch(typeof(ConsumableCardEffects), "GrantHealthForEachBane")]
+    public static class FeastOfRuinScopePatch
+    {
+        public const int HealthPerBane = 2;
+        public static BaseCreature? Caster; // non-null only while Feast of Ruin resolves
+
+        static void Prefix(PlayedCardData playedCardData)
+        {
+            Caster = playedCardData?.Card?.AssetIdString == "WYL06" ? playedCardData.SourceBaseCreature : null;
+        }
+
+        static void Finalizer()
+        {
+            Caster = null;
+        }
+    }
+
+    [HarmonyPatch(typeof(ConsumableCardEffects.__c), "_GrantHealthForEachBane_b__48_0")]
+    public static class FeastOfRuinAdjacentBanePatch
+    {
+        // __result == true means "leave this Bane out".
+        static void Postfix(Bane __0, ref bool __result)
+        {
+            var caster = FeastOfRuinScopePatch.Caster;
+            if (caster == null || __0 == null) return;
+
+            int distance = Pos.HexDistance(caster._mapPos, __0._mapPos);
+            __result = __result || distance != 1;
+            Plugin.Instance?.Log.LogInfo($"ArmelloCustomCards: FEAST OF RUIN - Bane at {__0._mapPos}, caster at {caster._mapPos}, distance={distance}, counted={!__result}");
+        }
+    }
+
+    [HarmonyPatch(typeof(BaseCreatureStats), "ChangeStatRelative")]
+    public static class FeastOfRuinHealthPatch
+    {
+        static void Prefix(CreatureStatsType __0, ref int __1)
+        {
+            if (FeastOfRuinScopePatch.Caster == null || __0 != CreatureStatsType.Health) return;
+
+            FeastOfRuinScopePatch.Caster = null; // the card's one heal; nothing after it is ours
+            Plugin.Instance?.Log.LogInfo($"ArmelloCustomCards: FEAST OF RUIN - {__1} adjacent Bane(s), healing {__1 * FeastOfRuinScopePatch.HealthPerBane}");
+            __1 *= FeastOfRuinScopePatch.HealthPerBane;
+        }
+    }
+
     // Cry of the Banes (WYL11): "-2 Action Points on target Hero's next turn,
     // or +2 if the target is Corrupted (Rot >= 5)". The engine has no
     // Rot-conditional effect, so this patch only decides the AMOUNT: it sets
