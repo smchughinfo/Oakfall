@@ -269,10 +269,14 @@ $btnInstall.add_Click({
 })
 $btnToggle.add_Click({
     $st = Get-State
+    $warn = "Make sure Armello is NOT running. Changing game files while it runs could make the game unstable."
     if ($st.enabled) {
-        $go = [System.Windows.Forms.MessageBox]::Show("Turn Oakfall OFF?`n`nYour original game files are put back (instant, nothing is deleted). Saved games that contain Oakfall cards may not load until you turn it back ON.", "Oakfall", "YesNo", "Question")
+        $go = [System.Windows.Forms.MessageBox]::Show("Turn Oakfall OFF?`n`n$warn`n`nYour original game files are put back (instant, nothing is deleted). Saved games that contain Oakfall cards may not load until you turn it back ON.`n`nIs Armello closed, and do you want to continue?", "Oakfall", "YesNo", "Warning")
         if ($go -eq "Yes") { [void](Run-Installer @("-Disable") "Turning Oakfall OFF...") }
-    } else { [void](Run-Installer @("-Enable") "Turning Oakfall ON...") }
+    } else {
+        $go = [System.Windows.Forms.MessageBox]::Show("Turn Oakfall ON?`n`n$warn`n`nIs Armello closed, and do you want to continue?", "Oakfall", "YesNo", "Warning")
+        if ($go -eq "Yes") { [void](Run-Installer @("-Enable") "Turning Oakfall ON...") }
+    }
 })
 $btnUninstall.add_Click({
     $go = [System.Windows.Forms.MessageBox]::Show("Uninstall Oakfall?`n`nThis puts your original game files back and removes everything Oakfall added (cards, art, plugin, and BepInEx if Oakfall installed it).`n`nTip: afterwards, if you also want Armello itself gone, uninstall it in Steam and delete any folder Steam leaves behind.", "Oakfall", "YesNo", "Warning")

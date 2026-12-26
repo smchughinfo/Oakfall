@@ -169,6 +169,14 @@ if ($Status) {
 }
 
 # ---------------------------------------------------------------- Disable / Enable
+function Confirm-GameClosed($action) {
+    if (-not $Yes) {
+        Warn "Make sure Armello is NOT running. Changing game files while it runs could make the game unstable."
+        $a = Read-Host "Is Armello closed, and do you want to turn Oakfall $action? (y/N)"
+        if ($a -notmatch '^[yY]') { Say "Cancelled."; exit 0 }
+    }
+    Assert-GameClosed   # it may have been started while the question was on screen
+}
 function Swap-Files($fromDir, $toDir) {
     # Same-volume renames: instant. Each patched file currently in the game is moved to
     # $toDir and the copy waiting in $fromDir takes its place.
@@ -190,6 +198,7 @@ if ($Disable -or $Enable -or $Uninstall) {
 
 if ($Disable) {
     if (-not $s.enabled) { Say "Oakfall is already OFF."; exit 0 }
+    Confirm-GameClosed "OFF"
     Step "Turning Oakfall OFF"
     Swap-Files $OrigDir $ModDir
     Set-IniValue $DoorIni "enabled" "false"
@@ -199,6 +208,7 @@ if ($Disable) {
 }
 if ($Enable) {
     if ($s.enabled) { Say "Oakfall is already ON."; exit 0 }
+    Confirm-GameClosed "ON"
     Step "Turning Oakfall ON"
     Swap-Files $ModDir $OrigDir
     Set-IniValue $DoorIni "enabled" "true"
