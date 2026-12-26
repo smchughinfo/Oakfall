@@ -415,7 +415,7 @@
       "name": "Tangleroot Snare",
       "type": "Trickery",
       "movement": "The Wyld Wakes",
-      "deckCount": 4,
+      "deckCount": 3,
       "cost": {
         "type": "Cost",
         "stat": "Gold",

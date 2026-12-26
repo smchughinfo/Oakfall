@@ -116,3 +116,4 @@ and `tools/card-check-review-state.json`, not just this file.
   "+1 Health for each nearby Bane.", which in fact counted every Bane on the map). Done in the
   plugin's `FeastOfRuin*` patches; Syphon is unchanged. Confirmed live: one adjacent Bane
   healed 2, distant Banes healed 0. Two or more adjacent Banes not tested live.
+- [x] **Rootpull (WYL12) (2026-12-26):** deck count 4 -> 3. Feast of Ruin stays at 3.

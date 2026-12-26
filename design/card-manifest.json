@@ -516,7 +516,7 @@
     "image": "cards/feast-of-ruin.jpg",
     "source": "ours",
     "Fight": 0,
-    "Health": 1,
+    "Health": 2,
     "Body": 0,
     "Wits": 0,
     "Spirit": 0,
@@ -533,7 +533,7 @@
         "id": "MAG06"
       }
     ],
-    "notes": "CRITICAL BUG FOUND AND FIXED 2026-11-26: live CardsToLose was 0 - per the original audit's decompiled finding (GrantHealthForEachBane reads its per-Bane rate from CardsToLose, not InstantStatsChangeAmount, confirmed via real MAG06 Syphon), this meant the card granted ZERO Health per Bane regardless of how many were nearby - a complete no-op, despite the audit having marked this mechanism 'RESOLVED' (that audit only confirmed the MECHANISM conceptually, never checked our own live card actually had the field set). Fixed live via existing setcardstolose command: CardsToLose 0 -> 1. Functionally confirmed: healed correctly with 1 nearby Bane. Not independently tested with 2+ Banes simultaneously, but the decompiled handler is a generic dynamic Bane-counting loop (same code real MAG06 relies on) with no special-casing for count=1, so this is considered confirmed by extension rather than requiring a live multi-Bane setup. Design: compared to real MAG06 Syphon (Magic/6, +2 Rot penalty AND +1 Health/Bane, deckCount 1) - ours is Magic/2, no downside, deckCount 3, same per-Bane rate. Notably cheaper/more available than the real analog with no corresponding drawback - Sean did not flag concern when this was raised, accepted as-is (situational/variable power depending on board state likely justifies the lower floor cost).",
+    "notes": "CRITICAL BUG FOUND AND FIXED 2026-11-26: live CardsToLose was 0 - per the original audit's decompiled finding (GrantHealthForEachBane reads its per-Bane rate from CardsToLose, not InstantStatsChangeAmount, confirmed via real MAG06 Syphon), this meant the card granted ZERO Health per Bane regardless of how many were nearby - a complete no-op, despite the audit having marked this mechanism 'RESOLVED' (that audit only confirmed the MECHANISM conceptually, never checked our own live card actually had the field set). Fixed live via existing setcardstolose command: CardsToLose 0 -> 1. Functionally confirmed: healed correctly with 1 nearby Bane. Not independently tested with 2+ Banes simultaneously, but the decompiled handler is a generic dynamic Bane-counting loop (same code real MAG06 relies on) with no special-casing for count=1, so this is considered confirmed by extension rather than requiring a live multi-Bane setup. Design: compared to real MAG06 Syphon (Magic/6, +2 Rot penalty AND +1 Health/Bane, deckCount 1) - ours is Magic/2, no downside, deckCount 3, same per-Bane rate. Notably cheaper/more available than the real analog with no corresponding drawback - Sean did not flag concern when this was raised, accepted as-is (situational/variable power depending on board state likely justifies the lower floor cost). 2026-12-26: now +2 Health per ADJACENT Bane via the plugin's FeastOfRuin* patches. The game's handler heals 1 per living Bane anywhere on the map and does not read CardsToLose, so the CardsToLose explanation above is wrong. Deck count reviewed, kept at 3 so expansion cards get drawn.",
     "delta": {
       "changes": {},
       "reason": "No value/design change - compared to real MAG06 Syphon (Magic/6, +2 Rot penalty AND +1 Health/Bane, deckCount 1); ours is Magic/2, no downside, deckCount 3, same per-Bane rate. Notably cheaper/more available than the real analog with no corresponding drawback, but not flagged as a concern - situational/variable power (depends entirely on board state, nearby Banes) likely justifies the lower floor cost. REAL BUG FOUND AND FIXED 2026-11-26 (this is the actual substance of this delta entry): live CardsToLose was 0, meaning the card granted ZERO Health per Bane regardless of proximity - a complete no-op. The original full-audit (project-armello-custom-effects memory) had decompiled GrantHealthForEachBane and confirmed it reads its per-Bane rate from CardsToLose (not InstantStatsChangeAmount, which is 0 in every real example too) rather than CardsToLose being unused - but that audit only verified the MECHANISM conceptually against real MAG06, it never actually checked that OUR OWN live card had the field populated. It didn't. Fixed via setcardstolose (already existed, built for an earlier card).",
@@ -1105,7 +1105,7 @@
     "id": "rootpull",
     "name": "Rootpull",
     "type": "Trickery",
-    "deckCount": 4,
+    "deckCount": 3,
     "cost": {
       "type": "Cost",
       "stat": "Gold",
@@ -1136,7 +1136,7 @@
     "RefillActionPoints": 0,
     "status": "not-reviewed",
     "similarCards": [],
-    "notes": "",
+    "notes": " 2026-12-26: deck count 4 -> 3 (4 copies of an Action Point penalty was too many; still 3 so expansion cards get drawn).",
     "delta": null
   },
   {

@@ -10,7 +10,7 @@ I re-ran every precedent table excluding all `WYL`-prefixed files, then went fur
 
 | Card | v1 said | v2 says |
 |---|---|---|
-| Feast of Ruin | "same failure pattern as Barkward, high concern" | **Resolved.** Real per-Bane multiplier lives in `CardsToLose`, not `InstantStatsChangeAmount`. Confirmed via decompiled logic + exact text match on real precedent. |
+| Feast of Ruin | "same failure pattern as Barkward, high concern" | **Resolved.** **Corrected 2026-12-26:** the game heals 1 per living Bane anywhere on the map and reads neither field; Oakfall's plugin makes it 2 per adjacent Bane (see below). |
 | Deepwood Reverie | "AnySpell category, zero precedent, worth a live test" | **Resolved, low risk.** `AnySpell` is a real, named enum value (`RandomGrantedCardCategory.AnySpell = 5`), and the code that resolves it builds its card pool generically for every enum value at startup. Not hardcoded, just never exercised by a real card. |
 | Wyldwind Passage | "exact real match" | **Downgraded.** The only real match for "nearest + Forest" was `WYL05` — our own card. Real precedent only shows nearest+Mountain and furthest+Dungeon. Same risk tier as Mirefall/Roots Remember now — see below for why that's low-risk anyway. |
 | Whispers of the Worm | "exact match, count 2" | **Downgraded slightly.** Real precedent (`MAG17`) only shows count=1; count=2's only match was our own `WYL07`. Amount-only gap, same low-risk tier as Offering Bowl. |
@@ -28,7 +28,7 @@ Brother Fennick, The Stonesinger, Warden of the Treeline, Creedspeaker of the Bl
 Grandmother Vole, The Charm-Seller (`ITM10`), Bramble Mail, Blightbrand, Wormbone Dirk (`ITM16`), Wyldsap Draught (`CON01`, exact +2 Health), Stonesung Draught (`CON06`), Lantern of the Old Roads (`ITM01`), Rootwoven Charm, Wyldheart Talisman, Fallen Oak Aegis (`MAG23`), Circlet of the New Canopy, Sprig of the First Forest.
 
 **Resolved via code-level analysis this pass:**
-- **Feast of Ruin** — build with the per-Bane amount in `CardsToLose`, not `InstantStatsChangeAmount`. Confirmed via decompiled `ConsumableCardEffects.GrantHealthForEachBane`: it dynamically counts real Banes on the board (`_game.Banes`, filtered to nearby) and drives the stat change off that count — this is a genuinely scaling effect, not a fixed number. Real precedent `MAG06` has `CardsToLose: 1` matching its own "gain 1 Health for every Bane" text exactly.
+- **Feast of Ruin** — **Corrected 2026-12-26** (an earlier version of this note said the per-Bane amount lives in `CardsToLose`; it does not). Disassembling `ConsumableCardEffects.GrantHealthForEachBane` shows it takes every Bane in the game, drops the dead ones, and heals 1 Health per remaining Bane, with no distance check and without reading `CardsToLose`. "+2 Health for each adjacent Bane" comes from the `FeastOfRuin*` patches in `tools/ArmelloCustomCards/Class1.cs`; changing the card's data will not change the amount.
 - **Deepwood Reverie** — `AnySpell` maps to a real enum value (`RandomGrantedCardCategory.AnySpell = 5`) confirmed via decompiled type metadata, and `DeckManager.SetupRandomGrantedCardCategoryDictionary` builds a card pool for every enum value generically at game setup (`EnumExtensions.GetValues<RandomGrantedCardCategory>()`), not per-category hardcoding. Low risk despite zero real shipped card using this specific category.
 
 **Generic-mechanism, thin-or-zero exact precedent but code confirmed data-driven (moderate-high confidence):**

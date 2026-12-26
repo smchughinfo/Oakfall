@@ -119,7 +119,7 @@ DEFAULT_DECK_COUNTS = {
     "Rotgold Tithe": 3,
     "Creeping Malaise": 1,
     "Cry of the Banes": 2,
-    "Tangleroot Snare": 4,
+    "Tangleroot Snare": 3,
     "Brother Fennick": 1,
     "Creedspeaker of the Blighted": 1,
     "Deepwood Reverie": 3,

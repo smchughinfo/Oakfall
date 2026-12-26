@@ -11,8 +11,11 @@ Every one of the 45 cards is built by cloning a real base-game card's data
 object (`CardData`), then overwriting its fields. This works because
 Armello's own asset format (Unity `.unity3d` bundles + `resources.assets`
 + `globalgamemanagers`, read via [AssetsTools.NET](https://github.com/nesrak1/AssetsTools.NET))
-exposes full field trees for inspection and editing — no game source code
-was ever decompiled or modified.
+exposes full field trees for inspection and editing, so building a card needs no
+changes to the game's code. Where data alone wasn't enough, we read the game's
+compiled code to learn how an effect behaves (for Feast of Ruin, by disassembling
+`ConsumableCardEffects.GrantHealthForEachBane`) and changed the behaviour at runtime
+with the BepInEx plugin. The game's code files are never edited or redistributed.
 
 **A brand-new card needs registration in TWO separate files, not one:**
 
