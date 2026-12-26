@@ -1,0 +1,59 @@
+{
+ "card": "Warden of the Treeline",
+ "steps": [
+  {
+   "script": "fx2.py",
+   "args": [
+    "--tag",
+    "step1",
+    "--slow",
+    "--desync",
+    "--shaftmod",
+    "0.2",
+    "--twinkle",
+    "0.35",
+    "--spmin",
+    "1",
+    "--spmax",
+    "2",
+    "--spdecay",
+    "1.5",
+    "--sporadic",
+    "0.3",
+    "--selfmod",
+    "0.05",
+    "--glint",
+    "0.1,0.55,0.3,0.85,0.95",
+    "--glintkey",
+    "0,179,-60,120",
+    "--glintspan",
+    "0.95",
+    "--glintdist",
+    "0.6",
+    "--glintwidth",
+    "1.2",
+    "--shafts",
+    "0.06",
+    "--light",
+    "0.45,0.0",
+    "--roi",
+    "0.2,0.0,0.75,0.7"
+   ]
+  },
+  {
+   "script": "wind.py",
+   "args": [
+    "--src",
+    "step1",
+    "--tag",
+    "final",
+    "--gust",
+    "0.04",
+    "--leaves",
+    "7",
+    "--mist",
+    "0.05"
+   ]
+  }
+ ]
+}

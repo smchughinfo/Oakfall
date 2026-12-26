@@ -1,0 +1,93 @@
+=== spec vs LIVE (matched by name, known renames applied): 47 differences in 32 of 45 cards
+unmatched: []
+WYL02 Wyldsap Draught | costAmount: spec=2 | live=3
+WYL02 Wyldsap Draught | description: spec='+2 Health.' | live='+5 Health.'
+WYL03 Rootwoven Charm | costAmount: spec=2 | live=3
+WYL03 Rootwoven Charm | deckCount: spec=3 | live=1
+WYL03 Rootwoven Charm | description: spec='+1 Spirit while equipped.' | live='+2 Spirit while equipped.'
+WYL03 Rootwoven Charm | targetText: spec='Play to Hero' | live='Equip to Hero'
+WYL05 Wyldwind Passage | costAmount: spec=3 | live=4
+WYL05 Wyldwind Passage | description: spec='Teleport target Creature to the nearest Forest tile.' | live='Teleport target Creature to the farthest Forest tile.'
+WYL07 Whispers of the Worm | description: spec='Gain 2 temporary Rot Spells. Gain 1 Rot.' | live='Gain 2 temporary Rot Spells.'
+WYL08 Barkward | description: spec='Fortify target Settlement.' | live='Fortify target Settlement and install Stone Wards, protecting it from Banes, until Terrorised or owner changes.'
+WYL10 Creeping Malaise | description: spec='Drain 1 Magic from every other player.' | live='Steal 1 Magic from every other player.'
+WYL11 Cry of the Banes | costAmount: spec=3 | live=6
+WYL11 Cry of the Banes | description: spec="-1 Action Point on target's next turn." | live='Target Hero has -2 Action Points on their next turn, or +2 if they are Corrupted.'
+WYL11 Cry of the Banes | targetText: spec='Play to Creature' | live='Play to Hero'
+WYL12 Rootpull | description: spec='Target Creature is forced back the way it came.' | live='Target Hero has -1 Action Point on their next turn.'
+WYL12 Rootpull | targetText: spec='Play to Creature' | live='Play to Hero'
+WYL13 Brother Fennick | description: spec='Cannot be Poisoned.' | live="At Dawn, -1 Rot. In Battle, your opponent's Rot symbols don't explode."
+WYL14 Creedspeaker of the Blighted | description: spec='When you Wound an opponent in Battle, steal 1 Health.' | live="Immune to Rot damage. At the end of your turn, poisons any adjacent Hero or King's Guard."
+WYL15 Deepwood Reverie | costAmount: spec=1 | live=2
+WYL15 Deepwood Reverie | description: spec='Gain 1 temporary Spell.' | live='Gain 2 Spells.'
+WYL17 Marchers' Ration | costAmount: spec=2 | live=3
+WYL18 Secrets of the Hollow | costAmount: spec=2 | live=1
+WYL20 The Stonesinger | description: spec='After completing a Quest, gain 1 Spirit Stone.' | live='After a Quest rewards a Spirit Stone, gain 1 additional Spirit Stone.'
+WYL21 The Vanished Courier | description: spec='At Dawn, gain 1 Wits.' | live='At Dawn, gain 1 Wits. After a few Dawns, he vanishes.'
+WYL24 Withering Whisper | targetText: spec='Play to Creature' | live='Play to Hero'
+WYL25 Wormbone Dirk | description: spec='+3 Fight while equipped. Gain 2 Rot.' | live='In Battle, +3 Dice.'
+WYL26 Bramble Mail | description: spec='+1 Fight while equipped.' | live='In Battle, +1 Die.'
+WYL26 Bramble Mail | targetText: spec='Play to Hero' | live='Equip to Hero'
+WYL29 Offering Bowl | costAmount: spec=5 | live=0
+WYL29 Offering Bowl | description: spec='+2 Prestige.' | live='Gain 1 Prestige per 2 Gold spent. Costs all remaining Gold.'
+WYL30 Mirefall | description: spec='Teleport target Creature to the nearest Swamp tile.' | live='Teleport target Hero to the nearest Swamp tile.'
+WYL30 Mirefall | targetText: spec='Play to Creature' | live='Play to Hero'
+WYL33 Sticky Fingers | description: spec='Steal 1 equipped Item from target player.' | live="Steal 1 equipped Item and -1 Action Point on target's next turn."
+WYL33 Sticky Fingers | flavorText: spec="The bog returns nothing. Polly, however, offers a finder's fee." | live='Distance never stopped Polly from taking what she wanted.'
+WYL33 Sticky Fingers | targetText: spec='Play to Creature' | live='Play to Hero'
+WYL34 Fled at First Howl | costAmount: spec=3 | live=2
+WYL35 Heartwood Buckler | description: spec='+1 Body while equipped.' | live='+1 Body while equipped. In Battle, +1 Shield.'
+WYL36 Fallen Oak Aegis | description: spec='+2 Body while equipped.' | live='+2 Body while equipped. In Battle, +1 Shield.'
+WYL37 Circlet of the New Canopy | description: spec='+1 Magic while equipped.' | live='At Dawn, +1 Magic while equipped, up to your Spirit.'
+WYL38 Wyldheart Talisman | costAmount: spec=2 | live=3
+WYL38 Wyldheart Talisman | description: spec='+1 Health while equipped.' | live='+1 Body and -2 Rot while equipped.'
+WYL39 Blightbrand | description: spec='+2 Fight while equipped. Gain 1 Rot.' | live='In Battle, +2 Dice.'
+WYL41 Sprig of the First Forest | costAmount: spec=2 | live=1
+WYL42 Hollowash Tincture | description: spec='+3 Health. Gain 1 Rot.' | live='+3 Health.'
+WYL43 Stonesung Draught | description: spec='+2 Magic.' | live='+3 Magic.'
+WYL44 Emberwine | description: spec='+1 Spirit.' | live='+1 Spirit and -2 Health.'
+WYL45 The Charm-Seller | description: spec='At Dawn, gain 1 Gold.' | live='Gain 2 Gold when you enter a Settlement.'
+
+=== manifest vs LIVE (matched by name, known renames applied): 41 differences in 24 of 45 cards
+unmatched: []
+WYL03 Rootwoven Charm | description: manifest='+1 Spirit while equipped.' | live='+2 Spirit while equipped.'
+WYL05 Wyldwind Passage | costAmount: manifest=3 | live=4
+WYL05 Wyldwind Passage | description: manifest='Teleport target Creature to the nearest Forest tile.' | live='Teleport target Creature to the farthest Forest tile.'
+WYL07 Whispers of the Worm | description: manifest='Gain 2 temporary Rot Spells. Gain 1 Rot.' | live='Gain 2 temporary Rot Spells.'
+WYL10 Creeping Malaise | description: manifest={'from': 'Drain 1 Magic from every other player.', 'to': 'Steal 1 Magic from every other player.'} | live='Steal 1 Magic from every other player.'
+WYL11 Cry of the Banes | costAmount: manifest={'from': 3, 'to': 2} | live=6
+WYL11 Cry of the Banes | costStat: manifest=None | live='Gold'
+WYL11 Cry of the Banes | deckCount: manifest={'from': 2, 'to': 1} | live=2
+WYL11 Cry of the Banes | description: manifest={'from': "Target player's turn ends immediately.", 'to': "-1 Action Point on target's next turn."} | live='Target Hero has -2 Action Points on their next turn, or +2 if they are Corrupted.'
+WYL11 Cry of the Banes | targetText: manifest='Play to Creature' | live='Play to Hero'
+WYL12 Rootpull | description: manifest='Target Creature is forced back the way it came.' | live='Target Hero has -1 Action Point on their next turn.'
+WYL12 Rootpull | targetText: manifest={'from': 'Play to Creature', 'to': 'Play to Hero'} | live='Play to Hero'
+WYL13 Brother Fennick | description: manifest={'from': 'Cannot be Poisoned, and immune to Rot damage.', 'to': 'Cannot be Poisoned. At Dawn, -1 Rot.'} | live="At Dawn, -1 Rot. In Battle, your opponent's Rot symbols don't explode."
+WYL14 Creedspeaker of the Blighted | description: manifest={'from': 'When you Wound an opponent in Battle, steal 1 Health.', 'to': 'Immune to Rot damage. Poisons any Hero who ends their turn adjacent to you.'} | live="Immune to Rot damage. At the end of your turn, poisons any adjacent Hero or King's Guard."
+WYL15 Deepwood Reverie | costAmount: manifest={'from': 1, 'to': 2} | live=2
+WYL15 Deepwood Reverie | costStat: manifest=None | live='Magic'
+WYL15 Deepwood Reverie | description: manifest={'from': 'Gain 1 temporary Spell.', 'to': 'Gain 2 Spells.'} | live='Gain 2 Spells.'
+WYL17 Marchers' Ration | costAmount: manifest=None | live=3
+WYL17 Marchers' Ration | costStat: manifest=None | live='Gold'
+WYL21 The Vanished Courier | description: manifest='At Dawn, gain 1 Wits.' | live='At Dawn, gain 1 Wits. After a few Dawns, he vanishes.'
+WYL25 Wormbone Dirk | description: manifest={'from': '+3 Fight while equipped. Gain 2 Rot.', 'to': 'In Battle, +3 Dice. Gain 2 Rot.'} | live='In Battle, +3 Dice.'
+WYL26 Bramble Mail | description: manifest='+1 Fight while equipped.' | live='In Battle, +1 Die.'
+WYL33 Sticky Fingers | costAmount: manifest=None | live=4
+WYL33 Sticky Fingers | costStat: manifest=None | live='Gold'
+WYL33 Sticky Fingers | description: manifest={'from': 'If target is on a Swamp tile, steal 1 equipped Item and -1 Action Point. No effect otherwise.', 'to': "Steal 1 equipped Item and -1 Action Point on target's next turn."} | live="Steal 1 equipped Item and -1 Action Point on target's next turn."
+WYL33 Sticky Fingers | flavorText: manifest={'from': "The bog returns nothing. Polly, however, offers a finder's fee.", 'to': 'Distance never stopped Polly from taking what she wanted.'} | live='Distance never stopped Polly from taking what she wanted.'
+WYL33 Sticky Fingers | targetText: manifest={'from': 'Play to Creature', 'to': 'Play to Hero'} | live='Play to Hero'
+WYL34 Fled at First Howl | costAmount: manifest={'from': 3, 'to': 2} | live=2
+WYL34 Fled at First Howl | costStat: manifest=None | live='Gold'
+WYL35 Heartwood Buckler | description: manifest={'from': '+1 Body while equipped.', 'to': '+1 Body while equipped. In Battle, +1 Shield.'} | live='+1 Body while equipped. In Battle, +1 Shield.'
+WYL36 Fallen Oak Aegis | description: manifest={'from': '+2 Body while equipped.', 'to': '+2 Body while equipped. In Battle, +1 Shield.'} | live='+2 Body while equipped. In Battle, +1 Shield.'
+WYL37 Circlet of the New Canopy | description: manifest={'from': '+1 Magic while equipped.', 'to': '+1 Magic per turn while equipped, up to your Spirit.'} | live='At Dawn, +1 Magic while equipped, up to your Spirit.'
+WYL38 Wyldheart Talisman | costAmount: manifest=None | live=3
+WYL38 Wyldheart Talisman | costStat: manifest=None | live='Gold'
+WYL38 Wyldheart Talisman | description: manifest={'from': '+1 Health while equipped.', 'to': '+1 Body and -2 Rot while equipped.'} | live='+1 Body and -2 Rot while equipped.'
+WYL39 Blightbrand | description: manifest={'from': '+2 Fight while equipped. Gain 1 Rot.', 'to': 'In Battle, +2 Dice. Gain 1 Rot.'} | live='In Battle, +2 Dice.'
+WYL41 Sprig of the First Forest | costAmount: manifest=None | live=1
+WYL41 Sprig of the First Forest | costStat: manifest=None | live='Gold'
+WYL42 Hollowash Tincture | description: manifest='+3 Health. Gain 1 Rot.' | live='+3 Health.'
+WYL43 Stonesung Draught | description: manifest={'from': '+2 Magic.', 'to': '+3 Magic.'} | live='+3 Magic.'
+WYL44 Emberwine | description: manifest={'from': '+1 Spirit.', 'to': '+1 Spirit and -2 Health.'} | live='+1 Spirit and -2 Health.'

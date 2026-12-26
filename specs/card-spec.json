@@ -1,0 +1,965 @@
+{
+  "setName": "The Year the Old Oak Fell \u2014 Expansion (v9, locked)",
+  "theme": "The Year the Old Oak Fell \u2014 one event, three movements: The Hollow Opens (Rot), The Wyld Wakes (forest), The Kingdom Endures (folk caught between)",
+  "changelog": "v8: merged design + implementation findings. Vanished Courier passive finalized as \"At Dawn, +1 Wits\" (proven dawn-trigger family; peril-escape stat pairing not pursued). Wormbone Dirk cost confirmed at Gain Rot 2 \u2014 the Fight-temptation ladder stands: Bramble Mail +1/2 Gold, Blightbrand +2/1 Rot, Dirk +3/2 Rot. Cry of the Banes final as -1 AP StatusEffect (cost 3, deckCount 2). All prior open questions resolved; set is locked for build. History: see v5/v6 changelogs.",
+  "openQuestions": [],
+  "cards": [
+    {
+      "name": "Dawnpetal Salve",
+      "type": "Item",
+      "movement": "The Wyld Wakes",
+      "deckCount": 3,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 1
+      },
+      "effectType": "CurePoison",
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "description": "Removes Poisoned.",
+      "flavorText": "Grandmother Vole ground the petals at first light, for venom fears the dawn.",
+      "flavorTextAuthor": "~ Herbal of the Low Meadows",
+      "targetText": "Play to Hero",
+      "itemSubtype": "Consumable"
+    },
+    {
+      "name": "Wyldsap Draught",
+      "type": "Item",
+      "movement": "The Wyld Wakes",
+      "deckCount": 3,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 3
+      },
+      "effectType": "Instant",
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "stat": "Health",
+      "amount": "+2",
+      "duration": "instant",
+      "description": "+5 Health.",
+      "flavorText": "It tastes of green summers, and stings all the way down.",
+      "flavorTextAuthor": "~ Brewer's note, Wyldwood stall",
+      "targetText": "Play to Hero",
+      "itemSubtype": "Consumable"
+    },
+    {
+      "name": "Rootwoven Charm",
+      "type": "Item",
+      "movement": "The Wyld Wakes",
+      "deckCount": 1,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 3
+      },
+      "effectType": "StatusEffect",
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "stat": "Spirit",
+      "amount": "+1",
+      "duration": "permanent",
+      "description": "+2 Spirit while equipped.",
+      "flavorText": "Wear the root, and the forest remembers your name.",
+      "flavorTextAuthor": "~ Deepwood charm-seller",
+      "targetText": "Equip to Hero",
+      "itemSubtype": "Equippable"
+    },
+    {
+      "name": "Heart of the Old Oak",
+      "type": "Item",
+      "movement": "The Wyld Wakes",
+      "deckCount": 1,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 4
+      },
+      "effectType": "Instant",
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "stat": "Rot",
+      "amount": "-2",
+      "duration": "permanent",
+      "description": "-2 Rot.",
+      "flavorText": "The oldest trees drank poison from the soil for a thousand years. One splinter of heartwood can do the same for you.",
+      "flavorTextAuthor": "~ Songs of the First Forest",
+      "targetText": "Play to Hero",
+      "itemSubtype": "Consumable"
+    },
+    {
+      "name": "Bramble Mail",
+      "type": "Item",
+      "movement": "The Wyld Wakes",
+      "deckCount": 3,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 2
+      },
+      "effectType": "StatusEffect",
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "stat": "Fight",
+      "amount": "+1",
+      "duration": "permanent",
+      "description": "In Battle, +1 Die.",
+      "flavorText": "It bites the wearer once, so it remembers whom to guard.",
+      "flavorTextAuthor": "~ Smith-song of the Thornworks",
+      "targetText": "Equip to Hero",
+      "itemSubtype": "Equippable"
+    },
+    {
+      "name": "Wayfinder's Bark-Map",
+      "type": "Item",
+      "movement": "The Kingdom Endures",
+      "deckCount": 3,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 1
+      },
+      "effectType": "StatusEffect",
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "stat": "Wits",
+      "amount": "+1",
+      "duration": "next 2 turns",
+      "description": "+1 Wits for next 2 turns.",
+      "flavorText": "The roads move now. Buy the map that moves with them.",
+      "flavorTextAuthor": "~ Deepwood charm-seller",
+      "targetText": "Play to Hero",
+      "itemSubtype": "Consumable"
+    },
+    {
+      "name": "Wyldstone Cache",
+      "type": "Item",
+      "movement": "The Wyld Wakes",
+      "deckCount": 2,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 2
+      },
+      "effectType": "Instant",
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "stat": "SpiritStones",
+      "amount": "+1",
+      "duration": "instant",
+      "description": "+1 Spirit Stone.",
+      "flavorText": "The stones sing loudest where the Oak fell.",
+      "flavorTextAuthor": "~ Pilgrim's field-notes",
+      "targetText": "Play to Hero",
+      "itemSubtype": "Consumable"
+    },
+    {
+      "name": "Offering Bowl",
+      "type": "Item",
+      "movement": "The Kingdom Endures",
+      "deckCount": 1,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 0
+      },
+      "effectType": "Instant",
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "stat": "Prestige",
+      "amount": "+2",
+      "duration": "instant",
+      "description": "Gain 1 Prestige per 2 Gold spent. Costs all remaining Gold.",
+      "flavorText": "Every coin she owned went into the bowl. The village ate that winter, and the songs still name her.",
+      "flavorTextAuthor": "~ Songs of the First Forest",
+      "targetText": "Play to Hero",
+      "itemSubtype": "Consumable"
+    },
+    {
+      "name": "Wyldwind Passage",
+      "type": "Spell",
+      "movement": "The Wyld Wakes",
+      "deckCount": 3,
+      "cost": {
+        "type": "Cost",
+        "stat": "Magic",
+        "amount": 4
+      },
+      "effectType": "ForcedTeleport",
+      "targetType": "Creature",
+      "targetScope": "AnyCreature",
+      "effectParams": {
+        "direction": "farthest",
+        "tileType": "Forest"
+      },
+      "description": "Teleport target Creature to the farthest Forest tile.",
+      "flavorText": "The wind asked no one's permission.",
+      "flavorTextAuthor": "~ Account of the Vanished Courier",
+      "targetText": "Play to Creature"
+    },
+    {
+      "name": "Feast of Ruin",
+      "type": "Spell",
+      "movement": "The Hollow Opens",
+      "deckCount": 3,
+      "cost": {
+        "type": "Cost",
+        "stat": "Magic",
+        "amount": 2
+      },
+      "effectType": "GrantHealthForEachBane",
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "amount": "+1",
+      "description": "+1 Health for each nearby Bane.",
+      "flavorText": "Where Banes gather, the wise flee. The hungry stay.",
+      "flavorTextAuthor": "~ Creed of the Blighted",
+      "targetText": "Play to Hero"
+    },
+    {
+      "name": "Whispers of the Worm",
+      "type": "Spell",
+      "movement": "The Hollow Opens",
+      "deckCount": 2,
+      "cost": {
+        "type": "Gain",
+        "stat": "Rot",
+        "amount": 1
+      },
+      "effectType": "GrantTemporaryCards",
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "count": 2,
+      "effectParams": {
+        "category": "RotSpell"
+      },
+      "description": "Gain 2 temporary Rot Spells.",
+      "flavorText": "Such gifts he offers freely. The price arrives later, and always.",
+      "flavorTextAuthor": "~ Warnings of the Wyld Guardians",
+      "targetText": "Play to Hero"
+    },
+    {
+      "name": "Barkward",
+      "type": "Spell",
+      "movement": "The Kingdom Endures",
+      "deckCount": 3,
+      "cost": {
+        "type": "Cost",
+        "stat": "Magic",
+        "amount": 2
+      },
+      "effectType": "FortifySettlement",
+      "targetType": "Tile",
+      "targetScope": "N/A",
+      "description": "Fortify target Settlement and install Stone Wards, protecting it from Banes, until Terrorised or owner changes.",
+      "flavorText": "The walls grew leaves that autumn, and no torch could take them.",
+      "flavorTextAuthor": "~ Chronicle of the Siege of Brackenmoor",
+      "targetText": "Play to Settlement"
+    },
+    {
+      "name": "Mirefall",
+      "type": "Spell",
+      "movement": "The Hollow Opens",
+      "deckCount": 2,
+      "cost": {
+        "type": "Cost",
+        "stat": "Magic",
+        "amount": 3
+      },
+      "effectType": "ForcedTeleport",
+      "targetType": "Creature",
+      "targetScope": "OtherCreature",
+      "effectParams": {
+        "direction": "nearest",
+        "tileType": "Swamp"
+      },
+      "description": "Teleport target Hero to the nearest Swamp tile.",
+      "flavorText": "The mire is patient. The mire is closer than you think.",
+      "flavorTextAuthor": "~ Creed of the Blighted",
+      "targetText": "Play to Hero"
+    },
+    {
+      "name": "Withering Whisper",
+      "type": "Spell",
+      "movement": "The Hollow Opens",
+      "deckCount": 3,
+      "cost": {
+        "type": "Cost",
+        "stat": "Magic",
+        "amount": 2
+      },
+      "effectType": "StatusEffect",
+      "targetType": "Creature",
+      "targetScope": "OtherCreature",
+      "stat": "Fight",
+      "amount": "-1",
+      "duration": "next 2 turns",
+      "description": "-1 Fight for next 2 turns.",
+      "flavorText": "One word in the right ear, and the sword grows heavy.",
+      "flavorTextAuthor": "~ Whisper recorded at the Hollow",
+      "targetText": "Play to Hero"
+    },
+    {
+      "name": "Deepwood Reverie",
+      "type": "Spell",
+      "movement": "The Wyld Wakes",
+      "deckCount": 3,
+      "cost": {
+        "type": "Cost",
+        "stat": "Magic",
+        "amount": 2
+      },
+      "effectType": "GrantTemporaryCards",
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "count": 1,
+      "effectParams": {
+        "category": "AnySpell"
+      },
+      "description": "Gain 2 Spells.",
+      "flavorText": "She slept beneath the new canopy, and woke knowing things.",
+      "flavorTextAuthor": "~ Dreambook of the Deep Court",
+      "targetText": "Play to Hero"
+    },
+    {
+      "name": "Roots Remember",
+      "type": "Spell",
+      "movement": "The Wyld Wakes",
+      "deckCount": 2,
+      "cost": {
+        "type": "Cost",
+        "stat": "Magic",
+        "amount": 2
+      },
+      "effectType": "ForcedTeleport",
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "effectParams": {
+        "direction": "nearest",
+        "tileType": "StoneCircle"
+      },
+      "description": "Teleport to the nearest Stone Circle.",
+      "flavorText": "Every circle of stones was a seed, once. The roots still know the way home.",
+      "flavorTextAuthor": "~ Stonesinger's teaching",
+      "targetText": "Play to Hero"
+    },
+    {
+      "name": "Rotgold Tithe",
+      "type": "Trickery",
+      "movement": "The Hollow Opens",
+      "deckCount": 3,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 1
+      },
+      "effectType": "StealStat",
+      "targetType": "Creature",
+      "targetScope": "OtherCreature",
+      "stat": "Gold",
+      "amount": "3",
+      "description": "Steal 3 Gold from target player.",
+      "flavorText": "Coin carried through the blight comes out lighter. Strange, that.",
+      "flavorTextAuthor": "~ Polly the Trickster",
+      "targetText": "Play to Creature"
+    },
+    {
+      "name": "Creeping Malaise",
+      "type": "Trickery",
+      "movement": "The Hollow Opens",
+      "deckCount": 1,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 3
+      },
+      "effectType": "StealStatFromAllPlayers",
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "stat": "Magic",
+      "amount": "1",
+      "description": "Steal 1 Magic from every other player.",
+      "flavorText": "No door bars it. No candle outlasts it.",
+      "flavorTextAuthor": "~ Plague-year rhyme",
+      "targetText": "Play to Hero"
+    },
+    {
+      "name": "Cry of the Banes",
+      "type": "Trickery",
+      "movement": "The Hollow Opens",
+      "deckCount": 2,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 6
+      },
+      "effectType": "StatusEffect",
+      "targetType": "Creature",
+      "targetScope": "AnyHero",
+      "description": "Target Hero has -2 Action Points on their next turn, or +2 if they are Corrupted.",
+      "flavorText": "When the howling starts, even heroes remember their burrows.",
+      "flavorTextAuthor": "~ Night-watch saying",
+      "targetText": "Play to Hero",
+      "stat": "ActionPoints",
+      "amount": "-2",
+      "duration": "until end of target's next turn",
+      "range": 2,
+      "effectParams": {
+        "corruptedAmount": "+2 when the target has Rot >= 5 (Corrupted); chosen by plugin CryOfTheBanesAmountPatch",
+        "selfCast": "a Corrupted caster targeting themselves also gets +2 current AP this turn"
+      }
+    },
+    {
+      "name": "Tangleroot Snare",
+      "type": "Trickery",
+      "movement": "The Wyld Wakes",
+      "deckCount": 4,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 2
+      },
+      "effectType": "StatusEffect",
+      "targetType": "Creature",
+      "targetScope": "OtherCreature",
+      "description": "Target Hero has -1 Action Point on their next turn.",
+      "flavorText": "The road through the Wyldwood is always shorter going in.",
+      "flavorTextAuthor": "~ Traveller's warning",
+      "targetText": "Play to Hero",
+      "stat": "ActionPoints",
+      "amount": "-1",
+      "duration": "until end of target's next turn",
+      "range": 2
+    },
+    {
+      "name": "Secrets of the Hollow",
+      "type": "Trickery",
+      "movement": "The Hollow Opens",
+      "deckCount": 3,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 1
+      },
+      "effectType": "StealCards",
+      "targetType": "Creature",
+      "targetScope": "OtherCreature",
+      "description": "Steal 1 card from target player's hand.",
+      "flavorText": "What the Worm hears, its agents sell.",
+      "flavorTextAuthor": "~ Ledger of the Hollow Market",
+      "targetText": "Play to Creature",
+      "count": 1
+    },
+    {
+      "name": "Whispered Blame",
+      "type": "Trickery",
+      "movement": "The Kingdom Endures",
+      "deckCount": 2,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 3
+      },
+      "effectType": "StealStat",
+      "targetType": "Creature",
+      "targetScope": "OtherCreature",
+      "description": "Steal 1 Prestige from target player.",
+      "flavorText": "When the Banes came, someone left the gate open. Names were named.",
+      "flavorTextAuthor": "~ Night-watch saying",
+      "targetText": "Play to Creature",
+      "stat": "Prestige",
+      "amount": "1"
+    },
+    {
+      "name": "Terror of the Treeline",
+      "type": "Trickery",
+      "movement": "The Wyld Wakes",
+      "deckCount": 2,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 3
+      },
+      "effectType": "Rout",
+      "targetType": "Creature",
+      "targetScope": "OtherCreature",
+      "description": "Drive target Creature off its tile.",
+      "flavorText": "No shame in running from the Wyldwood. The shame is thinking you chose to.",
+      "flavorTextAuthor": "~ Traveller's warning",
+      "targetText": "Play to Creature"
+    },
+    {
+      "name": "Fingers of the Mire",
+      "type": "Trickery",
+      "movement": "The Hollow Opens",
+      "deckCount": 1,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 4
+      },
+      "effectType": "StealEquippedItems",
+      "targetType": "Creature",
+      "targetScope": "OtherCreature",
+      "description": "Steal 1 equipped Item and -1 Action Point on target's next turn.",
+      "flavorText": "Distance never stopped Polly from taking what she wanted.",
+      "flavorTextAuthor": "~ Polly the Trickster",
+      "targetText": "Play to Hero",
+      "count": 1,
+      "range": 1
+    },
+    {
+      "name": "Fled at First Howl",
+      "type": "Trickery",
+      "movement": "The Kingdom Endures",
+      "deckCount": 2,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 2
+      },
+      "effectType": "LoseEquippedFollowers",
+      "targetType": "Creature",
+      "targetScope": "OtherCreature",
+      "count": 1,
+      "description": "Target loses 1 equipped Follower.",
+      "flavorText": "Loyalty is a fair-weather coin, and the weather has turned.",
+      "flavorTextAuthor": "~ Night-watch saying",
+      "targetText": "Play to Creature"
+    },
+    {
+      "name": "Heartwood Buckler",
+      "type": "Item",
+      "itemSubtype": "Equippable",
+      "movement": "The Wyld Wakes",
+      "deckCount": 2,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 2
+      },
+      "effectType": "StatusEffect",
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "stat": "Body",
+      "amount": "+1",
+      "duration": "permanent",
+      "description": "+1 Body while equipped. In Battle, +1 Shield.",
+      "flavorText": "Cut from a branch that fell before you were born, and it will outlast your grandchildren.",
+      "flavorTextAuthor": "~ Smith-song of the Thornworks",
+      "targetText": "Equip to Hero"
+    },
+    {
+      "name": "Fallen Oak Aegis",
+      "type": "Item",
+      "itemSubtype": "Equippable",
+      "movement": "The Wyld Wakes",
+      "deckCount": 1,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 4
+      },
+      "effectType": "StatusEffect",
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "stat": "Body",
+      "amount": "+2",
+      "duration": "permanent",
+      "description": "+2 Body while equipped. In Battle, +1 Shield.",
+      "flavorText": "The wardens gave the trunk to no one. The trunk, it seems, disagreed.",
+      "flavorTextAuthor": "~ Songs of the First Forest",
+      "targetText": "Equip to Hero"
+    },
+    {
+      "name": "Circlet of the New Canopy",
+      "type": "Item",
+      "itemSubtype": "Equippable",
+      "movement": "The Wyld Wakes",
+      "deckCount": 2,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 2
+      },
+      "effectType": "StatusEffect",
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "stat": "Magic",
+      "amount": "+1",
+      "duration": "permanent",
+      "description": "At Dawn, +1 Magic while equipped, up to your Spirit.",
+      "flavorText": "Green wood, still growing. It drinks the light, and shares.",
+      "flavorTextAuthor": "~ Dreambook of the Deep Court",
+      "targetText": "Equip to Hero"
+    },
+    {
+      "name": "Wyldheart Talisman",
+      "type": "Item",
+      "itemSubtype": "Equippable",
+      "movement": "The Wyld Wakes",
+      "deckCount": 2,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 3
+      },
+      "effectType": "StatusEffect",
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "stat": "Health",
+      "amount": "+1",
+      "duration": "permanent",
+      "description": "+1 Body and -2 Rot while equipped.",
+      "flavorText": "A seed in amber. It beats, if you listen.",
+      "flavorTextAuthor": "~ Pilgrim's field-notes",
+      "targetText": "Equip to Hero"
+    },
+    {
+      "name": "Blightbrand",
+      "type": "Item",
+      "itemSubtype": "Equippable",
+      "movement": "The Hollow Opens",
+      "deckCount": 2,
+      "cost": {
+        "type": "Gain",
+        "stat": "Rot",
+        "amount": 1
+      },
+      "effectType": "StatusEffect",
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "stat": "Fight",
+      "amount": "+2",
+      "duration": "permanent",
+      "description": "In Battle, +2 Dice.",
+      "flavorText": "It asks nothing at the counter. It collects at the door.",
+      "flavorTextAuthor": "~ Warnings of the Wyld Guardians",
+      "targetText": "Equip to Hero"
+    },
+    {
+      "name": "Wormbone Dirk",
+      "type": "Item",
+      "itemSubtype": "Equippable",
+      "movement": "The Hollow Opens",
+      "deckCount": 1,
+      "cost": {
+        "type": "Gain",
+        "stat": "Rot",
+        "amount": 2
+      },
+      "effectType": "StatusEffect",
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "description": "In Battle, +3 Dice.",
+      "flavorText": "Old bone, new edge. It remembers being hungry.",
+      "flavorTextAuthor": "~ Whisper recorded at the Hollow",
+      "targetText": "Equip to Hero",
+      "stat": "Fight",
+      "amount": "+3",
+      "duration": "permanent"
+    },
+    {
+      "name": "Lantern of the Old Roads",
+      "type": "Item",
+      "itemSubtype": "Equippable",
+      "movement": "The Kingdom Endures",
+      "deckCount": 3,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 1
+      },
+      "effectType": "StatusEffect",
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "stat": "Wits",
+      "amount": "+1",
+      "duration": "permanent",
+      "description": "+1 Wits while equipped.",
+      "flavorText": "Light enough to read a map. Dim enough that the roads don't notice you reading.",
+      "flavorTextAuthor": "~ Wayhouse keeper's advice",
+      "targetText": "Equip to Hero"
+    },
+    {
+      "name": "Sprig of the First Forest",
+      "type": "Item",
+      "itemSubtype": "Equippable",
+      "movement": "The Wyld Wakes",
+      "deckCount": 2,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 1
+      },
+      "effectType": "StatusEffect",
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "stat": "Rot",
+      "amount": "-1",
+      "duration": "permanent",
+      "description": "-1 Rot while equipped.",
+      "flavorText": "Pin it over the heart. The old green argues with the dark on your behalf.",
+      "flavorTextAuthor": "~ Songs of the First Forest",
+      "targetText": "Equip to Hero"
+    },
+    {
+      "name": "Hollowash Tincture",
+      "type": "Item",
+      "itemSubtype": "Consumable",
+      "movement": "The Hollow Opens",
+      "deckCount": 2,
+      "cost": {
+        "type": "Gain",
+        "stat": "Rot",
+        "amount": 1
+      },
+      "effectType": "Instant",
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "stat": "Health",
+      "amount": "+3",
+      "duration": "instant",
+      "description": "+3 Health.",
+      "flavorText": "It cures what ails you. It is also, itself, what will ail you.",
+      "flavorTextAuthor": "~ Warnings of the Wyld Guardians",
+      "targetText": "Play to Hero"
+    },
+    {
+      "name": "Stonesung Draught",
+      "type": "Item",
+      "itemSubtype": "Consumable",
+      "movement": "The Wyld Wakes",
+      "deckCount": 2,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 2
+      },
+      "effectType": "Instant",
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "stat": "Magic",
+      "amount": "+2",
+      "duration": "instant",
+      "description": "+3 Magic.",
+      "flavorText": "Water that slept a year in a singing stone's shadow.",
+      "flavorTextAuthor": "~ Stonesinger's teaching",
+      "targetText": "Play to Hero"
+    },
+    {
+      "name": "Marchers' Ration",
+      "type": "Item",
+      "itemSubtype": "Consumable",
+      "movement": "The Kingdom Endures",
+      "deckCount": 2,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 3
+      },
+      "effectType": "Instant",
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "stat": "ActionPoints",
+      "amount": "+1",
+      "duration": "instant",
+      "description": "+1 Action Point.",
+      "flavorText": "An army moves on bread. A kingdom survives on it.",
+      "flavorTextAuthor": "~ Quartermaster's ledger",
+      "targetText": "Play to Hero"
+    },
+    {
+      "name": "Emberwine",
+      "type": "Item",
+      "itemSubtype": "Consumable",
+      "movement": "The Kingdom Endures",
+      "deckCount": 2,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 3
+      },
+      "effectType": "Instant",
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "stat": "Spirit",
+      "amount": "+1",
+      "duration": "permanent",
+      "description": "+1 Spirit and -2 Health.",
+      "flavorText": "Bottled the night the walls held. Uncork it when yours are about to.",
+      "flavorTextAuthor": "~ Chronicle of the Siege of Brackenmoor",
+      "targetText": "Play to Hero"
+    },
+    {
+      "name": "Brother Fennick",
+      "passive": {
+        "trigger": "At Dawn / in Battle",
+        "effect": "Cleanses Rot at Dawn; cancels the opponent's Rot-symbol explosions in Battle (plugin BrotherFennickNoRotExplodePatch)"
+      },
+      "movement": "The Kingdom Endures",
+      "description": "At Dawn, -1 Rot. In Battle, your opponent's Rot symbols don't explode.",
+      "flavorText": "He wrote it all down, so you wouldn't have to learn it the hard way.",
+      "flavorTextAuthor": "~ marginal note, Herbal of the Low Meadows",
+      "type": "Follower",
+      "deckCount": 1,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 0
+      },
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "targetText": "Equip to Hero"
+    },
+    {
+      "name": "Grandmother Vole",
+      "passive": {
+        "trigger": "at dawn",
+        "effect": "+1 Health"
+      },
+      "movement": "The Kingdom Endures",
+      "description": "At Dawn, restore 1 Health.",
+      "flavorText": "Her hands smell of dawnpetal, and her patience is older than the war.",
+      "flavorTextAuthor": "~ Herbal of the Low Meadows",
+      "type": "Follower",
+      "deckCount": 1,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 0
+      },
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "targetText": "Equip to Hero"
+    },
+    {
+      "name": "The Vanished Courier",
+      "passive": {
+        "trigger": "at dawn",
+        "effect": "+1 Wits"
+      },
+      "movement": "The Wyld Wakes",
+      "description": "At Dawn, gain 1 Wits. After a few Dawns, he vanishes.",
+      "flavorText": "They found his satchel. They never found him. Letters still arrive.",
+      "flavorTextAuthor": "~ Account of the Vanished Courier",
+      "type": "Follower",
+      "deckCount": 1,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 0
+      },
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "targetText": "Equip to Hero"
+    },
+    {
+      "name": "The Charm-Seller",
+      "passive": {
+        "trigger": "at dawn",
+        "effect": "+1 Gold"
+      },
+      "movement": "The Kingdom Endures",
+      "description": "Gain 2 Gold when you enter a Settlement.",
+      "flavorText": "Every charm is genuine. The prices, less so.",
+      "flavorTextAuthor": "~ Deepwood market talk",
+      "type": "Follower",
+      "deckCount": 1,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 0
+      },
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "targetText": "Equip to Hero"
+    },
+    {
+      "name": "The Stonesinger",
+      "passive": {
+        "trigger": "on completing a quest",
+        "effect": "+1 Spirit Stone"
+      },
+      "movement": "The Wyld Wakes",
+      "description": "After a Quest rewards a Spirit Stone, gain 1 additional Spirit Stone.",
+      "flavorText": "She hums, and the old stones answer in a language the Rot never learned.",
+      "flavorTextAuthor": "~ Stonesinger's teaching",
+      "type": "Follower",
+      "deckCount": 1,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 0
+      },
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "targetText": "Equip to Hero"
+    },
+    {
+      "name": "Warden of the Treeline",
+      "passive": {
+        "trigger": "on kill",
+        "effect": "+1 Prestige"
+      },
+      "movement": "The Wyld Wakes",
+      "description": "On Kill, +1 Prestige.",
+      "flavorText": "The treeline holds because someone stands on it.",
+      "flavorTextAuthor": "~ Warden's proverb",
+      "type": "Follower",
+      "deckCount": 1,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 0
+      },
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "targetText": "Equip to Hero"
+    },
+    {
+      "name": "Creedspeaker of the Blighted",
+      "passive": {
+        "trigger": "on inflicting a combat wound",
+        "effect": "steal 1 Health from the wounded player"
+      },
+      "movement": "The Hollow Opens",
+      "description": "Immune to Rot damage. At the end of your turn, poisons any adjacent Hero or King's Guard.",
+      "flavorText": "Hunger is holy, says the creed. It does not say whose.",
+      "flavorTextAuthor": "~ Creed of the Blighted",
+      "type": "Follower",
+      "deckCount": 1,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 0
+      },
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "targetText": "Equip to Hero"
+    },
+    {
+      "name": "The Hollow-Market Fence",
+      "passive": {
+        "trigger": "on losing Prestige",
+        "effect": "gain a Consumable Item card"
+      },
+      "movement": "The Hollow Opens",
+      "description": "Whenever you lose Prestige, gain a Consumable Item.",
+      "flavorText": "No questions in the Hollow Market. Answers cost extra.",
+      "flavorTextAuthor": "~ Ledger of the Hollow Market",
+      "type": "Follower",
+      "deckCount": 1,
+      "cost": {
+        "type": "Cost",
+        "stat": "Gold",
+        "amount": 0
+      },
+      "targetType": "Creature",
+      "targetScope": "Self",
+      "targetText": "Equip to Hero"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+ "card": "Wyldsap Draught",
+ "steps": [
+  {
+   "script": "fx2.py",
+   "args": [
+    "--tag",
+    "final",
+    "--slow",
+    "--desync",
+    "--shaftmod",
+    "0.2",
+    "--twinkle",
+    "0.35",
+    "--spmin",
+    "1",
+    "--spmax",
+    "2",
+    "--spdecay",
+    "1.5",
+    "--sporadic",
+    "0.3",
+    "--selfmod",
+    "0.1",
+    "--aura",
+    "35,60,80,150,1.0,0,0.55,0.3,0.8,0.9",
+    "--aura",
+    "10,30,100,150,0.6,0,0.7,0.1,1.0,0.9",
+    "--motes",
+    "14",
+    "--motecolor",
+    "0.75,1.0,0.45",
+    "--moteroi",
+    "0.25,0.1,0.66,0.75",
+    "--moteorbit",
+    "0.6",
+    "--motesize",
+    "1.6"
+   ]
+  }
+ ]
+}

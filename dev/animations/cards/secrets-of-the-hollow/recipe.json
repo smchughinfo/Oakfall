@@ -1,0 +1,30 @@
+{
+ "card": "Secrets of the Hollow",
+ "steps": [
+  {
+   "script": "fx2.py",
+   "args": [
+    "--tag",
+    "final",
+    "--slow",
+    "--desync",
+    "--shaftmod",
+    "0.2",
+    "--twinkle",
+    "0.35",
+    "--spmin",
+    "1",
+    "--spmax",
+    "2",
+    "--spdecay",
+    "1.5",
+    "--sporadic",
+    "0.4",
+    "--selfmod",
+    "0.08",
+    "--aura",
+    "40,70,60,215,0.08,0,0.55,0.25,0.78,0.75"
+   ]
+  }
+ ]
+}

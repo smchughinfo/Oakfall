@@ -1,0 +1,74 @@
+{
+  "_help": "Copy this file to rig.config.json and replace every value with YOUR measurements (see README.md). rig.config.json is git-ignored.",
+
+  "screen_number": 6,
+  "temp_dir_windows": "",
+
+  "game": { "steam_app_id": 290340, "process_name": "armello", "window_title": "Armello" },
+
+  "status_overlay": { "enabled": true, "x": 200, "y": 45, "width": 1300, "height": 56, "close_when_game_closes": true },
+
+  "points": {
+    "menu_singleplayer": [3105, 755],
+    "menu_new_game": [3200, 975],
+    "menu_new_game_ok": [2300, 1500],
+    "menu_hero_amber": [1700, 800],
+    "menu_hero_select": [3500, 2100],
+    "menu_ready": [3500, 2100],
+    "menu_quest_middle": [1900, 1500],
+    "end_turn_button": [3625, 1750],
+    "inventory_button": [3775, 625],
+    "dismiss_empty_board": [2600, 300],
+    "dismiss_zoomed_follower": [1150, 950],
+    "art_hover": [2200, 1160]
+  },
+
+  "hand": { "slot_x": 154, "slot_y_first": 922, "slot_step": 75.5, "max_slots": 8 },
+
+  "regions": {
+    "main_menu_eyeball": [75, 100, 125, 150],
+    "quest_banner": [1700, 625, 2300, 675],
+    "end_turn": [3520, 1885, 3720, 1950],
+    "fast_forward": [3625, 1750, 3635, 1760],
+    "card_view": [1000, 675, 2900, 1600],
+    "card_art": [1775, 950, 2625, 1375],
+    "art_credit": [2920, 1305, 3695, 1574],
+    "follower_slots": [[3075, 600, 3425, 675], [3075, 1060, 3425, 1140], [3075, 1525, 3425, 1600]]
+  },
+
+  "baselines": {
+    "dir": "baselines",
+    "main_menu": "main_menu_eyeball.png",
+    "quest_banner": "choose_a_quest_banner.png",
+    "end_turn": ["end_turn_banner.png", "end_turn_banner_night.png"],
+    "fast_forward": "fast_forward_baseline.png",
+    "art_credit": "art_credit_baseline.png"
+  },
+
+  "tolerances": { "main_menu": 15, "quest_banner": 15, "end_turn": 15, "art_match_pass": 0.8 },
+
+  "timings": {
+    "full_flow_timeout": 120.0,
+    "full_flow_attempts": 3,
+    "step_timeout": 60.0,
+    "poll_seconds": 0.5,
+    "wait_after_kill": 1,
+    "wait_before_singleplayer": 1,
+    "wait_before_new_game": 1,
+    "wait_before_new_game_ok": 1,
+    "wait_before_hero_pick": 3,
+    "wait_before_hero_select": 1,
+    "wait_before_ready": 1,
+    "wait_before_quest_pick": 3,
+    "settle_after_board_ready": 5,
+    "overlay_linger": 3,
+    "zoom_settle": 0.6,
+    "dismiss_settle": 0.3,
+    "hover_settle": 1.0,
+    "fast_forward_timeout": 20.0,
+    "end_turn_timeout": 180.0,
+    "settle_after_fast_forward": 1.0,
+    "settle_after_end_turn": 3.0,
+    "hand_load_attempts": 5
+  }
+}

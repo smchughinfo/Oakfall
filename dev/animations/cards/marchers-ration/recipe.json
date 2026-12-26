@@ -1,0 +1,17 @@
+{
+ "card": "Marchers' Ration",
+ "steps": [
+  {
+   "script": "fx2.py",
+   "args": [
+    "--tag",
+    "final",
+    "--skyclouds",
+    "0.34,64,0.0,0.0,0.62,0.13",
+    "--skytint",
+    "0.70,0.77,0.88",
+    "--skyhalf"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2636 @@
+[
+  {
+    "id": "dawnpetal-salve",
+    "name": "Dawnpetal Salve",
+    "type": "Item",
+    "deckCount": 3,
+    "cost": {
+      "type": "Cost",
+      "stat": "Gold",
+      "amount": 1
+    },
+    "duration": null,
+    "mechanic": "CurePoison",
+    "mechanicNote": "Removes Poisoned.",
+    "targetText": "Play to Hero",
+    "flavorText": "Grandmother Vole ground the petals at first light, for venom fears the dawn.",
+    "flavorTextAuthor": "~ Herbal of the Low Meadows",
+    "image": "cards/dawnpetal-salve.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed",
+    "similarCards": [
+      {
+        "id": "MAG18"
+      }
+    ],
+    "notes": "Only real comparable is MAG18 The Cleansing Wyld's poison-cure angle, no exact analog for a pure 'poison someone else' effect - judged unique. Functionally confirmed live: stacked half-deck with a poison-source card, had another player poison Sean, drew and played Dawnpetal Salve, cured correctly.",
+    "delta": null
+  },
+  {
+    "id": "wyldsap-draught",
+    "name": "Wyldsap Draught",
+    "type": "Item",
+    "deckCount": 3,
+    "cost": {
+      "type": "Cost",
+      "stat": "Gold",
+      "amount": 3
+    },
+    "duration": "instant",
+    "mechanic": null,
+    "mechanicNote": "+5 Health.",
+    "targetText": "Play to Hero",
+    "flavorText": "It tastes of green summers, and stings all the way down.",
+    "flavorTextAuthor": "~ Brewer's note, Wyldwood stall",
+    "image": "cards/wyldsap-draught.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 5,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed-with-changes",
+    "similarCards": [
+      {
+        "id": "CON02"
+      },
+      {
+        "id": "CON01"
+      },
+      {
+        "id": "CON11"
+      }
+    ],
+    "notes": "Compared to CON02 Wyldsap (Gold/2 -> +4 Health, the exact same niche) and the wider healing-item curve (Blackberry Dust free->+1, Wyld Weed 1->+2, Wyldsap 2->+4 - a consistent 2:1 rate). Matching Wyldsap exactly felt like a boring clone, so bumped to Gold/3 -> +5 Health: a distinct premium-heal niche, still generous (~1.67 Health/Gold) without exactly duplicating a real card. Functionally confirmed live after fixing a stale description string (still said '+4 Health' after the value change - see feedback-armello-delta-description-sync memory): drew the card 3 times, all draws showed the correct 'explode' burn symbol and healed +5.",
+    "delta": {
+      "changes": {
+        "cost": {
+          "type": "Cost",
+          "stat": "Gold",
+          "amount": 3
+        },
+        "amount": "+5",
+        "description": "+5 Health."
+      },
+      "reason": "Real card 'Wyldsap' (CON02) is Gold/2 -> +4 Health; matching it exactly felt uninteresting (Sean, 2026-09-03). Bumped to Gold/3 -> +5 Health instead - a distinct premium-heal niche, still generous (~1.67 Health/Gold) relative to the real healing-item curve (Blackberry Dust free->+1, Wyld Weed 1->+2, Wyldsap 2->+4, a consistent 2:1 rate) without being a straight clone.",
+      "liveEdits": [
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setcardvalue \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL02 3 5",
+          "effect": "Cost.Value 2 -> 3, InstantStatsChangeAmount 4 -> 5"
+        },
+        {
+          "file": "resources.assets",
+          "command": "setloc \"<resources.assets>\" \"<resources.assets>\" CARD_WYL02_DESCRIPTION=\"+5 Health.\"",
+          "effect": "description loc string '+4 Health.' -> '+5 Health.' (was left stale on the first pass - caught by Sean, see feedback-armello-delta-description-sync memory)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "rootwoven-charm",
+    "name": "Rootwoven Charm",
+    "type": "Item",
+    "deckCount": 1,
+    "cost": {
+      "type": "Cost",
+      "stat": "Gold",
+      "amount": 3
+    },
+    "duration": "permanent",
+    "mechanic": null,
+    "mechanicNote": "+2 Spirit while equipped.",
+    "targetText": "Equip to Hero",
+    "flavorText": "Wear the root, and the forest remembers your name.",
+    "flavorTextAuthor": "~ Deepwood charm-seller",
+    "image": "cards/rootwoven-charm.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 1,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed-with-changes",
+    "similarCards": [
+      {
+        "id": "ITM52"
+      }
+    ],
+    "notes": "Compared to ITM52 Mahogany Staff (Gold/4, deckCount 2, same +1 Spirit permanent effect - the closest real analog). Talked through several price points (5g/+2 Spirit, 6g/+2 Spirit) before settling on 3 Gold + deckCount 1: cheaper than Mahogany Staff but rarer, deliberately not strictly better on both axes, and avoided introducing a +2 Spirit magnitude with no real precedent. Functional testing then surfaced TWO independent pre-existing build bugs unrelated to tonight's value change: (1) live Expiry was Type=2/Duration=2 ('next 2 turns') despite the spec clearly intending permanent - Sean caught this from the in-game text before we'd even finished testing; (2) even after fixing that, the card still played like a one-time consumable and never appeared in the equipped-items inventory - traced to TargetType/CreatureTarget/Action being 1/25/1 (consumable shape) instead of the real equippable shape 0/0/3. Both fixed live via new setexpiry/settargetshape tooling; re-tested and confirmed working. FOLLOW-UP (2026-11-28): bumped +1 Spirit -> +2 Spirit after Sean reconsidered the Gold/3 price (had misremembered it as a Magic buff). Confirmed live.",
+    "delta": {
+      "changes": {
+        "targetText": "Equip to Hero",
+        "cost": {
+          "type": "Cost",
+          "stat": "Gold",
+          "amount": 3
+        },
+        "deckCount": 1,
+        "effectAmount": {
+          "from": 1,
+          "to": 2,
+          "stat": "Spirit"
+        },
+        "description_v2": {
+          "from": "+1 Spirit while equipped.",
+          "to": "+2 Spirit while equipped."
+        }
+      },
+      "reason": "v9 spec had targetText='Play to Hero' despite itemSubtype=Equippable - inconsistent with 8 of the other 10 Equippable cards, and the live game itself said 'Play to Hero' until now. Fixed to match the established Equippable convention. (2026-09-03, found during card-check review pass) ALSO (2026-09-03): cost raised 2->3 Gold and deckCount lowered 3->1 - real comparable Mahogany Staff (ITM52) is Gold/4, deckCount 2, same +1 Spirit permanent effect. Landed on 3/1 rather than matching exactly: cheaper than the real card, balanced by being rarer, rather than being strictly better on both cost AND availability. ALSO (2026-09-03): found the LIVE game had never actually been permanent at all - Expiry was Type=2/Duration=2 ('next 2 turns') despite v9's own description/duration fields both clearly intending permanent, and the description loc string also said 'for next 2 turns' to match. Pre-existing build bug from WYL03's original (pre-batch-discipline) build, not something touched by tonight's cost/deckCount changes. Fixed live: Expiry -> Type=4/Duration=0, description -> '+1 Spirit while equipped.' Sean, 2026-09-03: 'a charm feels more like an equippable item' - confirmed permanent is the right call, kept the 3/1 cost/deckCount decision. ALSO (2026-09-03, second bug in the same session): even after fixing Expiry to permanent, the card still played like a one-time consumable in-game (didn't persist in the equipped-items inventory) - a SEPARATE mismatch: TargetType/CreatureTarget/Action was 1/25/1 (a self-target INSTANT/consumable shape, same as CON01 Wyld Weed), never the 0/0/3 shape real equippable items actually use (confirmed via ITM19 Royal Banner). Fixed live via new ArmelloModTool 'settargetshape' command. Two independent build bugs on one old card - worth remembering that 'fixed the effect duration' doesn't guarantee 'fixed the equip behavior', they're unrelated fields. FOLLOW-UP (2026-11-28, same session as Heartwood Buckler): Sean had misremembered this card as a Magic buff and was surprised Gold/3 only bought +1 Spirit - once corrected (it's Spirit, not Magic), decided to bump it to +2 Spirit (cost/deckCount left at the already-settled Gold/3/deckCount1). Confirmed live via setcardvalue + description update.",
+      "liveEdits": [
+        {
+          "file": "resources.assets",
+          "command": "setloc \"<resources.assets>\" \"<resources.assets>\" CARD_WYL03_TARGETTEXT=\"Equip to Hero\"",
+          "effect": "targetText loc string 'Play to Hero' -> 'Equip to Hero'"
+        },
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setcardvalue \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL03 3 -",
+          "effect": "Cost.Value 2 -> 3 (effect amount left untouched, still +1 Spirit)"
+        },
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setdeckcounts \"<gamedatabase.unity3d>\" 1 WYL03",
+          "effect": "CardData.DeckCount 3 -> 1"
+        },
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setexpiry \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL03 4 0",
+          "effect": "Effects[0].StatusEffectConfig.ExpiryConditions[0] Type=2/Duration=2 ('next 2 turns') -> Type=4/Duration=0 (permanent) - pre-existing build bug, not a design change"
+        },
+        {
+          "file": "resources.assets",
+          "command": "setloc \"<resources.assets>\" \"<resources.assets>\" CARD_WYL03_DESCRIPTION=\"+1 Spirit while equipped.\"",
+          "effect": "description loc string '+1 Spirit for the next 2 turns.' -> '+1 Spirit while equipped.' (kept in sync with the Expiry fix)"
+        },
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "settargetshape \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL03 0 0 0 3",
+          "effect": "TargetType/CreatureTarget/TileTarget/Action 1/25/0/1 (self-target instant/consumable shape) -> 0/0/0/3 (real equippable shape, matches ITM19 Royal Banner) - second independent pre-existing build bug, fixed the 'plays like a consumable, doesn't show up in inventory' behavior Sean caught live"
+        },
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setcardvalue \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL03 - 2",
+          "effect": "StatChanges[0].StatsAmount 1 -> 2 (+1 Spirit -> +2 Spirit)"
+        },
+        {
+          "file": "resources.assets",
+          "command": "setloc \"<resources.assets>\" \"<resources.assets>\" CARD_WYL03_DESCRIPTION=\"+2 Spirit while equipped.\"",
+          "effect": "description updated to match"
+        }
+      ]
+    }
+  },
+  {
+    "id": "heart-of-the-old-oak",
+    "name": "Heart of the Old Oak",
+    "type": "Item",
+    "deckCount": 1,
+    "cost": {
+      "type": "Cost",
+      "stat": "Gold",
+      "amount": 4
+    },
+    "duration": "permanent",
+    "mechanic": null,
+    "mechanicNote": "-2 Rot.",
+    "targetText": "Play to Hero",
+    "flavorText": "The oldest trees drank poison from the soil for a thousand years. One splinter of heartwood can do the same for you.",
+    "flavorTextAuthor": "~ Songs of the First Forest",
+    "image": "cards/heart-of-the-old-oak.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": -2,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed",
+    "similarCards": [
+      {
+        "id": "MAG18"
+      }
+    ],
+    "notes": "Initial similar-card pull (Mountain Moss/CON08) was wrong - Sean caught that Mountain Moss is actually a TEMPORARY Rot suppression ('-2 Rot, until end of next turn', StatusEffect with expiry type=2 duration=1), not a real analog for our permanent Instant effect. Correct comparison is MAG18 The Cleansing Wyld (Magic/2, Instant, -1 Rot permanent + cures Poison) - the only other genuine instant/permanent Rot removal. Rate-wise identical: Cleansing Wyld is -1 Rot/2 Magic, ours is -2 Rot/4 Gold, same ratio just Gold instead of Magic, and ours is missing Cleansing Wyld's free poison-cure bonus. Considered fairly costed, maybe even slightly conservative given deckCount 1 (rarer than Cleansing Wyld's 2) and no bonus effect. Sean agreed: 'looks fine as is', no delta needed. Functionally confirmed live 2026-09-03: played cleanly, effect worked ('heart of the old oak works!').",
+    "delta": null
+  },
+  {
+    "id": "bramble-mail",
+    "name": "Bramble Mail",
+    "type": "Item",
+    "deckCount": 3,
+    "cost": {
+      "type": "Cost",
+      "stat": "Gold",
+      "amount": 2
+    },
+    "duration": "permanent",
+    "mechanic": null,
+    "mechanicNote": "In Battle, +1 Die.",
+    "targetText": "Equip to Hero",
+    "flavorText": "It bites the wearer once, so it remembers whom to guard.",
+    "flavorTextAuthor": "~ Smith-song of the Thornworks",
+    "image": "cards/bramble-mail.jpg",
+    "source": "ours",
+    "Fight": 1,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed-with-changes",
+    "similarCards": [
+      {
+        "id": "ITM16"
+      },
+      {
+        "id": "FOL11"
+      }
+    ],
+    "notes": "First similar-card guess (War Horn/ITM21) was wrong - Sean caught it: War Horn's real text is '+1 Die per Recruited Follower' (a scaling mechanic), not a flat +1 Fight, despite looking identical in the sparse table (which itself turned out to be a real bug in our own build script - fixed separately, see build_card_check_data.py). Correct comparison is ITM16 Battle Axe (Gold/1, permanent +1 Fight, identical DiceBuff+StatChange shape) and FOL11 Berserker (free Follower, permanent +1 Fight via CharacterStats+StatChange) - Bramble Mail at Gold/2 sits fine in the same niche, no changes needed there. Functional testing hit a real scare: equipped it, 'no additional fight' with nothing changing on the hero panel - looked broken. Root cause turned out to be a testing-methodology gap, not a card bug: Fight has NO persistent outside-combat display at all, only shows as an extra die once an actual fight starts (same quirk hit earlier with Heartwood Buckler's Body stat). Confirmed via a live A/B test: stacked the REAL, unmodified Battle Axe and it behaved identically (no outside-combat number, extra die only in combat) - proving the original card data was fine all along. Along the way DID make one live edit (StatusEffectConfig._type DiceBuff->CharacterStats) chasing what looked like a bug - turned out unnecessary (see liveEdits note in the delta file), left in place since it's confirmed working via real CharacterStats precedent too, but it wasn't fixing anything actually broken.",
+    "delta": {
+      "changes": {
+        "targetText": "Equip to Hero"
+      },
+      "reason": "Same v9 spec typo as Rootwoven Charm (targetText='Play to Hero' despite itemSubtype=Equippable), but this one was ALREADY corrected in the live game during the original batch-2 build (OldOakBatch2.cs) - this delta entry just catches our own tracking data up to what's already true in-game, no live change needed for this card. No value/design changes - compared to real ITM16 Battle Axe (Gold/1, permanent +1 Fight via DiceBuff+StatChange) and FOL11 Berserker (Follower, free, permanent +1 Fight via CharacterStats+StatChange) - Bramble Mail (Gold/2, permanent +1 Fight) sits in the same flat-Fight-item niche as Battle Axe, priced slightly higher with no real downside identified; considered fine as-is.",
+      "liveEdits": [
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setstatuseffecttype \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL26 CharacterStats",
+          "effect": "StatusEffectConfig._type DiceBuff -> CharacterStats",
+          "note": "CORRECTION 2026-09-03: this was applied after a false-alarm bug report - Sean tested Bramble Mail by checking for a numeric Fight change OUTSIDE combat and saw none, which looked like a broken card. Turned out Fight has no persistent outside-combat display at all (confirmed via a live A/B test stacking the REAL, completely untouched ITM16 Battle Axe, which has the EXACT SAME original shape Bramble Mail started with - _type=DiceBuff, StatChange Fight+1 - and behaved identically: no outside-combat number, extra die only in an actual fight). So the original DiceBuff shape was very likely already correct and shipped-precedent-accurate; this edit to CharacterStats was probably unnecessary, not a real fix. Left in place since it's confirmed working (CharacterStats+StatChange Fight+1 is ALSO real precedent, via FOL11 Berserker) and reverting would just be more unnecessary churn - but don't cite this as 'DiceBuff was broken,' it wasn't."
+        }
+      ]
+    }
+  },
+  {
+    "id": "wayfinders-bark-map",
+    "name": "Wayfinder's Bark-Map",
+    "type": "Item",
+    "deckCount": 3,
+    "cost": {
+      "type": "Cost",
+      "stat": "Gold",
+      "amount": 1
+    },
+    "duration": "next 2 turns",
+    "mechanic": null,
+    "mechanicNote": "+1 Wits for next 2 turns.",
+    "targetText": "Play to Hero",
+    "flavorText": "The roads move now. Buy the map that moves with them.",
+    "flavorTextAuthor": "~ Deepwood charm-seller",
+    "image": "cards/wayfinders-bark-map.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 1,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed",
+    "similarCards": [
+      {
+        "id": "CON05"
+      },
+      {
+        "id": "MAG26"
+      }
+    ],
+    "notes": "Compared to the real Gold/1 temp-buff baseline (CON05 Brazenberry Ale +1 Fight, CON08 Mountain Moss -2 Rot, both duration=1/'until end of next turn') and MAG26 Evil Eye (Magic/3, +2 Wits, duration=1 - the only real temp-Wits precedent, but pricier/different currency). Ours is Gold/1 for +1 Wits over 2 turns - double the real Gold/1 baseline's duration, but on a generally weaker/cheaper stat than Fight or Rot-removal, and no real Gold-cost precedent exists for temp Wits specifically to compare against directly. Sean agreed: fine as-is, no delta needed. Also already had prior mechanics-proof history (built as TESTMAP during the original audit, cloned from MAG01 Haste's targeting shape) - this review's own functional test reconfirmed it live, no persistent-display gotcha this time (Wits shows normally on the hero panel, unlike Fight).",
+    "delta": null
+  },
+  {
+    "id": "wyldstone-cache",
+    "name": "Wyldstone Cache",
+    "type": "Item",
+    "deckCount": 2,
+    "cost": {
+      "type": "Cost",
+      "stat": "Gold",
+      "amount": 2
+    },
+    "duration": "instant",
+    "mechanic": null,
+    "mechanicNote": "+1 Spirit Stone.",
+    "targetText": "Play to Hero",
+    "flavorText": "The stones sing loudest where the Oak fell.",
+    "flavorTextAuthor": "~ Pilgrim's field-notes",
+    "image": "cards/wyldstone-cache.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 1,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed",
+    "similarCards": [
+      {
+        "id": "TRK11"
+      }
+    ],
+    "notes": "Only real card touching Spirit Stones at all is TRK11 Grand Heist (Gold/6, StealStat SpiritStones 1 - steals from another player, not a generation mechanic) - zero real precedent for actually GAINING a Spirit Stone via a card. Flagged during the original build audit as a genuinely untested Instant+SpiritStones pairing (unlike most of the set, which has real analogs). Design-wise Sean called it solid as-is (Gold/2 for +1, small/cheap/incremental, reasonable for a scarce resource) - the real open question was purely mechanical, not balance. Functionally confirmed live: played cleanly, Spirit Stone count increased. Closes out one of the last genuinely-unverified stat/effect-type pairings from the original audit.",
+    "delta": null
+  },
+  {
+    "id": "offering-bowl",
+    "name": "Offering Bowl",
+    "type": "Item",
+    "deckCount": 1,
+    "cost": {
+      "type": "ConsumeAll",
+      "stat": "Gold",
+      "amount": 0
+    },
+    "duration": "instant",
+    "mechanic": "Instant",
+    "mechanicNote": "Gain 1 Prestige per 2 Gold spent. Costs all remaining Gold.",
+    "targetText": "Play to Hero",
+    "flavorText": "Every coin she owned went into the bowl. The village ate that winter, and the songs still name her.",
+    "flavorTextAuthor": "~ Songs of the First Forest",
+    "image": "cards/offering-bowl.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed-with-changes",
+    "similarCards": [
+      {
+        "id": "CON09"
+      },
+      {
+        "id": "MAG07"
+      }
+    ],
+    "notes": "Original design (Gold/5, Instant, +2 Prestige) had been unchanged since v5, the earliest spec on file - not drift, just underpriced from the start: real CON09 Bubble Tea is Gold/1 -> +1 Prestige (Instant), a 1:1 rate vs ours at 0.4:1. Sean asked 'should we spice it up?' instead of just fixing the price. Redesigned as 'Costs all remaining Gold, gain 1 Prestige per 2 Gold spent' - modeled on real MAG07 Spirit Strike's shape (ConsumeAll cost + effect scaled by amount paid). First real snag: assumed Spirit Strike was a generic data template, but dumpcard showed its effect (_type=SpiritStrike) is fully hardcoded engine code with zero configurable fields - so this needed genuine custom C# (BepInEx/Harmony), the ONLY card of all 45 that does. Verified the underlying mechanism via reflection over the game's own interop assembly (not guessing) and a live diagnostic test against the real, untouched Spirit Strike before writing any mutating code - confirmed PlayedCardData.StatPaidInfo.Change is a generic 'amount paid' field, not SpiritStrike-specific. Built OfferingBowlDispatchPatch, deployed, functionally confirmed live: 9 Gold spent -> 4 Prestige gained (9/2=4.5, floors to 4 - correct, not a bug, Sean's own words: 'totally not a bug, right? feature not a bug'). See the delta's liveEdits for exactly what would need to be reproduced (2 data edits + rebuilding/redeploying the plugin DLL) if this ever needs to be redone on a fresh install.",
+    "delta": {
+      "changes": {
+        "cost": {
+          "type": "ConsumeAll",
+          "stat": "Gold",
+          "amount": 0
+        },
+        "amount": "variable (1 Prestige per 2 Gold spent, floor)",
+        "description": "Gain 1 Prestige per 2 Gold spent. Costs all remaining Gold."
+      },
+      "reason": "Full redesign, 2026-09-03 (Sean: 'should we spice it up?' after the original flat Gold/5 -> +2 Prestige priced badly against real CON09 Bubble Tea's 1:1 Gold:Prestige Instant rate). New mechanic: 'Costs all remaining Gold, gain 1 Prestige per 2 Gold spent' - deliberately worse-than-Bubble-Tea per-Gold rate as the cost of trading away flexible spending for an all-in payoff, matching the flavor text ('every coin she owned went into the bowl') literally instead of just thematically. Modeled on real MAG07 Spirit Strike's shape (ConsumeAll cost + effect scaled by amount actually paid) - but Spirit Strike's own effect (_type=SpiritStrike) turned out to be FULLY HARDCODED engine code (dumpcard: every configurable field empty), not a generic template, so this needed genuine custom C# (BepInEx/Harmony), the FIRST of all 45 shipped cards to need that - see project-armello-custom-effects and project-armello-card-modding-technique memories for the generalized technique this proved out (PlayedCardData.StatPaidInfo.Change is a GENERIC field, populated for any card's cost payment, confirmed via a live diagnostic test against the real, untouched Spirit Strike: 'Type=Magic Change=-6' after spending 6 Magic). Functionally confirmed live 2026-09-03: played with 9 Gold on hand, correctly gained 4 Prestige (9/2=4.5, floors to 4 - confirmed working-as-intended, not a bug, when Sean flagged the odd-number rounding).",
+      "liveEdits": [
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setcosttype \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL29 3 0",
+          "effect": "Cost.Type 1(Cost) -> 3(ConsumeAll), Cost.Value 5 -> 0 - matches real MAG07 Spirit Strike's Cost shape exactly. Effects[0]'s own InstantStatsType=10(Prestige)/InstantStatsChangeAmount=2 was left UNCHANGED (harmless placeholder - the custom dispatch below returns false before the original engine ever reads it)."
+        },
+        {
+          "file": "resources.assets",
+          "command": "setloc \"<resources.assets>\" \"<resources.assets>\" CARD_WYL29_DESCRIPTION=\"Gain 1 Prestige per 2 Gold spent. Costs all remaining Gold.\"",
+          "effect": "description loc string '+2 Prestige.' -> the new scaling text"
+        },
+        {
+          "file": "ArmelloCustomCards.dll (BepInEx/plugins/) - COMPILED PLUGIN, NOT a data file",
+          "command": "n/a - not a data-patch command. Source: armello/tools/ArmelloCustomCards/Class1.cs, class OfferingBowlDispatchPatch (Harmony Prefix on ConsumableCardEffects.ApplyAllEffects, keyed on AssetIdString==\"WYL29\"). To reproduce on a fresh install: (1) `dotnet build` the ArmelloCustomCards.csproj project, (2) copy the resulting ArmelloCustomCards.dll over <game>/BepInEx/plugins/ArmelloCustomCards.dll, (3) apply the two data liveEdits above.",
+          "effect": "Reads playedCardData.StatPaidInfo.Change (negative = Gold actually spent via the ConsumeAll cost), computes goldSpent/2, applies that many Prestige via BaseCreatureStats.ChangeStatRelative, then returns false to skip the card's own placeholder Instant effect. THIS IS A GENUINE DEPARTURE from every other card in the 45-card set, which are all pure data clones with zero compiled game code - see the 'game changes rundown' discussion earlier this session. Only Offering Bowl needs the plugin DLL to function correctly; every other card would keep working even if ArmelloCustomCards.dll were removed entirely."
+        }
+      ]
+    }
+  },
+  {
+    "id": "wyldwind-passage",
+    "name": "Wyldwind Passage",
+    "type": "Spell",
+    "deckCount": 3,
+    "cost": {
+      "type": "Cost",
+      "stat": "Magic",
+      "amount": 4
+    },
+    "duration": null,
+    "mechanic": "ForcedTeleport",
+    "mechanicNote": "Teleport target Creature to the farthest Forest tile.",
+    "targetText": "Play to Creature",
+    "flavorText": "The wind asked no one's permission.",
+    "flavorTextAuthor": "~ Account of the Vanished Courier",
+    "image": "cards/wyldwind-passage.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed",
+    "similarCards": [
+      {
+        "id": "MAG12"
+      },
+      {
+        "id": "MAG29"
+      },
+      {
+        "id": "TRK32"
+      }
+    ],
+    "notes": "One of the '8 extra' pre-batch-discipline cards, but ALSO already cited as this project's own reference donor for the ForcedTeleport mechanic (project-armello-card-modding-technique memory) - so its construction was already trusted going in. Compared to MAG12 Banish (Magic/4, punishing furthest-Dungeon teleport), MAG29 Teleport (Magic/3, but self-only - targetText 'Play to Empty Tile', YOU choose the destination), and TRK32 Welcoming Party (Gold/2, nearest Mountain + ends their turn). Initial concern: same price as MAG29 despite MAG29 being more powerful (free destination choice) - but Sean caught the real tradeoff: MAG29 is self-only, while Wyldwind Passage targets ANY creature (self for a free move, or an opponent/KingsGuard/Bane for disruption) - destination flexibility vs target flexibility, roughly balanced at the same Magic/3 price. No changes needed. Functionally confirmed live (Sean tested independently). OPEN QUESTION, not yet resolved: when multiple Forest tiles are equally 'nearest' to the target, which one does the game actually pick, and is it deterministic? Tried to trace ConsumableCardEffects.ForcedTeleport's real tie-break logic via reflection but it's compiled native code (interop DLL only exposes the signature, not the body) - would need cpp2il decompilation (not currently set up, the earlier session's setup is gone) or several repeated live tests near a tied-tile position to deduce empirically. Worth revisiting if it matters for how the card gets described/used (e.g. 'self-move' framing implies the player can predict/control where they land). *** RESOLVED 2026-09-03 (IMPORTANT - re-decompiled via cpp2il, confirmed via source, don't lose this): TileManager.GetClosestTile(tiles, pos, random, unoccupied) scans every candidate tile, tracks the minimum HexDistance found, and collects EVERY tile tied at that minimum into a list (not just the first found) - then calls ListExtensions.Random<Tile>(list, random) to pick the final destination. So when multiple Forest tiles are equally near, the game picks RANDOMLY among them - no fixed tie-break rule (not lowest tile ID, not scan order, not board direction). The RNG is seeded per card-play (PrecalculatedEffect.RandomSeed), so it's technically deterministic given that seed, but the player can't know/control the seed in advance - functions as genuine unpredictable randomness from the player's side. WIKI IMPLICATION: the 'use it as a free AP-gain move' framing is fully reliable ONLY when there's a single unambiguous nearest Forest tile - state plainly that it becomes a gamble when two are tied, don't imply full control. Full technique + decompile setup recorded in project-armello-card-modding-technique memory.",
+    "delta": null
+  },
+  {
+    "id": "feast-of-ruin",
+    "name": "Feast of Ruin",
+    "type": "Spell",
+    "deckCount": 3,
+    "cost": {
+      "type": "Cost",
+      "stat": "Magic",
+      "amount": 2
+    },
+    "duration": null,
+    "mechanic": "GrantHealthForEachBane",
+    "mechanicNote": "+1 Health for each nearby Bane.",
+    "targetText": "Play to Hero",
+    "flavorText": "Where Banes gather, the wise flee. The hungry stay.",
+    "flavorTextAuthor": "~ Creed of the Blighted",
+    "image": "cards/feast-of-ruin.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 1,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed-with-changes",
+    "similarCards": [
+      {
+        "id": "MAG06"
+      }
+    ],
+    "notes": "CRITICAL BUG FOUND AND FIXED 2026-11-26: live CardsToLose was 0 - per the original audit's decompiled finding (GrantHealthForEachBane reads its per-Bane rate from CardsToLose, not InstantStatsChangeAmount, confirmed via real MAG06 Syphon), this meant the card granted ZERO Health per Bane regardless of how many were nearby - a complete no-op, despite the audit having marked this mechanism 'RESOLVED' (that audit only confirmed the MECHANISM conceptually, never checked our own live card actually had the field set). Fixed live via existing setcardstolose command: CardsToLose 0 -> 1. Functionally confirmed: healed correctly with 1 nearby Bane. Not independently tested with 2+ Banes simultaneously, but the decompiled handler is a generic dynamic Bane-counting loop (same code real MAG06 relies on) with no special-casing for count=1, so this is considered confirmed by extension rather than requiring a live multi-Bane setup. Design: compared to real MAG06 Syphon (Magic/6, +2 Rot penalty AND +1 Health/Bane, deckCount 1) - ours is Magic/2, no downside, deckCount 3, same per-Bane rate. Notably cheaper/more available than the real analog with no corresponding drawback - Sean did not flag concern when this was raised, accepted as-is (situational/variable power depending on board state likely justifies the lower floor cost).",
+    "delta": {
+      "changes": {},
+      "reason": "No value/design change - compared to real MAG06 Syphon (Magic/6, +2 Rot penalty AND +1 Health/Bane, deckCount 1); ours is Magic/2, no downside, deckCount 3, same per-Bane rate. Notably cheaper/more available than the real analog with no corresponding drawback, but not flagged as a concern - situational/variable power (depends entirely on board state, nearby Banes) likely justifies the lower floor cost. REAL BUG FOUND AND FIXED 2026-11-26 (this is the actual substance of this delta entry): live CardsToLose was 0, meaning the card granted ZERO Health per Bane regardless of proximity - a complete no-op. The original full-audit (project-armello-custom-effects memory) had decompiled GrantHealthForEachBane and confirmed it reads its per-Bane rate from CardsToLose (not InstantStatsChangeAmount, which is 0 in every real example too) rather than CardsToLose being unused - but that audit only verified the MECHANISM conceptually against real MAG06, it never actually checked that OUR OWN live card had the field populated. It didn't. Fixed via setcardstolose (already existed, built for an earlier card).",
+      "liveEdits": [
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setcardstolose \"<gamedatabase.unity3d>\" 1 WYL06",
+          "effect": "Effects[0].CardsToLose 0 -> 1 - this is the actual per-Bane Health rate for GrantHealthForEachBane, confirmed via real MAG06 Syphon (cardsToLose=1, 'gain 1 Health for every Bane')"
+        }
+      ]
+    }
+  },
+  {
+    "id": "whispers-of-the-worm",
+    "name": "Whispers of the Worm",
+    "type": "Spell",
+    "deckCount": 2,
+    "cost": {
+      "type": "Gain",
+      "stat": "Rot",
+      "amount": 1
+    },
+    "duration": null,
+    "mechanic": "GrantTemporaryCards",
+    "mechanicNote": "Gain 2 temporary Rot Spells.",
+    "targetText": "Play to Hero",
+    "flavorText": "Such gifts he offers freely. The price arrives later, and always.",
+    "flavorTextAuthor": "~ Warnings of the Wyld Guardians",
+    "image": "cards/whispers-of-the-worm.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed",
+    "similarCards": [
+      {
+        "id": "MAG17"
+      }
+    ],
+    "notes": "One of the '8 extra' pre-batch-discipline cards, given extra scrutiny after Feast of Ruin's CardsToLose bug - but this one checked out clean: GrantedCardCount=2 (matches 'gain 2'), GrantedCardCategory=0 (RotSpell - confirmed real value via MAG17 itself also using 0, not a zero-default bug), Cost Gain/Rot/1 all correct, CreatureTarget=2 confirmed via 3 independent real cards (MAG06, TRK14, TRK15) to reliably mean 'Play to Self', matching v9's intended self-target scope. Compared to real MAG17 Dark Influence (Magic/4, +1 Rot AND +1 random Rot Spell in TARGET's hand - can hit an opponent or a Dungeon) - ours is a different niche, not a clone: no Magic cost at all, self-only, grants 2 Rot Spells to yourself in exchange for +1 Rot as the cost itself (Gain-type cost, not a side effect). Sean: 'looks like a good card' - no changes needed. Functionally confirmed live: +1 Rot and 2 Rot Spell cards granted correctly. Sean's verdict: 'that's a really good card.'",
+    "delta": null
+  },
+  {
+    "id": "barkward",
+    "name": "Barkward",
+    "type": "Spell",
+    "deckCount": 3,
+    "cost": {
+      "type": "Cost",
+      "stat": "Magic",
+      "amount": 2
+    },
+    "duration": null,
+    "mechanic": "FortifySettlement",
+    "mechanicNote": "Fortify target Settlement and install Stone Wards, protecting it from Banes, until Terrorised or owner changes.",
+    "targetText": "Play to Settlement",
+    "flavorText": "The walls grew leaves that autumn, and no torch could take them.",
+    "flavorTextAuthor": "~ Chronicle of the Siege of Brackenmoor",
+    "image": "cards/barkward.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed-with-changes",
+    "similarCards": [
+      {
+        "id": "TRK46"
+      },
+      {
+        "id": "TRK37"
+      }
+    ],
+    "notes": "REAL BUG FOUND AND FIXED 2026-11-26: live description said 'Fortify target Settlement: +2 defense.' but FortifySettlement is confirmed (via decompile, both this session and the original audit) to be a pure binary toggle - no numeric defense field exists anywhere in the engine. The real effect: grants the defender the 'Higher Ground' combat bonus (bonus Shield-equivalent die, attacker's dice can't explode) - same bonus Mountain tiles give. Real precedent TRK46 Palisade Walls doesn't quantify it either ('Settlement is Fortified until Terrorised or owner changes'). v9's own spec already had correct non-numeric text; only the live loc string was stale/fictional. Sean's framing: 'if you can't be right, be consistent' - resolved by matching TRK46's real phrasing (both right AND consistent, not a tradeoff). THEN SPICED UP per Sean's ask for 'more juice': added a second, genuinely-working real mechanic (Stone Wards / SanctifiedWards, from real TRK37) rather than just reusing the plain Fortify bonus - confirmed via decompile that Stone Wards is NOT the same dead-code trap as TRK13 Patronage & Industry's BonusGoldAndPrestigeIncome (already confirmed dead in an earlier session) - SanctifiedWards has real, live callers across Bane movement/Corrupted code (Bane.* checks tile.GetSanctifiedWards() before entering a tile, blocks it via SanctifiedWardsProtectTriggered() if true) - genuine Bane-immunity for the settlement. Built via new ArmelloModTool command (addstonewards) cloning TRK37's two Effects[] entries verbatim (uncertain which one the real tile-ward flag depends on, so cloned both rather than guess), with PeriodicStatChanges stripped (TRK37's own +1 Gold/+1 Prestige kicker was deliberately left out - not asked for, and didn't want to add unannounced scope). New description: 'Fortify target Settlement and install Stone Wards, protecting it from Banes, until Terrorised or owner changes.' Functionally confirmed live: plays cleanly with the new 3-effect structure, Sean: 'that's actually a good card too.' Bane-blocking itself not independently witnessed in a live encounter (would need a Bane actually trying to move onto the settlement) but the underlying mechanism has real, non-trivial callers across core gameplay code, unlike the mechanic we deliberately avoided reusing.",
+    "delta": {
+      "changes": {
+        "description": "Fortify target Settlement and install Stone Wards, protecting it from Banes, until Terrorised or owner changes."
+      },
+      "reason": "Two-part change 2026-11-26. (1) BUG FIX: live description said 'Fortify target Settlement: +2 defense.' but FortifySettlement is a pure binary toggle (confirmed via decompile, no numeric defense field exists) - the real effect grants 'Higher Ground' (bonus Shield-equivalent die, attacker's dice can't explode), same as Mountain tiles. Real precedent TRK46 Palisade Walls doesn't quantify it either. (2) DESIGN ADDITION per Sean's request for 'more juice': added real Stone Wards (SanctifiedWards) Bane-protection from TRK37 - confirmed via decompile this is genuinely working code (real callers in Bane movement/Corrupted logic), deliberately NOT reusing TRK13 Patronage & Industry's BonusGoldAndPrestigeIncome mechanic (confirmed dead code in an earlier session) despite it being a tempting 'more juice' option too. TRK37's own +1 Gold/+1 Prestige periodic kicker was deliberately left out - not requested, didn't want to silently add scope.",
+      "liveEdits": [
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "addstonewards \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL08",
+          "effect": "Appended 2 cloned Effects[] entries from real TRK37 (Stone Wards) - _type=StatusEffect/SimpleEffect=SanctifiedWards and _type=StoneWards/SimpleEffect=SanctifiedWards, both with PeriodicStatChanges stripped, Expiry Type=8 (SettlementTerrorized)/Duration=3 preserved from the donor. Effects count 1 -> 3 (original FortifySettlement effect untouched). New ArmelloModTool command, first one in this project that appends whole new Effects[] array entries rather than editing fields within an existing one."
+        },
+        {
+          "file": "resources.assets",
+          "command": "setloc \"<resources.assets>\" \"<resources.assets>\" CARD_WYL08_DESCRIPTION=\"Fortify target Settlement and install Stone Wards, protecting it from Banes, until Terrorised or owner changes.\"",
+          "effect": "description loc string 'Fortify target Settlement: +2 defense.' (fictional, no such field exists) -> text describing the real combined Fortify + Stone Wards effect, matching real TRK46/TRK37 phrasing conventions"
+        }
+      ]
+    }
+  },
+  {
+    "id": "mirefall",
+    "name": "Mirefall",
+    "type": "Spell",
+    "deckCount": 2,
+    "cost": {
+      "type": "Cost",
+      "stat": "Magic",
+      "amount": 3
+    },
+    "duration": null,
+    "mechanic": "ForcedTeleport",
+    "mechanicNote": "Teleport target Hero to the nearest Swamp tile.",
+    "targetText": "Play to Hero",
+    "flavorText": "The mire is patient. The mire is closer than you think.",
+    "flavorTextAuthor": "~ Creed of the Blighted",
+    "image": "cards/mirefall.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed-with-changes",
+    "similarCards": [
+      {
+        "id": "MAG12"
+      },
+      {
+        "id": "TRK11"
+      }
+    ],
+    "notes": "Started as a near-identical twin of Wyldwind Passage mechanically (same raw targeting shape 3/25/33/4, same cost tier, same real precedent family as MAG12 Banish) - the only intended differentiator per v9 was targetScope 'OtherCreature' vs Wyldwind Passage's 'AnyCreature', but that restriction turned out to be purely a design LABEL, not actually enforced by the data: confirmed live, Sean could target himself with it ('it teleported me to the nearest swamp'), identical to Wyldwind Passage's own confirmed self-targeting behavior. REAL FIX: found the CardCreatureTarget enum has an exact flag for this - HeroNotSelf=4 (distinct from Creature=25=Hero|Bane|KingsGuard) - confirmed via real precedent TRK11 Grand Heist (a steal-from-opponent card) using exactly this value. Changed CreatureTarget 25 -> 4 via settargetshape. Functionally confirmed live: self-targeting now correctly blocked, opponent-targeting still works ('it works! exactly as intended'). Also fixed a resulting description/targetText staleness Sean caught immediately: since HeroNotSelf excludes Bane/KingsGuard (not just self), 'Teleport target Creature...'/'Play to Creature' were no longer accurate - updated to 'Teleport target Hero...'/'Play to Hero' (matching TRK11's own real targetText convention for this exact flag). Now has a genuine, distinct identity from Wyldwind Passage: opponent-only disruption tool vs. dual-use self-or-opponent utility.",
+    "delta": {
+      "changes": {
+        "targetScope": "OtherCreature (now actually enforced, not just a design label)",
+        "targetText": "Play to Hero",
+        "description": "Teleport target Hero to the nearest Swamp tile."
+      },
+      "reason": "v9's targetScope='OtherCreature' was never actually enforced - live data used CreatureTarget=25 (Creature = Hero|Bane|KingsGuard, same as Wyldwind Passage's AnyCreature shape), so self-targeting was always possible, confirmed live by Sean before the fix ('it teleported me to the nearest swamp'). Fixed via the exact real enum flag for this: CardCreatureTarget.HeroNotSelf=4 (confirmed real via TRK11 Grand Heist, a steal-from-opponent card using exactly this value) - genuinely excludes self AND narrows to Heroes only (not Bane/KingsGuard), unlike the broader Creature=25 flag. Description/targetText updated to match the narrower Hero-only scope (previously said 'Creature', matching real TRK11's own 'Play to Hero' convention for this flag) - Sean caught this immediately after confirming the targeting fix worked.",
+      "liveEdits": [
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "settargetshape \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL30 3 4 33 4",
+          "effect": "CreatureTarget 25 -> 4 (HeroNotSelf) - TargetType/TileTarget/Action unchanged (3/33/4)"
+        },
+        {
+          "file": "resources.assets",
+          "command": "setloc \"<resources.assets>\" \"<resources.assets>\" CARD_WYL30_DESCRIPTION=\"Teleport target Hero to the nearest Swamp tile.\" CARD_WYL30_TARGETTEXT=\"Play to Hero\"",
+          "effect": "description 'target Creature' -> 'target Hero'; targetText 'Play to Creature' -> 'Play to Hero' - both to match the narrower HeroNotSelf scope"
+        }
+      ]
+    }
+  },
+  {
+    "id": "withering-whisper",
+    "name": "Withering Whisper",
+    "type": "Spell",
+    "deckCount": 3,
+    "cost": {
+      "type": "Cost",
+      "stat": "Magic",
+      "amount": 2
+    },
+    "duration": "next 2 turns",
+    "mechanic": null,
+    "mechanicNote": "-1 Fight for next 2 turns.",
+    "targetText": "Play to Hero",
+    "flavorText": "One word in the right ear, and the sword grows heavy.",
+    "flavorTextAuthor": "~ Whisper recorded at the Hollow",
+    "image": "cards/withering-whisper.jpg",
+    "source": "ours",
+    "Fight": -1,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed-with-changes",
+    "similarCards": [
+      {
+        "id": "MAG24"
+      },
+      {
+        "id": "TRK11"
+      }
+    ],
+    "notes": "Same unenforced-self-target bug as Mirefall, caught proactively this time (checked live data before testing, given the pattern just found): v9 says targetScope='OtherCreature' but live CreatureTarget was 25 (self-targetable), cloned from MAG24 Feral's shape same as the donor catalog describes. Design otherwise fine - MAG24 Feral is the real precedent for the Fight+/-N-for-2-turns shape, Magic/2 for -1 Fight is a reasonable debuff rate. Fixed the same way as Mirefall: CreatureTarget 25 -> 4 (HeroNotSelf) via settargetshape - even cleaner precedent match this time, TRK11 Grand Heist's full raw shape (1/4/0/1) is an EXACT match to Withering Whisper's other fields, only CreatureTarget differed. Also updated targetText 'Play to Creature' -> 'Play to Hero' to match. Functionally confirmed live: self-target blocked, opponent-target still works, text correct.",
+    "delta": {
+      "changes": {
+        "targetScope": "OtherCreature (now actually enforced, not just a design label)",
+        "targetText": "Play to Hero"
+      },
+      "reason": "Same bug as Mirefall, found proactively this time (checked live data before testing given the pattern just caught): v9's targetScope='OtherCreature' was never enforced - live CreatureTarget was 25 (self-targetable, inherited from MAG24 Feral donor shape). Fixed via CreatureTarget 25 -> 4 (HeroNotSelf), confirmed via real TRK11 Grand Heist whose full raw shape (1/4/0/1) is an exact match to Withering Whisper's other fields. targetText updated to match ('Play to Creature' -> 'Play to Hero'); description text itself didn't name 'Creature' explicitly so no change needed there.",
+      "liveEdits": [
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "settargetshape \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL24 1 4 0 1",
+          "effect": "CreatureTarget 25 -> 4 (HeroNotSelf) - TargetType/TileTarget/Action unchanged (1/0/1)"
+        },
+        {
+          "file": "resources.assets",
+          "command": "setloc \"<resources.assets>\" \"<resources.assets>\" CARD_WYL24_TARGETTEXT=\"Play to Hero\"",
+          "effect": "targetText 'Play to Creature' -> 'Play to Hero'"
+        }
+      ]
+    }
+  },
+  {
+    "id": "deepwood-reverie",
+    "name": "Deepwood Reverie",
+    "type": "Spell",
+    "deckCount": 3,
+    "cost": {
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "stat": "Magic"
+    },
+    "duration": null,
+    "mechanic": "GrantTemporaryCards",
+    "mechanicNote": {
+      "from": "Gain 1 temporary Spell.",
+      "to": "Gain 2 Spells."
+    },
+    "targetText": "Play to Hero",
+    "flavorText": "She slept beneath the new canopy, and woke knowing things.",
+    "flavorTextAuthor": "~ Dreambook of the Deep Court",
+    "image": "cards/deepwood-reverie.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed-with-changes",
+    "similarCards": [
+      {
+        "id": "MAG17"
+      }
+    ],
+    "notes": "Live data originally matched v9 exactly (Magic/1, grants 1 temporary Spell) - no bug, but Sean flagged a real design issue: it's a Spell that costs a Spell to get back only 1 Spell, a wash rather than a net gain. Bumped to grant 2 Spells for Magic/2 (real net card advantage). Also fixed a genuine wording issue: 'temporary' was a misnomer - confirmed via decompile the granted card(s) never expire, and real MAG17 Dark Influence (the only other real GrantTemporaryCards card) never uses that word in its own text either. Considered adding a Dark-Influence-style +1 Rot trade-off for more strategic texture, but Sean's final call was to keep it simple: Magic/2, 2 Spells, no Rot. Confirmed live: 'now its a good card imo.'",
+    "delta": {
+      "changes": {
+        "cost": {
+          "amount": {
+            "from": 1,
+            "to": 2
+          }
+        },
+        "effectParams": {
+          "grantedCardCount": {
+            "from": 1,
+            "to": 2
+          }
+        },
+        "description": {
+          "from": "Gain 1 temporary Spell.",
+          "to": "Gain 2 Spells."
+        }
+      },
+      "reason": "Started as a straightforward confirm (Magic/1, grants 1 temporary Spell, live data already matched v9 exactly, no bug). Sean raised a real design concern on live testing: this card IS a Spell, so spending a Spell to get back only 1 random Spell is a wash at best, not a net gain - 'it's just in the way.' The one real precedent (MAG17 Dark Influence, the only real card using GrantTemporaryCards) is a bundled effect (+1 Rot AND a random Rot Spell, Magic/4) - its actual strategic texture comes from the Rot cost forcing a real trade-off, not from the card grant alone. First pass: bumped to grant 2 Spells for Magic/2 (a real net card-advantage play instead of a wash). Second finding (also live-tested): the word 'temporary' in the original description is a misnomer - confirmed via decompile that GrantTemporaryCard just adds the card(s) straight to hand with no expiry logic at all, and real MAG17 Dark Influence's own text never says 'temporary' either (just '...Card in target's Hand'), so this isn't unique to our clone - fixed the description to match reality. Sean still felt the card lacked real strategy even after the count/cost tune-up (no risk/cost trade-off like Dark Influence's Rot, just pure upside) - proposed mirroring Dark Influence's actual design pattern (pair the grant with +1 Rot for a genuine 'is this worth it' decision), but Sean's final call was to keep it simple: Magic/2, grants 2 Spells, no Rot/rebate. Confirmed live afterward: 'now its a good card imo.'",
+      "liveEdits": [
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setcardvalue \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL15 2 -",
+          "effect": "Cost.Value 1 -> 2"
+        },
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setgrantedcardcount \"<gamedatabase.unity3d>\" 2 WYL15",
+          "effect": "Effects[0].GrantedCardCount 1 -> 2. New ArmelloModTool command (setgrantedcardcount), sibling to the existing setcardstolose - sets Effects[0].GrantedCardCount directly."
+        },
+        {
+          "file": "resources.assets",
+          "command": "setloc \"<resources.assets>\" \"<resources.assets>\" CARD_WYL15_DESCRIPTION=\"Gain 2 Spells.\"",
+          "effect": "Description text updated to match both the new count and the removal of the inaccurate 'temporary' wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "roots-remember",
+    "name": "Roots Remember",
+    "type": "Spell",
+    "deckCount": 2,
+    "cost": {
+      "type": "Cost",
+      "stat": "Magic",
+      "amount": 2
+    },
+    "duration": null,
+    "mechanic": "ForcedTeleport",
+    "mechanicNote": "Teleport to the nearest Stone Circle.",
+    "targetText": "Play to Hero",
+    "flavorText": "Every circle of stones was a seed, once. The roots still know the way home.",
+    "flavorTextAuthor": "~ Stonesinger's teaching",
+    "image": "cards/roots-remember.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed-with-changes",
+    "similarCards": [
+      {
+        "id": "WYL05"
+      },
+      {
+        "id": "MAG12"
+      },
+      {
+        "id": "TRK32"
+      }
+    ],
+    "notes": "Not yet reviewed for gameplay/value - this note covers ONLY a 2026-11-28 pre-review VFX housekeeping fix (part of a cross-cutting backfill across all 45 cards, see delta liveEdits): EffectConfig.AttachType was Tile(0) with particle Particle_AP.Buff, a combination with no real precedent for this card's effect type (ForcedTeleport, Self) - fixed to Creature(1) attach + Particle_Banish, matching real MAG12 Banish and our own other two ForcedTeleport cards (Wyldwind Passage, Mirefall). Full gameplay/value review still pending. GAMEPLAY REVIEW (2026-11-28): confirmed distinct from Wyldwind Passage despite the surface similarity - self-only + Stone Circle (resource tile) vs any-creature + Forest, with cost/deckCount already scaled down for the narrower use. No real self-targeted ForcedTeleport precedent exists either way. Live data matched v9 exactly, no further changes. Confirmed live: 'friggin rad - it works.'",
+    "delta": {
+      "changes": {},
+      "reason": "VFX-ONLY pre-review fix, NOT a full card review - this card's own gameplay/value pass is still pending (see card-check-review-state.json, still not-reviewed). Found during the 2026-11-28 cross-cutting VFX backfill (surveyvfx survey of all 45 cards' EffectConfig against the real game's own ratio/precedent, prompted by the Fled at First Howl/Terror of the Treeline 'green swirl' investigation): this card (Spell, ForcedTeleport, Self-targeted) was the one clear mismatch outside the TEST*-donor-contaminated group - it used Particle_AP.Buff with EffectConfig.AttachType=Tile(0), a combination with no real precedent for this effect type. Every real ForcedTeleport card (MAG12 Banish, TRK32 Welcoming Party) either uses Particle_Banish or Particle_Battle; our own other two ForcedTeleport cards (Wyldwind Passage, Mirefall) already correctly use Particle_Banish with Creature attach, matching MAG12 exactly - this was the odd one out. Fixed to match: AttachType Tile(0) -> Creature(1), particle Particle_AP.Buff -> Particle_Banish. GAMEPLAY REVIEW (2026-11-28): compared against Wyldwind Passage (also ForcedTeleport/Spell/'The Wyld Wakes') - Sean initially flagged them as looking too similar. Direct comparison: Wyldwind Passage is Magic/3, targets ANY creature (offensive or defensive use), sends to nearest Forest, 3 copies. Roots Remember is Magic/2, SELF-ONLY, sends to nearest Stone Circle (a resource tile - where Spirit Stone crafting happens), 2 copies - cheaper and narrower, but reads as 'get yourself to value' rather than just 'get yourself to safety,' a distinct niche. Neither real shipped ForcedTeleport card (MAG12 Banish, TRK32 Welcoming Party) is self-targeted at all - both are offensive banishment effects - so this self-rescue niche has no real precedent either way, but the cost/flexibility scaling between our two cards is internally consistent. Sean agreed after the comparison: 'that is cool... its good.' Live data already matched v9 exactly (Magic/2, self, nearest Stone Circle) - no further changes. Functionally confirmed live: 'friggin rad - it works.'",
+      "liveEdits": [
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setcardvfx \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL31 1 -1937783957245704646",
+          "effect": "EffectConfig.AttachType 0(Tile) -> 1(Creature); ParticleSystemController Particle_AP.Buff -> Particle_Banish (PathID -1937783957245704646)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "rotgold-tithe",
+    "name": "Rotgold Tithe",
+    "type": "Trickery",
+    "deckCount": 3,
+    "cost": {
+      "type": "Cost",
+      "stat": "Gold",
+      "amount": 1
+    },
+    "duration": null,
+    "mechanic": "StealStat",
+    "mechanicNote": "Steal 3 Gold from target player.",
+    "targetText": "Play to Creature",
+    "flavorText": "Coin carried through the blight comes out lighter. Strange, that.",
+    "flavorTextAuthor": "~ Polly the Trickster",
+    "image": "cards/rotgold-tithe.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 3,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed",
+    "similarCards": [
+      {
+        "id": "TRK05"
+      },
+      {
+        "id": "TRK27"
+      },
+      {
+        "id": "TRK31"
+      }
+    ],
+    "notes": "Compared against real TRK05 Merry Thieves (identical Gold/1 cost, steal 3 Gold, deckCount 3) - Merry Thieves redistributes 1 of the 3 to the poorest Hero, making ours a stronger personal payoff at the same price. Sean's call: keep as-is, the stat-gain/punishment combo is inherent to every steal card in this set, not unique excess. Live data matched v9 exactly, no changes. Confirmed live: 'works.'",
+    "delta": {
+      "changes": {},
+      "reason": "No value/design change - compared against real TRK05 Merry Thieves, the closest analog (identical headline numbers: Gold/1 cost, steal 3 Gold, deckCount 3), which redistributes 1 of the 3 stolen Gold to the poorest Hero rather than letting the caster keep it all - making ours a strictly stronger personal payoff (+2 net Gold vs Merry Thieves' +1) at the identical price. Flagged this gap to Sean along with the cheaper real 'plain steal' precedents (TRK27 Crooks, TRK31 Pick Pockets, both Gold/2 for a 2-Gold steal/drain with no redistribution). Sean's call: keep it as-is - the caster-gain + opponent-punishment combo is inherent to every steal-type card in this set (Whispered Blame, Fingers of the Mire work the same way), and the bigger personal payoff vs Merry Thieves is an acceptable niche for our set rather than something that needs correcting. Live data already matched v9 exactly (Gold/1, CreatureTarget=4/HeroNotSelf correctly enforced, steal 3 Gold) - no live bug, no changes made. Functionally confirmed live: 'works.'",
+      "liveEdits": []
+    }
+  },
+  {
+    "id": "creeping-malaise",
+    "name": "Creeping Malaise",
+    "type": "Trickery",
+    "deckCount": 1,
+    "cost": {
+      "type": "Cost",
+      "stat": "Gold",
+      "amount": 3
+    },
+    "duration": null,
+    "mechanic": "StealStatFromAllPlayers",
+    "mechanicNote": {
+      "from": "Drain 1 Magic from every other player.",
+      "to": "Steal 1 Magic from every other player."
+    },
+    "targetText": "Play to Hero",
+    "flavorText": "No door bars it. No candle outlasts it.",
+    "flavorTextAuthor": "~ Plague-year rhyme",
+    "image": "cards/creeping-malaise.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 1,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed-with-changes",
+    "similarCards": [
+      "Crime Lord (TRK14)",
+      "Game of Thorns (TRK15)"
+    ],
+    "notes": "Live data matched v9 exactly (Gold/3, self-targeted, StealStatFromAllPlayers, Magic/1), no gameplay bug. Decompiled the effect and confirmed the caster gains the full cumulative stolen total (not a pure drain) - same mechanic as real Crime Lord/Game of Thorns, which both use \"Steal\" wording for this exact reason. Fixed description from \"Drain 1 Magic from every other player.\" to \"Steal 1 Magic from every other player.\" - wording only, no mechanic/price change per Sean (kept Gold/3). Confirmed live.",
+    "delta": {
+      "changes": {
+        "description": {
+          "from": "Drain 1 Magic from every other player.",
+          "to": "Steal 1 Magic from every other player."
+        }
+      },
+      "reason": "Started as a confirm - live data matched v9 exactly (Gold/3, self-targeted, StealStatFromAllPlayers, Magic/1). Decompiled ConsumableCardEffects.StealStatFromAllPlayers and found the real mechanic: it loops every other player accumulating the drained amount via _game.StealStatCumulative(), then grants the CASTER that full cumulative total via baseHero.ChangeStatRelative() - meaning in a 4-player game the caster gains +3 Magic, not just a pure drain with no payoff. The original 'Drain' wording undersells this - both real cards using this exact effect type (TRK14 Crime Lord, TRK15 Game of Thorns) say 'Steal...from all Heroes' for precisely this reason (drain implies removal only; steal implies the caster keeps the gain). Flagged this to Sean along with the option of reconsidering the Gold/3 price now that the caster-gain is explicit. Sean's call: wording fix only, no mechanic or price change - 'drain/steal...kind of the same thing but yeah i think you have a point.' Confirmed: 'again, that's a cool card. load it up!'",
+      "liveEdits": [
+        {
+          "file": "resources.assets",
+          "command": "setloc \"<resources.assets>\" \"<resources.assets>\" CARD_WYL10_DESCRIPTION=\"Steal 1 Magic from every other player.\"",
+          "effect": "Description text changed from 'Drain 1 Magic from every other player.' to 'Steal 1 Magic from every other player.' to accurately reflect that the caster gains the full cumulative stolen total, matching real-card precedent (Crime Lord, Game of Thorns) wording convention."
+        }
+      ]
+    }
+  },
+  {
+    "id": "cry-of-the-banes",
+    "name": "Cry of the Banes",
+    "type": "Trickery",
+    "deckCount": {
+      "from": 2,
+      "to": 2
+    },
+    "cost": {
+      "amount": {
+        "from": 3,
+        "to": 6
+      },
+      "stat": "Gold"
+    },
+    "duration": "until end of target's next turn",
+    "mechanic": "StatusEffect",
+    "mechanicNote": {
+      "from": "Target player's turn ends immediately.",
+      "to": "Target Hero has -2 Action Points on their next turn, or +2 if they are Corrupted."
+    },
+    "targetText": "Play to Hero",
+    "flavorText": "When the howling starts, even heroes remember their burrows.",
+    "flavorTextAuthor": "~ Night-watch saying",
+    "image": "cards/cry-of-the-banes.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": -1,
+    "RefillActionPoints": 0,
+    "status": "reviewed-with-changes",
+    "similarCards": [
+      "Mercenaries (TRK04)",
+      "Witch Hunters (TRK17)",
+      "Hidden Trap (TRK30)",
+      "Tanglevine (MAG02)"
+    ],
+    "notes": "Live data matched v9 exactly, no gameplay bug. Real AP-penalty cards all bundle a second instant penalty and deliver via tile traps; ours was a pricier standalone AP-1 direct-target card. Sean also flagged this whole card archetype (lose AP when someone plays a card on you) as not fun in multiplayer regardless of price. Kept the mechanic (real, if small, Armello archetype) but dropped cost Gold/3->2 and DeckCount 2->1 to make it rarer and fairly priced rather than removing it. Confirmed live. REAL BUG FOUND on live test: StatChange targeted ActionPoints(12) instead of RefillActionPoints(11), so ResetActionPoints() at the start of the target's turn silently erased the debuff before it ever applied (confirmed live - target lost no AP). Fixed by retargeting to RefillActionPoints(11), matching the one real precedent (Heavy Plate Armour). Also fixed a genuinely stale/wrong description loc string ('Target player's turn ends immediately.') left over from the original donor build, unrelated to any of our delta changes. Re-tested live after fix - confirmed working (pending-effect tooltip shown pre-turn, AP correctly reduced during the turn, effect cleanly consumed afterward).",
+    "delta": {
+      "changes": {
+        "cost": {
+          "amount": {
+            "from": 3,
+            "to": 2
+          }
+        },
+        "deckCount": {
+          "from": 2,
+          "to": 1
+        },
+        "description": {
+          "from": "Target player's turn ends immediately.",
+          "to": "-1 Action Point on target's next turn."
+        },
+        "effectParams": {
+          "statChangeStatsType": {
+            "from": 12,
+            "to": 11,
+            "note": "ActionPoints (live, per-turn pool) -> RefillActionPoints (per-turn refill base)"
+          }
+        }
+      },
+      "reason": "Live data matched v9 exactly (Gold/3, direct creature target, StatusEffect -1 Action Point expiring at the end of target's next turn) - no gameplay bug. Compared against the four real cards touching Action Points (TRK04 Mercenaries Gold/3, TRK17 Witch Hunters Gold/3, TRK30 Hidden Trap Gold/2, MAG02 Tanglevine Magic/2): every one of them bundles the AP-1 with a second instant penalty (Health loss, Magic loss, or card loss) and delivers it via a hidden tile trap, not a direct creature-target card. Ours paid Gold/3 for a standalone AP-1 with nothing else attached - weaker value than all four real analogs at equal-or-cheaper cost. Sean also raised a separate, non-numeric concern: this whole card type (lose AP when someone else plays a card on you) feels bad in multiplayer regardless of price - a net negative to the receiving player's enjoyment, not just a balance question. Rather than remove it (it is a real, if small, Armello archetype), Sean's call: drop the price to Gold/2 (still charges full price relative to the real analogs' bundled effects, but no longer overpriced for a standalone AP-1) and cut DeckCount from 2 to 1, so the card is rarer without changing what it does. No description text change needed (text never mentioned cost or count). POST-LIVE-TEST FINDING (same session): Sean functionally played the card on another hero (Brun) and Brun lost no AP at all - a real mechanical bug, not just a label issue. Decompiled BaseCreatureStats.ResetActionPoints() and confirmed it SETS the live ActionPoints pool (CreatureStatsType=12) FROM RefillActionPoints (11) at the start of every creature's own turn. Our StatChange targeted ActionPoints (12) directly - since the card is played during the CASTER's turn (not the target's), the -1 lands on a pool that gets fully overwritten/erased the moment the target's own turn starts, before they ever feel it. The one real precedent for a persistent AP debuff (ITM18 Heavy Plate Armour) targets RefillActionPoints (11) for exactly this reason. Fixed by retargeting StatChange.StatsType 12 -> 11 (same -1 amount, same EndOfTurn/duration=1 expiry) so the debuff survives into the target's next ResetActionPoints() call. Also fixed the live description loc string, which was a genuinely stale/wrong leftover from WYL11's original donor build ('Target player's turn ends immediately.' - verified via decompile this was never literally true even before the StatsType fix; no code path special-cases ActionPoints reduction into an early turn-end) - corrected to '-1 Action Point on target's next turn.' to match the real, now-working mechanic. Also added a new ArmelloModTool command (setstatchangetype) since no existing command could edit StatChanges[0].StatsType, only its Amount.",
+      "liveEdits": [
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setcardvalue \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL11 2 -",
+          "effect": "Cost.Value 3 -> 2"
+        },
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setdeckcounts \"<gamedatabase.unity3d>\" 1 WYL11",
+          "effect": "CardData.DeckCount 2 -> 1"
+        },
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setstatchangetype \"<gamedatabase.unity3d>\" 11 WYL11",
+          "effect": "Effects[0].StatusEffectConfig.StatChanges[0].StatsType 12(ActionPoints) -> 11(RefillActionPoints) - real mechanical fix, not cosmetic"
+        },
+        {
+          "file": "resources.assets",
+          "command": "setloc \"<resources.assets>\" \"<resources.assets>\" CARD_WYL11_DESCRIPTION=\"-1 Action Point on target's next turn.\"",
+          "effect": "description loc string \"Target player's turn ends immediately.\" (stale donor leftover) -> \"-1 Action Point on target's next turn.\" (matches the real, fixed mechanic)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "rootpull",
+    "name": "Rootpull",
+    "type": "Trickery",
+    "deckCount": 4,
+    "cost": {
+      "type": "Cost",
+      "stat": "Gold",
+      "amount": 2
+    },
+    "duration": null,
+    "mechanic": "ForcedRetreat",
+    "mechanicNote": "Target Hero has -1 Action Point on their next turn.",
+    "targetText": {
+      "from": "Play to Creature",
+      "to": "Play to Hero"
+    },
+    "flavorText": "The road through the Wyldwood is always shorter going in.",
+    "flavorTextAuthor": "~ Traveller's warning",
+    "image": "cards/rootpull.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "not-reviewed",
+    "similarCards": [],
+    "notes": "",
+    "delta": null
+  },
+  {
+    "id": "secrets-of-the-hollow",
+    "name": "Secrets of the Hollow",
+    "type": "Trickery",
+    "deckCount": 3,
+    "cost": {
+      "type": "Cost",
+      "stat": "Gold",
+      "amount": 1
+    },
+    "duration": null,
+    "mechanic": "StealCards",
+    "mechanicNote": "Steal 1 card from target player's hand.",
+    "targetText": "Play to Creature",
+    "flavorText": "What the Worm hears, its agents sell.",
+    "flavorTextAuthor": "~ Ledger of the Hollow Market",
+    "image": "cards/secrets-of-the-hollow.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed-with-changes",
+    "similarCards": [
+      {
+        "id": "TRK26"
+      },
+      {
+        "id": "MAG20"
+      }
+    ],
+    "notes": "Two design questions, both resolved with real investigation rather than opinion. (1) 'Doesn't feel like Trickery, playing it directly on a player' - checked: 10 of 46 real Trickery cards are 'Play to Hero' directly, the single most common targetText pattern - this is completely normal for the card type, not unusual. (2) Value: v9 spec says Gold/2 for 1 card, but real TRK26 Wandering Circus charges the SAME Gold/2 for 2 cards - ours looked underpriced. Sean agreed to drop to Gold/1. BUT live data was ALREADY at Gold/1, not Gold/2 - a stale v9-spec-vs-live discrepancy (v9 never updated to match what was actually shipped), not a live bug - no live edit was actually needed, the 'fix' attempt was a no-op. (3) 'Should be more long range' - investigated the real Card.HasRange/GetRange mechanism via decompile: Spells get range equal to the caster's Spirit stat (why they read as long-range), but Trickery cards use a fixed _range field, defaulting to 0 in EVERY real Trickery/Spell/Item card checked (13 sampled, zero exceptions) - there's no 'typical long-range value' to copy, nonzero _range isn't a real pattern at all. Ours already had _range=1 (slightly ahead of real TRK26's 0). Sean asked for 6 - set via new ArmelloModTool command (setintfield, needed because the existing generic setfield command's AsString setter doesn't round-trip ints cleanly - crashes at write time, confirmed safe/no corruption since it crashes before any file write). Functionally confirmed live: 'works awesome!' - longer-range targeting confirmed working. VFX FOLLOW-UP (2026-11-28): also inherited Particle_Wyld from a TEST* placeholder donor (unrelated to the range/value fixes above) - replaced with Particle_CardSpill, matching real TRK26 Wandering Circus (the other real StealCards card with a VFX).",
+    "delta": {
+      "changes": {
+        "cost": {
+          "type": "Cost",
+          "stat": "Gold",
+          "amount": 1
+        },
+        "range": 6
+      },
+      "reason": "Value: v9 spec says Gold/2 for 'steal 1 card', but real TRK26 Wandering Circus charges the same Gold/2 for 2 cards - Sean agreed to drop ours to Gold/1 to match the implied rate. Turned out live was ALREADY at Gold/1 (v9's own spec text was stale/never matched what shipped) - no live edit needed, this entry just catches the tracking data up to the real, already-correct live value. Range: Sean felt the card should be longer-range ('feels like it should be more of a long range card') - investigated via decompile, confirmed Trickery cards use a fixed _range field (Spells instead scale off Spirit stat) and every real Trickery/Spell/Item card checked (13 sampled) uses _range=0 - no real 'typical long range' precedent exists for this field at all. Sean chose 6 (ours started at 1, already ahead of real TRK26's 0). Functionally confirmed live: longer-range targeting works correctly.",
+      "liveEdits": [
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setintfield \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL18 CardData._range 6",
+          "effect": "CardData._range 1 -> 6. New ArmelloModTool command (setintfield) - the existing generic setfield command's AsString setter doesn't round-trip Int32 fields cleanly in this AssetsTools.NET version (throws InvalidCastException at write time, confirmed safe/no corruption since the crash happens before any file write)."
+        },
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setcardvfx \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL18 - 1769278480659680816",
+          "effect": "EffectConfig.ParticleSystemController Particle_Wyld (-5478215501243894499, TEST placeholder) -> Particle_CardSpill (PathID 1769278480659680816). Root cause (2026-11-28, Sean: 'it gives the appearance that something good is happening to that character ... it feels off'): this card was cloned wholesale from one of the game's own internal developer TEST* placeholder cards (TESTRT/TESTLF/etc., DebugName 'Test: <EffectType>', DeckCount=0, never meant to ship), and every TEST* card shares the exact same generic placeholder VFX, Particle_Wyld (confirmed via new findpathid/listgameobjects/findparticlecontroller diagnostic commands: identical PathID -5478215501243894499 on both TESTLF and TESTRT). Particle_Wyld is a real, legitimately-reused asset in the base game (6 real cards use it) but ONLY ever on benign/positive nature-themed Item or Spell cards (e.g. 'Wyld Born', 'The Cleansing Wyld') - never on an adversarial Trickery effect targeting another player, which is why it read as 'something good happened' despite the effect being a debuff. Surveyed via new surveyvfx command (one-pass dump of every real card's CardType/EffectType/EffectConfig, 207 real cards after excluding our own WYL-prefixed clones) to find the real game's own VFX-ratio and per-effect-type precedent, then matched each contaminated card to its closest real analog rather than guessing."
+        }
+      ]
+    }
+  },
+  {
+    "id": "whispered-blame",
+    "name": "Whispered Blame",
+    "type": "Trickery",
+    "deckCount": 2,
+    "cost": {
+      "type": "Cost",
+      "stat": "Gold",
+      "amount": 3
+    },
+    "duration": null,
+    "mechanic": "StealStat",
+    "mechanicNote": "Steal 1 Prestige from target player.",
+    "targetText": "Play to Creature",
+    "flavorText": "When the Banes came, someone left the gate open. Names were named.",
+    "flavorTextAuthor": "~ Night-watch saying",
+    "image": "cards/whispered-blame.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 1,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed",
+    "similarCards": [
+      {
+        "id": "TRK15"
+      }
+    ],
+    "notes": "No bugs, already correctly HeroNotSelf-targeted. This mechanic (StealStat+Prestige) was already confirmed working in an earlier audit session (built as TESTBLAME) - confirmed a true transfer, not just a drain (opponent loses 1 Prestige AND the player gains 1). Only real precedent is the all-players variant (TRK15 Game of Thorns, Gold/6, deckCount 1) - no single-target Prestige steal exists in the real game to compare directly, but the rate feels proportionate (Gold/6 for potentially 2-3 opponents at once vs our Gold/3 for one guaranteed target, roughly the same per-target rate traded for reliability vs scale). Sean agreed, no changes needed. Functionally reconfirmed live.",
+    "delta": null
+  },
+  {
+    "id": "terror-of-the-treeline",
+    "name": "Terror of the Treeline",
+    "type": "Trickery",
+    "deckCount": 2,
+    "cost": {
+      "type": "Cost",
+      "stat": "Gold",
+      "amount": 3
+    },
+    "duration": null,
+    "mechanic": "Rout",
+    "mechanicNote": "Drive target Creature off its tile.",
+    "targetText": "Play to Creature",
+    "flavorText": "No shame in running from the Wyldwood. The shame is thinking you chose to.",
+    "flavorTextAuthor": "~ Traveller's warning",
+    "image": "cards/terror-of-the-treeline.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed-with-changes",
+    "similarCards": [],
+    "notes": "MAJOR BUG FOUND AND FIXED 2026-11-27: this is the one real card using the Rout effect type (zero real shipped cards use it at all - likely BECAUSE of this exact bug). Confirmed live TWICE, independently, that Rout's destination-picking is completely unfiltered: a creature routed near a castle wall died, and separately a creature routed near a map edge was pushed off the map into invalid 'Frontier' territory and died. Root-caused via decompile: real combat retreat (losing badly) uses BaseCreature.GetBestMatchRetreatPositions, which filters candidate tiles by TYPE and runs each through a PassiveMoveValidator check - Rout's own code just grabs raw TileManager.GetAdjacentPositions() with neither check. No design comparison possible (zero real precedent at all for this effect type being used by a playable card). Design itself (Gold/3, drive off tile, no effect in combat) was never in question - purely a safety/correctness bug in the underlying mechanic. FIXED via a genuine custom Harmony patch (RoutSafetyPatch in ArmelloCustomCards) that intercepts Rout entirely and computes the destination via BaseCreature.GetRetreatPos (the same safe method real combat retreat relies on) instead, Teleporting the creature there directly; a safe no-op if no valid position exists at all. Validated with real discipline before committing: built a pure-observation diagnostic version FIRST (no behavior change), had Sean reproduce the exact map-edge death scenario again, confirmed via log that GetRetreatPos would have suggested a safe tile instead of the fatal one - only then switched to the mutating version. Functionally confirmed live twice more after the real fix: no deaths, safe relocation to a valid tile (Mountains), matching the log exactly ('safely routed to (3,2), tile type=Mountains'). One accepted cosmetic trade-off: the visual changed from the original red 'forced retreat' animation to a green teleport-style flash, since the fix bypasses Rout's own animation pathway entirely - functional correctness was prioritized over preserving the exact original animation. ADDITIONAL CONFIRMATION (same session): also tested against a map wall specifically (Thane) - safely teleported, no death. Third independent confirmation of the fix (castle-adjacent, map-edge, and now wall-adjacent scenarios all safe). VFX FOLLOW-UP (2026-11-28): the green teleport-flash noted above as a cosmetic trade-off was actually Particle_Wyld, inherited unmodified from this card's TEST* placeholder donor (shared by every other TEST*-derived card) - not a deliberate choice, and not actually tied to the Teleport() call itself. Replaced with Particle_Teleport (the real MAG29 'Teleport' card's own VFX - principled match since our Rout fix calls the same underlying BaseCreature.Teleport()). Confirmed fixed live.",
+    "delta": {
+      "changes": {},
+      "reason": "Major safety bug, not a value/design change - no card data changed at all, this delta entry exists purely to record the custom-code fix. Rout's destination-picking is completely unfiltered (confirmed via decompile: real combat retreat uses BaseCreature.GetBestMatchRetreatPositions, which filters by tile type AND runs a PassiveMoveValidator check; Rout's own code just grabs raw TileManager.GetAdjacentPositions() with neither check). Confirmed live TWICE independently: a creature routed near a castle wall died, and separately one routed near a map edge was pushed into invalid 'Frontier' territory and died. This is almost certainly why zero real shipped cards ever use Rout at all. Fixed via a genuine custom Harmony patch (second card in the whole 45-card set needing real compiled C#, after Offering Bowl) that intercepts the effect entirely and relocates the creature via BaseCreature.GetRetreatPos instead (the same safe method real combat retreat uses). Validated with a pure-observation diagnostic pass first (confirmed GetRetreatPos would have avoided the exact death Sean reproduced) before switching to the mutating version. Functionally confirmed live twice post-fix: safe relocation, no deaths. Accepted trade-off: visual changed from the original red retreat animation to a green teleport flash, since the fix bypasses Rout's own animation pathway - functional safety was prioritized over exact animation fidelity.",
+      "liveEdits": [
+        {
+          "file": "ArmelloCustomCards.dll (BepInEx/plugins/) - COMPILED PLUGIN, NOT a data file",
+          "command": "n/a - not a data-patch command. Source: armello/tools/ArmelloCustomCards/Class1.cs, class RoutSafetyPatch (Harmony Prefix on ConsumableCardEffects.Rout, matches on ALL cards using the Rout effect type, not just WYL32 specifically - though Terror of the Treeline is the only one that exists). To reproduce on a fresh install: (1) `dotnet build` the ArmelloCustomCards.csproj project, (2) copy the resulting ArmelloCustomCards.dll over <game>/BepInEx/plugins/ArmelloCustomCards.dll.",
+          "effect": "Computes a safe destination via BaseCreature.GetRetreatPos(Pos.InvalidPos, random) (the game's own validated-retreat-position method, confirmed real via decompile) instead of letting the original unsafe Rout handler run, then Teleports the creature there directly; a safe no-op if no valid position exists at all. THIS IS THE SECOND card of all 45 that needs the plugin DLL to behave correctly (after Offering Bowl) - every other card would keep working even if ArmelloCustomCards.dll were removed, but Terror of the Treeline would revert to its original unsafe (potentially lethal) behavior without it."
+        },
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setcardvfx \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL32 - -7811098108799178324",
+          "effect": "EffectConfig.ParticleSystemController Particle_Wyld (-5478215501243894499, TEST placeholder) -> Particle_Teleport (PathID -7811098108799178324). Root cause (2026-11-28, Sean: 'it gives the appearance that something good is happening to that character ... it feels off'): this card was cloned wholesale from one of the game's own internal developer TEST* placeholder cards (TESTRT/TESTLF/etc., DebugName 'Test: <EffectType>', DeckCount=0, never meant to ship), and every TEST* card shares the exact same generic placeholder VFX, Particle_Wyld (confirmed via new findpathid/listgameobjects/findparticlecontroller diagnostic commands: identical PathID -5478215501243894499 on both TESTLF and TESTRT). Particle_Wyld is a real, legitimately-reused asset in the base game (6 real cards use it) but ONLY ever on benign/positive nature-themed Item or Spell cards (e.g. 'Wyld Born', 'The Cleansing Wyld') - never on an adversarial Trickery effect targeting another player, which is why it read as 'something good happened' despite the effect being a debuff. Surveyed via new surveyvfx command (one-pass dump of every real card's CardType/EffectType/EffectConfig, 207 real cards after excluding our own WYL-prefixed clones) to find the real game's own VFX-ratio and per-effect-type precedent, then matched each contaminated card to its closest real analog rather than guessing."
+        }
+      ]
+    }
+  },
+  {
+    "id": "sticky-fingers",
+    "name": "Sticky Fingers",
+    "type": "Trickery",
+    "deckCount": 1,
+    "cost": {
+      "from": 4,
+      "to": 1,
+      "note": "after several iterations this session (1 -> 2 -> back to 1); final reflects full-map range + no conditional gate",
+      "stat": "Gold",
+      "amount": 4
+    },
+    "duration": null,
+    "mechanic": "StealEquippedItems",
+    "mechanicNote": {
+      "from": "If target is on a Swamp tile, steal 1 equipped Item and -1 Action Point. No effect otherwise.",
+      "to": "Steal 1 equipped Item and -1 Action Point on target's next turn."
+    },
+    "targetText": {
+      "from": "Play to Creature",
+      "to": "Play to Hero"
+    },
+    "flavorText": {
+      "from": "The bog returns nothing. Polly, however, offers a finder's fee.",
+      "to": "Distance never stopped Polly from taking what she wanted."
+    },
+    "flavorTextAuthor": "~ Polly the Trickster",
+    "image": "cards/sticky-fingers.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": -2,
+    "RefillActionPoints": 0,
+    "status": "not-reviewed",
+    "similarCards": [],
+    "notes": "",
+    "delta": null
+  },
+  {
+    "id": "fled-at-first-howl",
+    "name": "Fled at First Howl",
+    "type": "Trickery",
+    "deckCount": 2,
+    "cost": {
+      "amount": {
+        "from": 3,
+        "to": 2
+      },
+      "stat": "Gold"
+    },
+    "duration": null,
+    "mechanic": "LoseEquippedFollowers",
+    "mechanicNote": "Target loses 1 equipped Follower.",
+    "targetText": "Play to Creature",
+    "flavorText": "Loyalty is a fair-weather coin, and the weather has turned.",
+    "flavorTextAuthor": "~ Night-watch saying",
+    "image": "cards/fled-at-first-howl.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed-with-changes",
+    "similarCards": [
+      {
+        "id": "WYL32"
+      },
+      {
+        "id": "TRK22"
+      }
+    ],
+    "notes": "Compared against Terror of the Treeline's Rout (pure disruption, no caster gain, Gold/3) and real TRK22 Bribery (the stealing variant, also Gold/3) - ours sits strictly below both (no gain, and a real dead-card risk if the target has no equipped Followers), so dropped to Gold/2. Functionally confirmed live at the new price with all 4 players granted Followers first via grant_followers.py. Also received the 2026-11-28 VFX backfill fix (see delta liveEdits) - Particle_Wyld (inherited from its TEST* placeholder donor) replaced with Particle_CardSpill, since the original made a debuff effect look like something positive happened to the target. Sean confirmed live: 'ha, very nice.'",
+    "delta": {
+      "changes": {
+        "cost": {
+          "amount": {
+            "from": 3,
+            "to": 2
+          }
+        }
+      },
+      "reason": "Value compared against real precedent: Terror of the Treeline's Rout (also pure disruption, no personal gain for the caster, Gold/3) and TRK22 Bribery (the stealing variant of the same general 'take a Follower' space, also Gold/3). Fled at First Howl sits strictly below both in power - no item/stat gain, and a real risk the target has zero equipped Followers at all (a dead-card scenario Rout doesn't share, since Rout always has somewhere to push a creature). Sean asked for a recommendation; agreed on Gold/2 to reflect that weaker floor. Functionally confirmed live at the new price, with all 4 players granted Followers first (via grant_followers.py) so the target was guaranteed to have one to lose. VFX fix (2026-11-28, same investigation as Terror of the Treeline/Secrets of the Hollow/Fingers of the Mire - see terror-of-the-treeline's liveEdits for the full root-cause writeup): this card was cloned wholesale from the internal TEST* placeholder card 'Test: LoseEquippedFollowers' (TESTLF), inheriting its shared dev-placeholder VFX, Particle_Wyld - a real asset but one only ever used on benign nature-themed cards in the shipped game, never on an adversarial Trickery effect. No real LoseEquippedFollowers card exists to match directly, so matched instead to the closest real analog by substance (a card leaving a player's possession), the same Particle_CardSpill used for Secrets of the Hollow's StealCards fix. Sean confirmed live afterward: 'ha, very nice.'",
+      "liveEdits": [
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setcardvalue \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL34 2 -",
+          "effect": "Cost.Value 3 -> 2"
+        },
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setcardvfx \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL34 - 1769278480659680816",
+          "effect": "EffectConfig.ParticleSystemController Particle_Wyld (-5478215501243894499, TEST placeholder) -> Particle_CardSpill (PathID 1769278480659680816). See terror-of-the-treeline's matching liveEdits entry for the full root-cause writeup (TEST* donor contamination, surveyvfx methodology)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "heartwood-buckler",
+    "name": "Heartwood Buckler",
+    "type": "Item",
+    "deckCount": 2,
+    "cost": {
+      "type": "Cost",
+      "stat": "Gold",
+      "amount": 2
+    },
+    "duration": "permanent",
+    "mechanic": null,
+    "mechanicNote": {
+      "from": "+1 Body while equipped.",
+      "to": "+1 Body while equipped. In Battle, +1 Shield."
+    },
+    "targetText": "Equip to Hero",
+    "flavorText": "Cut from a branch that fell before you were born, and it will outlast your grandchildren.",
+    "flavorTextAuthor": "~ Smith-song of the Thornworks",
+    "image": "cards/heartwood-buckler.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 1,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed-with-changes",
+    "similarCards": [
+      "Trusty Shield (ITM11)",
+      "Heavy Plate Armour (ITM18)"
+    ],
+    "notes": "Live data matched v9 exactly, no bug. No real shield/armour Item uses a pure flat stat bonus alone - all real ones use DiceBuff. Sean: \"+1 body is boring\" for a card named after a shield. Added a DiceBuff effect cloned from real Trusty Shield (guaranteed extra Shield result in combat) alongside the existing +1 Body. Confirmed live. Cost/deckCount (Gold/2, deckCount2) may be worth revisiting now that it strictly exceeds Trusty Shield alone at the same price - not yet acted on.",
+    "delta": {
+      "changes": {
+        "description": {
+          "from": "+1 Body while equipped.",
+          "to": "+1 Body while equipped. In Battle, +1 Shield."
+        }
+      },
+      "reason": "Live data matched v9 exactly (Gold/2, equip-shape target restriction, +1 Body permanent via Unequip-type expiry) - no bug. No real precedent exists for a regular (non-ItemSpecial) shield/armour Item with ONLY a flat stat bonus and no combat dice component - every real one (Trusty Shield, Tower Shield, Leather Armour, Battle Armour, King's Guard Armour) works through a DiceBuff instead, and the one real item that pairs a flat CharacterStats bonus WITH a DiceBuff (Heavy Plate Armour, Gold/4) confirms that two-effect shape is itself real and precedented. Sean: '+1 body is boring' for an item literally named after a shield that does nothing shield-like. Decompiled Trusty Shield (ITM11, the closest real 'basic shield' analog, Gold/2 deckCount4) to find its exact DiceBuff config - confirmed its only effect is DiceBuff.ExtraLockedDice=[1] (DiceSymbol.Shield), i.e. a guaranteed extra Shield result in combat, matching its own real description ('In Battle, +1 Shield.'). Cloned that exact DiceBuff effect onto Heartwood Buckler via the new addeffectfromdonor command, appended alongside the existing +1 Body effect (Effects count 1 -> 2) - Sean confirmed this framing explicitly ('+1 body and +1 shield in combat?'). Updated description to match real wording convention. Confirmed live. Flagged but not yet acted on: the card is now strictly stronger than Trusty Shield alone (Body+1 AND the same Shield dice-buff) at the same Gold/2/deckCount2 - cost/deckCount may be worth revisiting.",
+      "liveEdits": [
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "addeffectfromdonor \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL35 ITM11 0",
+          "effect": "Effects[1] appended: DiceBuff cloned from real Trusty Shield (ITM11) - ExtraLockedDice=[Shield], a guaranteed extra Shield result in combat"
+        },
+        {
+          "file": "resources.assets",
+          "command": "setloc \"<resources.assets>\" \"<resources.assets>\" CARD_WYL35_DESCRIPTION=\"+1 Body while equipped. In Battle, +1 Shield.\"",
+          "effect": "description updated to describe both effects, matching real Trusty Shield's own wording convention ('In Battle, +1 Shield.')"
+        }
+      ]
+    }
+  },
+  {
+    "id": "fallen-oak-aegis",
+    "name": "Fallen Oak Aegis",
+    "type": "Item",
+    "deckCount": 1,
+    "cost": {
+      "type": "Cost",
+      "stat": "Gold",
+      "amount": 4
+    },
+    "duration": "permanent",
+    "mechanic": null,
+    "mechanicNote": {
+      "from": "+2 Body while equipped.",
+      "to": "+2 Body while equipped. In Battle, +1 Shield."
+    },
+    "targetText": "Equip to Hero",
+    "flavorText": "The wardens gave the trunk to no one. The trunk, it seems, disagreed.",
+    "flavorTextAuthor": "~ Songs of the First Forest",
+    "image": "cards/fallen-oak-aegis.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 2,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed-with-changes",
+    "similarCards": [
+      "Heavy Plate Armour (ITM18)",
+      "Trusty Shield (ITM11)"
+    ],
+    "notes": "Live data matched v9 exactly, no bug. Same design gap as Heartwood Buckler (an Aegis/shield item with zero combat-dice component). Closest real precedent at the same Gold/4 price, Heavy Plate Armour, gets +3 Shield but with a -1 AP downside; added a smaller +1 Shield (cloned from Trusty Shield) with no downside, keeping it clearly weaker than Heavy Plate's combo. Confirmed live.",
+    "delta": {
+      "changes": {
+        "description": {
+          "from": "+2 Body while equipped.",
+          "to": "+2 Body while equipped. In Battle, +1 Shield."
+        }
+      },
+      "reason": "Live data matched v9 exactly (Gold/4, equip-shape target restriction, +2 Body permanent) - no bug. Same gap as Heartwood Buckler: an 'Aegis' (shield/ward) Item with zero combat-dice component - no real shield/armour Item does this. Closest real precedent by exact cost (Heavy Plate Armour, Gold/4): '-1 Action Point. In Battle, +3 Shields.' - bigger Shield bonus, but with a real downside (AP cost) to balance it. Since ours has no downside, added a smaller Shield bonus (+1, cloned from Trusty Shield via addeffectfromdonor, same technique as Heartwood Buckler) rather than matching Heavy Plate's +3 for free. Confirmed live.",
+      "liveEdits": [
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "addeffectfromdonor \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL36 ITM11 0",
+          "effect": "Effects[1] appended: DiceBuff cloned from real Trusty Shield (ITM11) - ExtraLockedDice=[Shield], a guaranteed extra Shield result in combat"
+        },
+        {
+          "file": "resources.assets",
+          "command": "setloc \"<resources.assets>\" \"<resources.assets>\" CARD_WYL36_DESCRIPTION=\"+2 Body while equipped. In Battle, +1 Shield.\"",
+          "effect": "description updated to describe both effects"
+        }
+      ]
+    }
+  },
+  {
+    "id": "circlet-of-the-new-canopy",
+    "name": "Circlet of the New Canopy",
+    "type": "Item",
+    "deckCount": 2,
+    "cost": {
+      "type": "Cost",
+      "stat": "Gold",
+      "amount": 2
+    },
+    "duration": "permanent",
+    "mechanic": null,
+    "mechanicNote": {
+      "from": "+1 Magic while equipped.",
+      "to": "At Dawn, +1 Magic while equipped, up to your Spirit."
+    },
+    "targetText": "Equip to Hero",
+    "flavorText": "Green wood, still growing. It drinks the light, and shares.",
+    "flavorTextAuthor": "~ Dreambook of the Deep Court",
+    "image": "cards/circlet-of-the-new-canopy.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 1,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed-with-changes",
+    "similarCards": [
+      "Torch (ITM40)",
+      "Wyldfyre Staff (ITM10)"
+    ],
+    "notes": "Live data matched v9 exactly, no bug - but no real card uses a flat one-time permanent Magic bonus; every real Magic item uses a recurring per-turn StatTick instead. Converted to +1 Magic per turn (cloned shape from real Torch, Gold/1 -> +1 Gold/turn), retargeted stat to Magic. Checked price against Torch directly - ours is already pricier/rarer for the Magic equivalent, kept Gold/2 unchanged. Confirmed live. Confirmed live the per-turn gain correctly caps at Spirit (real game mechanic, expected). Clarified description to note the cap. FOLLOW-UP CORRECTION: the donor used (Torch) only triggers after exploring, not every turn - fixed the trigger type to DawnEffect so it genuinely fires every Dawn, matching its own description.",
+    "delta": {
+      "changes": {
+        "effectType_v2": {
+          "from": "CharacterStats (flat, one-time, permanent)",
+          "to": "StatTickEffect (+1 Magic per turn)"
+        },
+        "description": {
+          "from": "+1 Magic while equipped.",
+          "to": "+1 Magic per turn while equipped, up to your Spirit."
+        }
+      },
+      "reason": "Live data matched v9 exactly (Gold/2, equip-shape, +1 Magic flat/permanent) - no bug, but no real precedent exists anywhere for a flat one-time permanent CharacterStats Magic bonus - every real Magic-granting item instead uses a StatTickEffect/PeriodicStatChanges shape (a recurring per-turn gain, e.g. Wyldfyre Staff's +2 Magic/turn), which is strictly more powerful than a one-time bump. Converted via a new ArmelloModTool command (setperiodicstattype, sibling to setstatchangetype) after cloning the closest real regular-Item analog for this shape (Torch, ITM40: Gold/1, +1 Gold per turn) via replaceeffectfromdonor, then retargeting PeriodicStatChanges[0].StatsType from Gold(8) to Magic(6) - amount already matched (+1). On price: compared Torch (Gold/1, deckCount3, +1 Gold/turn) directly - our Gold/2/deckCount2 for the Magic equivalent is already pricier and rarer than that real analog, so kept cost unchanged (Sean: '2g too cheap?' - no, if anything already on the fair-to-steep side by this comparison). Confirmed live. FOLLOW-UP (same session): Sean tested live and noticed the per-turn Magic gain stops once it reaches the hero's Spirit (the real, pre-existing Magic cap in Armello - confirmed this is expected/correct, same cap any natural Magic gain respects, not a bug). Clarified the description to spell this out, since one-time Magic buffs elsewhere in the game CAN push Magic above Spirit but this recurring effect cannot. No real card precedent explains this cap in its own text (even Wyldfyre Staff just lists its effects plainly), so this is original wording. FOLLOW-UP CORRECTION (2026-11-28, found while fixing Brother Fennick): the donor used for the StatTick shape (Torch, ITM40) carries _statTickEffectType=AfterExploreEffect, meaning the original fix only actually granted Magic after exploring a dungeon, not every turn as the description ('+1 Magic per turn') claimed - every real StatTick effect requires SOME specific trigger condition, there is no bare per-turn tick. Corrected _statTickEffectType to DawnEffect (confirmed via real Lord's Scepter, ITM22) so it now genuinely fires every Dawn, matching the description's intent.",
+      "liveEdits": [
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "replaceeffectfromdonor \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL37 0 ITM40 0",
+          "effect": "Effects[0] replaced: flat CharacterStats Magic+1/permanent -> StatTickEffect shape cloned from real Torch (ITM40)"
+        },
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setperiodicstattype \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" 6 WYL37",
+          "effect": "PeriodicStatChanges[0].StatsType 8(Gold, from the Torch donor) -> 6(Magic). StatsAmount already matched at 1, untouched."
+        },
+        {
+          "file": "resources.assets",
+          "command": "setloc \"<resources.assets>\" \"<resources.assets>\" CARD_WYL37_DESCRIPTION=\"+1 Magic per turn while equipped.\"",
+          "effect": "description updated to reflect the recurring (not one-time) mechanic"
+        },
+        {
+          "file": "resources.assets",
+          "command": "setloc \"<resources.assets>\" \"<resources.assets>\" CARD_WYL37_DESCRIPTION=\"+1 Magic per turn while equipped, up to your Spirit.\"",
+          "effect": "description clarified to note the Spirit cap on the recurring gain"
+        },
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setfield \"<gamedatabase.unity3d>\" WYL37 CardData.Effects.Array.data.StatusEffectConfig._statTickEffectType \"DawnEffect\"",
+          "effect": "_statTickEffectType 'AfterExploreEffect' -> 'DawnEffect' - now genuinely fires every Dawn, matching the per-turn description"
+        }
+      ]
+    }
+  },
+  {
+    "id": "wyldheart-talisman",
+    "name": "Wyldheart Talisman",
+    "type": "Item",
+    "deckCount": 2,
+    "cost": {
+      "from": 2,
+      "to": 3,
+      "stat": "Gold",
+      "amount": 3
+    },
+    "duration": "permanent",
+    "mechanic": null,
+    "mechanicNote": {
+      "from": "+1 Health while equipped.",
+      "to": "+1 Body and -2 Rot while equipped."
+    },
+    "targetText": "Equip to Hero",
+    "flavorText": "A seed in amber. It beats, if you listen.",
+    "flavorTextAuthor": "~ Pilgrim's field-notes",
+    "image": "cards/wyldheart-talisman.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 1,
+    "Body": 1,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": -2,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed-with-changes",
+    "similarCards": [
+      "Wyld Talisman (ITM33)",
+      "Heartwood Buckler (WYL35)",
+      "Bane Blade (ITM03)"
+    ],
+    "notes": "Live data matched v9 exactly, no bug - but no real card uses a positive permanent Health buff at all (real Health effects are instant one-time heals or negative periodic curses). Full rework: dropped Health entirely, now +1 Body (precedented, matches Buckler/Aegis) + -2 Rot while equipped (no exact precedent either way, closest real analog is the non-purchasable Wyld Talisman). Cost raised 2->3 Gold. Verified the equip/unequip reversal mechanism via decompile (StatusEffectManager.UnequipCard -> CheckForExpiryType(4) -> RemoveEffectInternal), not just precedent. Confirmed live on the equip side.",
+    "delta": {
+      "changes": {
+        "cost": {
+          "from": 2,
+          "to": 3
+        },
+        "effect": {
+          "from": "+1 Health permanent (CharacterStats)",
+          "to": "+1 Body and -2 Rot while equipped (two CharacterStats effects)"
+        },
+        "description": {
+          "from": "+1 Health while equipped.",
+          "to": "+1 Body and -2 Rot while equipped."
+        }
+      },
+      "reason": "Live data matched v9 exactly (Gold/2, +1 Health permanent) - no bug, but a full rework was needed: no real card anywhere uses a positive permanent Health buff of any kind - every real Health effect is either an instant one-time heal/damage (consumables) or a NEGATIVE periodic drain (cursed items like Bane Blade). Decompiled how Health relates to Body and found the games own Body-change clamp logic does not apply when modifying Health directly, meaning this card could have behaved oddly (letting Health exceed the Body-derived heart display) rather than acting like a clean extra max-heart. Sean: 'everything interesting that can be done with these basic stats has probably already been done... we would have to combine things' - pivoted to a bigger, more expensive combo rather than a simple swap. Landed on +1 Body (the clean, precedented Body buff already used on Heartwood Buckler/Fallen Oak Aegis) + -2 Rot while equipped (a flat permanent Rot reduction - no exact real precedent exists either way for this shape, the closest real analog being Wyld Talisman, ITM33, a non-purchasable ItemSpecial that pins Rot at 0 entirely). Sean considered a recurring -1 Rot/turn first (a real structural shape, just only ever used as a +Rot curse in the real game, e.g. Ravens Beak Dagger) but judged it too strong/expensive to reason about quickly, and settled on the simpler flat -2 Rot instead. Final: Gold/3 (up from 2), deckCount unchanged at 2. Verified the 'while equipped' reversal mechanism via decompile (not just precedent) - StatusEffectManager.UnequipCard() directly checks every active effect for CheckForExpiryType(4) (Unequip) and calls RemoveEffectInternal() on any match, the exact expiry type this card (and every other equip item fixed this session) uses. Confirmed live: both effects applied correctly on equip.",
+      "liveEdits": [
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setstatchangetype \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL38 7",
+          "effect": "Effects[0].StatChanges[0].StatsType 2(Health) -> 7(Rot)"
+        },
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setcardvalue \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL38 3 -2",
+          "effect": "Cost.Value 2 -> 3; Effects[0].StatChanges[0].StatsAmount 1 -> -2"
+        },
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "addeffectfromdonor \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL38 WYL35 0",
+          "effect": "Effects[1] appended: CharacterStats/Body+1/Unequip-expiry cloned from Heartwood Buckler (WYL35)"
+        },
+        {
+          "file": "resources.assets",
+          "command": "setloc \"<resources.assets>\" \"<resources.assets>\" CARD_WYL38_DESCRIPTION=\"+1 Body and -2 Rot while equipped.\"",
+          "effect": "description updated to describe both effects"
+        }
+      ]
+    }
+  },
+  {
+    "id": "blightbrand",
+    "name": "Blightbrand",
+    "type": "Item",
+    "deckCount": 2,
+    "cost": {
+      "type": "Gain",
+      "stat": "Rot",
+      "amount": 1
+    },
+    "duration": "permanent",
+    "mechanic": "StatusEffect",
+    "mechanicNote": {
+      "from": "+2 Fight while equipped. Gain 1 Rot.",
+      "to": "In Battle, +2 Dice."
+    },
+    "targetText": "Equip to Hero",
+    "flavorText": "It asks nothing at the counter. It collects at the door.",
+    "flavorTextAuthor": "~ Warnings of the Wyld Guardians",
+    "image": "cards/blightbrand.jpg",
+    "source": "ours",
+    "Fight": 2,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed-with-changes",
+    "similarCards": [
+      "Bastard Sword (ITM31)",
+      "Feral (MAG24)",
+      "Berserker (FOL11)"
+    ],
+    "notes": "Real bug found: effect dispatch type was DiceBuff (actually granting +1 Die via ExtraDiceCount, confirmed against real Bastard Sword) instead of the intended CharacterStats Fight+2 - the Fight+2 data was present but dead, never read. Fixed by flipping _type to CharacterStats, activating the correct data. No description change needed (text always matched the intended mechanic). Sean confirmed the permanent +2 Fight for a one-time Rot/1 cost is fair despite being stronger than any real precedent (closest real analog, Feral, only grants the same +2 Fight for 1 turn). Confirmed live in actual combat (+2 dice) - the effect is scoped to Battle only (IsRelevantInCombat=1), not shown passively on the hero sheet, which initially looked like a non-working fix until tested in a real fight. CORRECTION: the CharacterStats fix was wrong - confirmed via decompile the real Battle Axe uses this exact DiceBuff/ExtraDiceCount shape (IsRelevantInPerils=0, real description In Battle, +1 Die) as its correct, intended mechanism, not a bug. Reverted to DiceBuff, bumped ExtraDiceCount 1->2 to match the cards own magnitude, fixed description to match real wording.",
+    "delta": {
+      "changes": {
+        "effectParams": {
+          "extraDiceCount": {
+            "from": 1,
+            "to": 2
+          }
+        },
+        "description": {
+          "from": "+2 Fight while equipped. Gain 1 Rot.",
+          "to": "In Battle, +2 Dice. Gain 1 Rot."
+        }
+      },
+      "reason": "Live data revealed a real bug: the effect's dispatch type (StatusEffectConfig._type) was set to 'DiceBuff' instead of 'CharacterStats', even though a correct StatChange(Fight,+2) sub-entry was already present in the data - since the engine dispatches purely by _type (same pattern confirmed earlier this session with TileCardEffects), that StatChange was completely dead/unread, and the card was ACTUALLY granting DiceBuff.ExtraDiceCount=1 instead (confirmed via the real precedent Bastard Sword, which uses the same bare ExtraDiceCount=1 for its own '+1 Die' half) - a real, working mechanic, just not the one the description/v9 spec claimed ('+2 Fight'). No real item grants a flat permanent Fight bonus at all (only a Follower, Berserker, does, at +1) - compared a temporary real equivalent (MAG24 Feral: Magic/2, +2 Fight for 1 turn only) which made a PERMANENT +2 Fight for a one-time Rot/1 cost look potentially strong, but Sean's call: 'you pay 1 rot and get +2 fight seems like a fair card' - kept the original v9-intended mechanic. Fixed by flipping StatusEffectConfig._type from DiceBuff to CharacterStats (via the generic setfield command, dotted path), letting the existing Fight+2 StatChange data finally apply as originally intended - no other field needed changing. Description text was already correct ('+2 Fight while equipped. Gain 1 Rot.') since it always described the INTENDED mechanic, not the broken live one. Live re-test, combat-only: Sean initially saw no change on the hero sheet after equipping (expected - compared StatusEffectConfig fields against the known-working Heartwood Buckler and found IsRelevantInCombat=1/Context=1 here vs IsRelevantInCombat=0/Context=7 there, meaning this effect is scoped to apply only during an actual Battle, not as a passive sheet stat, matching how Fight realistically works as a combat-dice stat). Confirmed live in actual combat: +2 dice, working correctly. CORRECTION (same session, immediately after): Sean correctly pushed back - a true CharacterStats Fight buff is STRONGER than real precedent (it would also apply in Perils/ambushes), since the real Battle Axe (confirmed via decompile) uses this exact DiceBuff/ExtraDiceCount shape with IsRelevantInPerils=0 explicitly, and its ACTUAL real description is 'In Battle, +1 Die.' (not '+1 Fight' - that label was just our own data-extraction toolings description of the same dead StatChange data real cards ALSO carry). So the original DiceBuff dispatch was correct all along, not a bug - reverted _type back to DiceBuff, and bumped DiceBuff.ExtraDiceCount from 1 to 2 (to actually match the cards own intended +2 magnitude, matching Battle Axes mechanism but scaled up for a Rot-cost item). Description corrected to match real wording convention: In Battle, +2 Dice. Gain 1 Rot.",
+      "liveEdits": [
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setfield \"<gamedatabase.unity3d>\" WYL39 CardData.Effects.Array.data.StatusEffectConfig._type \"CharacterStats\"",
+          "effect": "Effects[0].StatusEffectConfig._type 'DiceBuff' -> 'CharacterStats', activating the previously-dead StatChange(Fight,+2) data"
+        },
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setfield \"<gamedatabase.unity3d>\" WYL39 CardData.Effects.Array.data.StatusEffectConfig._type \"DiceBuff\"",
+          "effect": "REVERTED back to DiceBuff - this is the correct, real-precedented dispatch type for a weapon Item, not a bug"
+        },
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setintfield \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL39 CardData.Effects.Array.data.StatusEffectConfig.DiceBuff.ExtraDiceCount 2",
+          "effect": "ExtraDiceCount 1 -> 2, matching the cards own intended +2 magnitude"
+        },
+        {
+          "file": "resources.assets",
+          "command": "setloc \"<resources.assets>\" \"<resources.assets>\" CARD_WYL39_DESCRIPTION=\"In Battle, +2 Dice. Gain 1 Rot.\"",
+          "effect": "description corrected to match real Battle Axe wording convention"
+        }
+      ]
+    }
+  },
+  {
+    "id": "wormbone-dirk",
+    "name": "Wormbone Dirk",
+    "type": "Item",
+    "deckCount": 1,
+    "cost": {
+      "type": "Gain",
+      "stat": "Rot",
+      "amount": 2
+    },
+    "duration": "permanent",
+    "mechanic": "StatusEffect",
+    "mechanicNote": {
+      "from": "+3 Fight while equipped. Gain 2 Rot.",
+      "to": "In Battle, +3 Dice."
+    },
+    "targetText": "Equip to Hero",
+    "flavorText": "Old bone, new edge. It remembers being hungry.",
+    "flavorTextAuthor": "~ Whisper recorded at the Hollow",
+    "image": "cards/wormbone-dirk.jpg",
+    "source": "ours",
+    "Fight": 3,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed-with-changes",
+    "similarCards": [
+      "Battle Axe (ITM16)",
+      "Bastard Sword (ITM31)"
+    ],
+    "notes": "Same family as Blightbrand - dispatch type was already correct (DiceBuff) but ExtraDiceCount (1) did not match the cards own intended +3 magnitude. Bumped to 3, description corrected to real wording convention (In Battle, +3 Dice. Gain 2 Rot.).",
+    "delta": {
+      "changes": {
+        "effectParams": {
+          "extraDiceCount": {
+            "from": 1,
+            "to": 3
+          }
+        },
+        "description": {
+          "from": "+3 Fight while equipped. Gain 2 Rot.",
+          "to": "In Battle, +3 Dice. Gain 2 Rot."
+        }
+      },
+      "reason": "Found the exact same dead-data pattern as Blightbrand on first look: StatusEffectConfig._type=DiceBuff (correct, matching real precedent) with DiceBuff.ExtraDiceCount=1 and a dead StatChange(Fight,+3) attached, but the live ExtraDiceCount (1) did not match the cards own intended +3 magnitude. Unlike Blightbrand, the dispatch type here was ALREADY correct (DiceBuff) - confirmed via the real Battle Axe/Bastard Sword precedent (weapon Items use combat-only DiceBuff/ExtraDiceCount, explicitly NOT relevant in Perils, not a broader CharacterStats buff) that this was the right mechanism all along, just needed the magnitude fixed. Bumped ExtraDiceCount 1 -> 3 to match. Description corrected to real wording convention (In Battle, +3 Dice. Gain 2 Rot.).",
+      "liveEdits": [
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setintfield \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL25 CardData.Effects.Array.data.StatusEffectConfig.DiceBuff.ExtraDiceCount 3",
+          "effect": "ExtraDiceCount 1 -> 3, matching the cards own intended +3 magnitude"
+        },
+        {
+          "file": "resources.assets",
+          "command": "setloc \"<resources.assets>\" \"<resources.assets>\" CARD_WYL25_DESCRIPTION=\"In Battle, +3 Dice. Gain 2 Rot.\"",
+          "effect": "description corrected to match real Battle Axe wording convention"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lantern-of-the-old-roads",
+    "name": "Lantern of the Old Roads",
+    "type": "Item",
+    "deckCount": 3,
+    "cost": {
+      "type": "Cost",
+      "stat": "Gold",
+      "amount": 1
+    },
+    "duration": "permanent",
+    "mechanic": null,
+    "mechanicNote": "+1 Wits while equipped.",
+    "targetText": "Equip to Hero",
+    "flavorText": "Light enough to read a map. Dim enough that the roads don't notice you reading.",
+    "flavorTextAuthor": "~ Wayhouse keeper's advice",
+    "image": "cards/lantern-of-the-old-roads.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 1,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed",
+    "similarCards": [
+      "Helm of Heroes (ITM01)"
+    ],
+    "notes": "Live data matched v9 exactly, no bug. No real plain-Wits item exists, but unlike the shield items this one reads as exploration-themed, not combat - kept as a pure flat buff per Sean, no dice-buff added. Confirmed live.",
+    "delta": {
+      "changes": {},
+      "reason": "Live data matched v9 exactly (Gold/1, equip-shape, +1 Wits permanent via Unequip-type expiry) - no bug, dispatch type correctly CharacterStats (unlike Blightbrand/Wormbone Dirk). No real plain-Wits item exists either (closest analog, Helm of Heroes, is a non-purchasable ItemSpecial pairing +1 Wits with a Shield dice-lock), but unlike the shield items, Lantern of the Old Roads reads as an exploration tool (flavor text about reading maps/roads at night), not a combat item - Wits itself relates to exploration/dungeon checks, not fighting. Sean's call: keep as a pure flat buff, no dice-buff bolt-on this time. Confirmed live.",
+      "liveEdits": []
+    }
+  },
+  {
+    "id": "sprig-of-the-first-forest",
+    "name": "Sprig of the First Forest",
+    "type": "Item",
+    "deckCount": 2,
+    "cost": {
+      "from": 2,
+      "to": 1,
+      "stat": "Gold",
+      "amount": 1
+    },
+    "duration": "permanent",
+    "mechanic": null,
+    "mechanicNote": "-1 Rot while equipped.",
+    "targetText": "Equip to Hero",
+    "flavorText": "Pin it over the heart. The old green argues with the dark on your behalf.",
+    "flavorTextAuthor": "~ Songs of the First Forest",
+    "image": "cards/sprig-of-the-first-forest.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": -1,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed-with-changes",
+    "similarCards": [
+      "Wyldheart Talisman (WYL38)"
+    ],
+    "notes": "Live data matched v9 exactly, no bug. Worse gold-per-Rot rate than our own sibling card Wyldheart Talisman - cheapened Gold/2 -> Gold/1 to be a fair cheap standalone niche. Flagged a real gap (noted for later, not acted on): our 45 cards have self-cost Rot-gain items but none that inflict Rot on an opponent as an attack, despite real precedent (Dark Influence) existing. Confirmed live.",
+    "delta": {
+      "changes": {
+        "cost": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      "reason": "Live data matched v9 exactly (Gold/2, -1 Rot permanent) - no bug, but compared against our own sibling card Wyldheart Talisman (Gold/3 for -2 Rot + 1 Body, a 1.5 gold-per-Rot rate WITH a bonus stat attached) and found this one was a worse deal at the same job (Gold/2 for -1 Rot alone = 2 gold-per-Rot, no bonus). Cheapened to Gold/1 to be a fair standalone 'cheap partial Rot-sink' niche next to the pricier combo item. Also discussed (not acted on, revisit during remaining cards): our own 45 cards have 4 self-cost Rot-GAIN cards (Whispers of the Worm, Blightbrand, Wormbone Dirk, Hollowash Tincture) but zero that inflict Rot on an OPPONENT as an attack - real precedent exists for that (MAG17 Dark Influence) - a possible real gap worth filling with a new card later, not folded into this price fix. Confirmed live.",
+      "liveEdits": [
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setcardvalue \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL41 1 -",
+          "effect": "Cost.Value 2 -> 1"
+        }
+      ]
+    }
+  },
+  {
+    "id": "hollowash-tincture",
+    "name": "Hollowash Tincture",
+    "type": "Item",
+    "deckCount": 2,
+    "cost": {
+      "type": "Gain",
+      "stat": "Rot",
+      "amount": 1
+    },
+    "duration": "instant",
+    "mechanic": null,
+    "mechanicNote": "+3 Health.",
+    "targetText": "Play to Hero",
+    "flavorText": "It cures what ails you. It is also, itself, what will ail you.",
+    "flavorTextAuthor": "~ Warnings of the Wyld Guardians",
+    "image": "cards/hollowash-tincture.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 3,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed",
+    "similarCards": [
+      "Wyld Weed (CON01)",
+      "Wyldsap (CON02)"
+    ],
+    "notes": "Live data matched v9 exactly, no bug. Sean briefly tried dialing the heal down to +1 Health, then realized the reasoning was backwards (the Rot gain IS the cost, so a bigger heal is the right reward for it, not a smaller one) and reverted to the original +3 Health for Rot/1. Confirmed live, kept exactly as v9 specified.",
+    "delta": {
+      "changes": {},
+      "reason": "Live data matched v9 exactly (Rot/1 cost, Instant Health+3) - no bug. Compared against real Gold-cost heal potions (Wyld Weed: Gold/1 for +2 Health; Wyldsap: Gold/2 for +4 Health, both ~2 Health/Gold) for context, no exact real Rot-cost-heal precedent exists. Sean initially wanted to dial the magnitude down to a modest 1-for-1 (+1 Health for Rot/1), reasoning that a dramatic 3-Health 'rescue' effect would rarely be in hand at the moment it mattered - applied and tested live, then realized the reasoning had the risk/reward backwards (gaining Rot is itself the cost/downside, so a STRONGER heal for that cost is the better trade, not a weaker one) and reverted back to the original +3 Health for Rot/1. Final: kept exactly as v9 specified. Confirmed live, and Sean liked the card once he saw it working ('cool card btw, i now see that').",
+      "liveEdits": []
+    }
+  },
+  {
+    "id": "stonesung-draught",
+    "name": "Stonesung Draught",
+    "type": "Item",
+    "deckCount": 2,
+    "cost": {
+      "type": "Cost",
+      "stat": "Gold",
+      "amount": 2
+    },
+    "duration": "instant",
+    "mechanic": null,
+    "mechanicNote": {
+      "from": "+2 Magic.",
+      "to": "+3 Magic."
+    },
+    "targetText": "Play to Hero",
+    "flavorText": "Water that slept a year in a singing stone's shadow.",
+    "flavorTextAuthor": "~ Stonesinger's teaching",
+    "image": "cards/stonesung-draught.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 2,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed-with-changes",
+    "similarCards": [
+      "Moon Juice (CON06)"
+    ],
+    "notes": "Live data matched v9 exactly, no bug - but it was a near-exact duplicate of real Moon Juice (same effect, double the price). Rather than matching price, bumped to +3 Magic for the same Gold/2, giving it a distinct niche (bigger one-shot burst vs Moon Juice cheap top-off). Also fixed a VFX mismatch (Particle_Heal, health-specific and wrong) to Particle_Gen.Buff, matching real Moon Juice. Confirmed live.",
+    "delta": {
+      "changes": {
+        "effectAmount": {
+          "from": 2,
+          "to": 3
+        },
+        "description": {
+          "from": "+2 Magic.",
+          "to": "+3 Magic."
+        }
+      },
+      "reason": "Live data matched v9 exactly (Gold/2, Instant Magic+2) - no bug, but it was a near-exact mechanical duplicate of the real Moon Juice (Gold/1, Instant Magic+2, same effect) at double the price for the identical thing. Rather than simply matching Moon Juice's price (which would make it a true duplicate, just rarer), bumped the amount to +3 Magic for the same Gold/2 - a slightly worse per-gold rate than Moon Juice (0.67g/Magic vs 0.5g/Magic) but a bigger one-shot burst, giving it a genuinely different niche (save up for a big spell vs Moon Juice's cheap top-off) instead of being a straight duplicate. Also fixed a VFX mismatch: was using Particle_Heal (health-specific, wrong for a Magic-only card) - switched to Particle_Gen.Buff, matching the real Moon Juice's own VFX choice exactly. Confirmed live.",
+      "liveEdits": [
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setcardvalue \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL43 - 3",
+          "effect": "InstantStatsChangeAmount 2 -> 3"
+        },
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setcardvfx \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL43 - -1600319102252695299",
+          "effect": "EffectConfig.ParticleSystemController Particle_Heal -> Particle_Gen.Buff, matching real Moon Juice"
+        },
+        {
+          "file": "resources.assets",
+          "command": "setloc \"<resources.assets>\" \"<resources.assets>\" CARD_WYL43_DESCRIPTION=\"+3 Magic.\"",
+          "effect": "description updated to match"
+        }
+      ]
+    }
+  },
+  {
+    "id": "marchers-ration",
+    "name": "Marchers' Ration",
+    "type": "Item",
+    "deckCount": 2,
+    "cost": {
+      "from": 2,
+      "to": 3,
+      "stat": "Gold",
+      "amount": 3
+    },
+    "duration": "instant",
+    "mechanic": null,
+    "mechanicNote": "+1 Action Point.",
+    "targetText": "Play to Hero",
+    "flavorText": "An army moves on bread. A kingdom survives on it.",
+    "flavorTextAuthor": "~ Quartermaster's ledger",
+    "image": "cards/marchers-ration.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 1,
+    "RefillActionPoints": 0,
+    "status": "reviewed-with-changes",
+    "similarCards": [
+      "Strategist (TRK12)"
+    ],
+    "notes": "Live data matched v9 exactly, no bug. Was cheaper and more available than the real precedent (Strategist, Gold/3) for the identical effect - bumped price to Gold/3. Also fixed the same Particle_Heal VFX mismatch found on Stonesung Draught. Confirmed live.",
+    "delta": {
+      "changes": {
+        "cost": {
+          "from": 2,
+          "to": 3
+        }
+      },
+      "reason": "Live data matched v9 exactly (Gold/2, Instant ActionPoints+1, correctly using the live stat directly since this is self-cast during the caster's own turn) - no bug. Compared against the real precedent (TRK12 Strategist, Gold/3, deckCount1, identical +1 Action Point effect) and found ours was cheaper AND more available for the exact same effect. Sean (never having actually encountered Strategist in a real game) bumped the price to match, Gold/2 -> Gold/3, kept deckCount at 2. Also fixed the same VFX mismatch as Stonesung Draught (Particle_Heal, health-specific and wrong for an AP card) - switched to Particle_Gen.Buff. Confirmed live.",
+      "liveEdits": [
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setcardvalue \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL17 3 -",
+          "effect": "Cost.Value 2 -> 3"
+        },
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setcardvfx \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL17 - -1600319102252695299",
+          "effect": "EffectConfig.ParticleSystemController Particle_Heal -> Particle_Gen.Buff"
+        }
+      ]
+    }
+  },
+  {
+    "id": "emberwine",
+    "name": "Emberwine",
+    "type": "Item",
+    "deckCount": 2,
+    "cost": {
+      "type": "Cost",
+      "stat": "Gold",
+      "amount": 3
+    },
+    "duration": "permanent",
+    "mechanic": null,
+    "mechanicNote": {
+      "from": "+1 Spirit.",
+      "to": "+1 Spirit and -2 Health."
+    },
+    "targetText": "Play to Hero",
+    "flavorText": "Bottled the night the walls held. Uncork it when yours are about to.",
+    "flavorTextAuthor": "~ Chronicle of the Siege of Brackenmoor",
+    "image": "cards/emberwine.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": -2,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 1,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed-with-changes",
+    "similarCards": [
+      "Throwing Axe (CON04)",
+      "Hot Rot Wine (CON07)"
+    ],
+    "notes": "Live data matched v9 exactly, no bug - but no real card grants a permanent core stat via Instant/consumable (every real one is equip-based or temporary). Sean found the thematic framing awkward and reworked it to a real-precedented bundled pattern: +1 Spirit and -2 Health on one card (matching Hot Rot Wine's own AP+Health bundle). Also fixed the same Particle_Heal VFX mismatch. Confirmed live.",
+    "delta": {
+      "changes": {
+        "mechanic": {
+          "from": "Instant Spirit+1 (consumable, permanent)",
+          "to": "Instant Spirit+1 AND Instant Health-2 (same card, two effects)"
+        },
+        "description": {
+          "from": "+1 Spirit.",
+          "to": "+1 Spirit and -2 Health."
+        }
+      },
+      "reason": "Live data matched v9 exactly (Gold/3, Instant Spirit+1) - no bug, but no real card anywhere grants a permanent core stat (Fight/Body/Wits/Spirit) via an Instant/consumable effect - every real core-stat boost is either an equip item (permanent while equipped, reversible/stealable) or a temporary Spell. This was inventing a genuinely new, unusually strong space: a one-time drink permanently raising Spirit with no way to ever lose it (unlike an equip item). Sean found the 'drink wine, gain permanent wisdom forever' framing thematically awkward and was unsure the mechanic would even behave reliably. Confirmed mechanically it would work fine (every Instant stat change this session funnels through the same BaseCreatureStats.ChangeStatRelative() regardless of stat, already proven live multiple times, and Spirit has no Body-style cap complication). Sean's final call: reframe as a real, precedented pattern instead - bundle an Instant self-damage cost alongside the benefit (matching real cards like Hot Rot Wine, which pairs +1 AP with -1 Health on one card). Added a second effect (Instant Health-2, cloned from real Throwing Axe/CON04) alongside the existing Spirit+1 - '+1 Spirit and -2 Health', same Gold/3. Also fixed the same Particle_Heal VFX mismatch found on the last two cards. Confirmed live.",
+      "liveEdits": [
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "addeffectfromdonor \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL44 CON04 0",
+          "effect": "Effects[1] appended: Instant Health-2, cloned from real Throwing Axe (CON04)"
+        },
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "setcardvfx \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL44 - -1600319102252695299",
+          "effect": "EffectConfig.ParticleSystemController Particle_Heal -> Particle_Gen.Buff"
+        },
+        {
+          "file": "resources.assets",
+          "command": "setloc \"<resources.assets>\" \"<resources.assets>\" CARD_WYL44_DESCRIPTION=\"+1 Spirit and -2 Health.\"",
+          "effect": "description updated to match"
+        }
+      ]
+    }
+  },
+  {
+    "id": "brother-fennick",
+    "name": "Brother Fennick",
+    "type": "Follower",
+    "deckCount": 1,
+    "cost": {
+      "type": "Cost",
+      "stat": "Gold",
+      "amount": 0
+    },
+    "duration": "permanent",
+    "mechanic": "passive:persistent trait",
+    "mechanicNote": {
+      "from": "Cannot be Poisoned, and immune to Rot damage.",
+      "to": "At Dawn, -1 Rot. In Battle, your opponent's Rot symbols don't explode."
+    },
+    "targetText": "Equip to Hero",
+    "flavorText": "He wrote it all down, so you wouldn't have to learn it the hard way.",
+    "flavorTextAuthor": "~ marginal note, Herbal of the Low Meadows",
+    "image": "cards/brother-fennick.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": -1,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed-with-changes",
+    "similarCards": [
+      "Poison Taster (FOL10)",
+      "The Stranger (FOL07)"
+    ],
+    "notes": "Confirmed a 1:1 duplicate of the real Poison Taster - juiced up by adding a second SimpleEffect, RotDamageImmunity (verified functional via decompile, though never used by any shipped real card). Matches the real structural precedent of Followers stacking two SimpleEffects. Confirmed live: the equipped card correctly shows both effects (\"Cannot be Poisoned, and immune to Rot damage.\"). RotDamageImmunity's actual gameplay trigger (the Infected corruption state) still has no quick way to force, so its real-time behavior relies on the decompile confirmation rather than an observed damage-skip. CORRECTION: replaced RotDamageImmunity with a proactive -1 Rot/Dawn trait instead (Sean: immunity to consequences read as a villain trait, not a healer - reserved RotDamageImmunity for Creedspeaker of the Blighted as the planned villain counterpart). Also discovered every real StatTick needs a specific trigger condition - used the real DawnEffect trigger (via Lords Scepter) for a genuine every-Dawn tick. Confirmed live. FINAL CONFIRMATION: tested PoisonImmunity against a real direct poison card (Poisoned Gift, temporarily self-targetable for the test) - confirmed working correctly. The earlier tile-trap bypass (Plague) is a narrow, shared base-game limitation (confirmed the real Poison Taster has the identical gap), not a general failure - documented as fine-print-only, not to be featured prominently.",
+    "delta": {
+      "changes": {
+        "description": {
+          "from": "Cannot be Poisoned, and immune to Rot damage.",
+          "to": "Cannot be Poisoned. At Dawn, -1 Rot."
+        },
+        "effects_v2": {
+          "from": "PoisonImmunity + RotDamageImmunity",
+          "to": "PoisonImmunity + StatTickEffect/DawnEffect -1 Rot"
+        }
+      },
+      "reason": "Live data matched v9 exactly (Gold/0 Follower, SimpleEffect/PoisonImmunity) and was confirmed to be a 1:1 mechanical duplicate of the real Poison Taster (FOL10) - same cost, same type, same single effect. Sean: 'we need to juice it up for sure'. Added a second SimpleEffect, RotDamageImmunity, matching the real structural precedent of Followers stacking two SimpleEffects (e.g. The Stranger: Fickle + Misleading). RotDamageImmunity itself is never used by any shipped real card, but confirmed via decompile it is genuinely wired up and functional - Hero.CalculateDawnIncome-adjacent code explicitly checks DoesGrantSimplePersistentEffect(27) and skips the Dawn 'taking damage due to rot' tick for Infected creatures when true. Applied by self-cloning the existing PoisonImmunity effect (to get the right shape) then retargeting the clone's _simpleEffectType via a new command (seteffectsimpletype, needed since array elements can't be disambiguated by a plain dotted field path once a card has 2+ effects). Testing caveat: RotDamageImmunity only manifests once a creature reaches the 'Infected' (heavily corrupted) state, which has no quick trigger - verified via decompile rather than a live demonstration. CORRECTION (same session, after live-confirming RotDamageImmunity genuinely worked - no Dawn health loss despite high Rot): Sean reconsidered the theme - being immune to Rot's consequences reads as a villain trait ('shrugs off corruption'), not fitting a healer-monk 'good guy'. Reserved RotDamageImmunity for Creedspeaker of the Blighted (not yet reviewed, intended as this expansion's villain-coded background character, paired with Fennick as the good-guy counterpart). Replaced Effects[1] with a proactive 'helps shed Rot' trait instead: StatTickEffect/DawnEffect, -1 Rot per Dawn. Also discovered while finding a clean donor: every real StatTick effect requires a specific trigger condition (_statTickEffectType - AfterExploreEffect, DuskEffect, EscapePerilEffect, etc.), there is no bare 'every turn' tick - the real DawnEffect(5) trigger (confirmed via real Lord's Scepter, ITM22) is the correct match for an unconditional-feeling per-cycle effect. Cloned ITM22's own DawnEffect/Gold+1 effect via replaceeffectfromdonor, then retargeted via a new command (seteffectperiodicstat, sets PeriodicStatChanges[0] StatsType+StatsAmount together at an explicit effect index) to Rot(7)/-1. Confirmed live. KNOWN LIMITATION (fine print only, not to be featured prominently): PoisonImmunity does not protect against Poison applied via a tile-based trap (e.g. real Plague/Hidden Trap-style cards) - confirmed via decompile this is a genuine base-game engine gap (tile-trap StatusEffect application calls the tiles own StatusEffectManager.AddEffect() directly, bypassing BaseCreatureStatusEffectManager.CanAddEffect(), the gate that actually checks PoisonImmunity), not something specific to this custom card. The real Poison Taster (FOL10), which grants the identical PoisonImmunity effect, has the exact same limitation under the exact same circumstances - confirmed this is a shared, pre-existing engine quirk, not a regression or oversight unique to Brother Fennick. FINAL CONFIRMATION (same session): tested PoisonImmunity properly against a DIRECT poison source (real Poisoned Gift, temporarily loosened to allow self-targeting for this test only, reverted immediately after) - confirmed working correctly, no Poisoned status applied. This confirms the immunity genuinely works for its intended use case; the earlier tile-trap bypass (via Plague) is a separate, narrower, shared base-game limitation, not a general failure of the effect.",
+      "liveEdits": [
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "addeffectfromdonor \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL13 WYL13 0",
+          "effect": "Effects[1] appended: self-cloned copy of the existing PoisonImmunity effect (to get the right shape)"
+        },
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "seteffectsimpletype \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL13 1 RotDamageImmunity",
+          "effect": "Effects[1].StatusEffectConfig._simpleEffectType 'PoisonImmunity' -> 'RotDamageImmunity'"
+        },
+        {
+          "file": "resources.assets",
+          "command": "setloc \"<resources.assets>\" \"<resources.assets>\" CARD_WYL13_DESCRIPTION=\"Cannot be Poisoned, and immune to Rot damage.\"",
+          "effect": "description updated to describe both effects"
+        },
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "replaceeffectfromdonor \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL13 1 ITM22 1",
+          "effect": "Effects[1] replaced: SimpleEffect/RotDamageImmunity -> StatTickEffect/DawnEffect cloned from real Lords Scepter (ITM22)"
+        },
+        {
+          "file": "gamedatabase.unity3d",
+          "command": "seteffectperiodicstat \"<gamedatabase.unity3d>\" \"<gamedatabase.unity3d>\" WYL13 1 7 -1",
+          "effect": "Effects[1].PeriodicStatChanges[0] StatsType 8(Gold) -> 7(Rot), StatsAmount 1 -> -1"
+        },
+        {
+          "file": "resources.assets",
+          "command": "setloc \"<resources.assets>\" \"<resources.assets>\" CARD_WYL13_DESCRIPTION=\"Cannot be Poisoned. At Dawn, -1 Rot.\"",
+          "effect": "description updated to match"
+        }
+      ]
+    }
+  },
+  {
+    "id": "grandmother-vole",
+    "name": "Grandmother Vole",
+    "type": "Follower",
+    "deckCount": 1,
+    "cost": {
+      "type": "Cost",
+      "stat": "Gold",
+      "amount": 0
+    },
+    "duration": "permanent",
+    "mechanic": "passive:at dawn",
+    "mechanicNote": "At Dawn, restore 1 Health.",
+    "targetText": "Equip to Hero",
+    "flavorText": "Her hands smell of dawnpetal, and her patience is older than the war.",
+    "flavorTextAuthor": "~ Herbal of the Low Meadows",
+    "image": "cards/grandmother-vole.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 1,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed",
+    "similarCards": [
+      "Trader (FOL18)"
+    ],
+    "notes": "Live data matched v9 exactly, no bug - StatTick/DawnEffect/Health+1, built correctly from the start. Closest real precedent FOL18 Trader (+2 Gold/Dusk, same StatTick shape). Mild, free, permanent passive fits healer theme. Confirmed live: granted as Follower, equipped, Dawn heal fired correctly after taking damage.",
+    "delta": {
+      "changes": {},
+      "reason": "Live data matched v9 exactly - StatTickEffect/DawnEffect, PeriodicStatChange Health+1, permanent expiry, 0 Gold cost, DeckCount 1. No bug, built correctly from the start using the real DawnEffect trigger pattern (TESTCOURIER donor shape). Closest real precedent is FOL18 Trader (+2 Gold every Dusk) - same StatTick/periodic-Follower shape, different stat/trigger/magnitude. A flat +1 Health every Dawn is appropriately mild for a free, permanent, zero-downside passive, and fits the healer theme (flavor text references dawnpetal). Confirmed live: granted as a Follower, equipped in Party panel, card text verified (\"At Dawn, restore 1 Health.\"); Sean confirmed the heal fires correctly at Dawn after taking damage.",
+      "liveEdits": []
+    }
+  },
+  {
+    "id": "the-vanished-courier",
+    "name": "The Vanished Courier",
+    "type": "Follower",
+    "deckCount": 1,
+    "cost": {
+      "type": "Cost",
+      "stat": "Gold",
+      "amount": 0
+    },
+    "duration": "permanent",
+    "mechanic": "passive:at dawn",
+    "mechanicNote": "At Dawn, gain 1 Wits. After a few Dawns, he vanishes.",
+    "targetText": "Equip to Hero",
+    "flavorText": "They found his satchel. They never found him. Letters still arrive.",
+    "flavorTextAuthor": "~ Account of the Vanished Courier",
+    "image": "cards/the-vanished-courier.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 1,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed",
+    "similarCards": [
+      "Lantern of the Old Roads (WYL - no real Wits-granting Follower exists)"
+    ],
+    "notes": "Live data matched v9 exactly, no bug - StatTick/DawnEffect/Wits+1, same clean shape as Grandmother Vole. No real precedent for a flat-Wits Follower, but matches the Lantern of the Old Roads logic (Wits = exploration-themed, not combat). Confirmed live alongside Grandmother Vole: both Dawn ticks fired correctly in the same test.",
+    "delta": {
+      "changes": {},
+      "reason": "Live data matched v9 exactly - StatTickEffect/DawnEffect, PeriodicStatChange Wits+1, permanent expiry, 0 Gold cost, DeckCount 1. Same clean family as Grandmother Vole (same DawnEffect pattern, built correctly from the start). No real Follower grants flat Wits, but mirrors the Lantern of the Old Roads precedent - Wits reads as exploration/knowledge-themed, not combat, and needs no dice-buff bolt-on. Thematically apt (a courier/messenger passively sharpening Wits). Confirmed live: granted as a Follower alongside Grandmother Vole, equipped in Party panel, Sean confirmed both the Wits gain and Grandmother Vole's Health heal fired correctly at the same Dawn tick.",
+      "liveEdits": []
+    }
+  },
+  {
+    "id": "the-charm-seller",
+    "name": "The Charm-Seller",
+    "type": "Follower",
+    "deckCount": 1,
+    "cost": {
+      "type": "Cost",
+      "stat": "Gold",
+      "amount": 0
+    },
+    "duration": "permanent",
+    "mechanic": "passive:on entering a Settlement",
+    "mechanicNote": "Gain 2 Gold when you enter a Settlement.",
+    "targetText": "Equip to Hero",
+    "flavorText": "Every charm is genuine. The prices, less so.",
+    "flavorTextAuthor": "~ Deepwood market talk",
+    "image": "cards/the-charm-seller.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 2,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed-with-changes",
+    "similarCards": [
+      "Trader (FOL18)",
+      "Miner (FOL15)"
+    ],
+    "notes": "Was a flat +1 Gold/Dawn - a strictly weaker reskin of real Trader (+2 Gold/Dusk), which Sean caught is also a free Follower (not purchased), so no reason to undertune. Reworked to +2 Gold on entering a Settlement (market-stall theme), built on the real Miner precedent (TileContext=TileTypeFlags bitmask gating an EnterTileEffect tick to a specific tile type - confirmed via decompile + FOL15's own live data, Settlement=16). Confirmed live: equipped, text correct, Gold gain fires on stepping onto a Settlement tile.",
+    "delta": {
+      "changes": {
+        "passive": {
+          "trigger": "on entering a Settlement",
+          "effect": "+2 Gold"
+        },
+        "description": "Gain 2 Gold when you enter a Settlement."
+      },
+      "reason": "v9 spec was a flat +1 Gold/Dawn - Sean caught that this made it a strictly weaker reskin of the real FOL18 Trader (+2 Gold/Dusk), with no good reason to be weaker (Trader is also a free Follower reward, not a purchased card, so \"it is free\" does not excuse undertuning it). Reworked into a distinct mechanic instead of just matching Trader's number: +2 Gold on entering a Settlement, fitting the Charm-Seller's market-stall flavor. Built using the real FOL15 Miner (\"In Mountains, gain +1 Gold and +1 Shield\") precedent - confirmed via decompile that StatusEffectConfig.TileContext is a TileTypeFlags bitmask (Settlement=16) consumed by StatusEffect.IsActive() via TileManager.TileTypeMatchesTileFlags(), gating a StatTickEffect/EnterTileEffect tick to only fire while standing on a matching tile type. Cloned FOL15's own EnterTileEffect effect via replaceeffectfromdonor, then retargeted TileContext from Mountains(4) to Settlement(16) and PeriodicStatChange from Gold+1 to Gold+2 via two new ArmelloModTool commands (seteffecttilecontext, seteffectperiodicstat). Confirmed live: equipped, card text correct (\"Gain 2 Gold when you enter a Settlement.\"), Sean confirmed the Gold gain fires on stepping onto a Settlement tile.",
+      "liveEdits": [
+        {
+          "field": "CardData.Effects[0]",
+          "from": "StatTickEffect/DawnEffect, PeriodicStatChange Gold+1",
+          "to": "StatTickEffect/EnterTileEffect, TileContext=Settlement(16), PeriodicStatChange Gold+2",
+          "via": "replaceeffectfromdonor WYL45 0 FOL15 1, then seteffecttilecontext WYL45 0 16, then seteffectperiodicstat WYL45 0 8 2"
+        },
+        {
+          "field": "CARD_WYL45_DESCRIPTION (resources.assets)",
+          "from": "At Dawn, gain 1 Gold.",
+          "to": "Gain 2 Gold when you enter a Settlement."
+        }
+      ]
+    }
+  },
+  {
+    "id": "the-stonesinger",
+    "name": "The Stonesinger",
+    "type": "Follower",
+    "deckCount": 1,
+    "cost": {
+      "type": "Cost",
+      "stat": "Gold",
+      "amount": 0
+    },
+    "duration": "permanent",
+    "mechanic": "passive:on completing a quest",
+    "mechanicNote": "After a Quest rewards a Spirit Stone, gain 1 additional Spirit Stone.",
+    "targetText": "Equip to Hero",
+    "flavorText": "She hums, and the old stones answer in a language the Rot never learned.",
+    "flavorTextAuthor": "~ Stonesinger's teaching",
+    "image": "cards/the-stonesinger.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 1,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed-with-changes",
+    "similarCards": [],
+    "notes": "No real Follower precedent exists for Spirit Stones at all. Sean flagged a real design risk: unconditional +1 Spirit Stone per quest completion is a meaningful accelerant toward the 4-stone win condition. Reworked to only double a quest's OWN Spirit Stone reward, not fire on every quest - required real custom C# (ArmelloCustomCards.dll Harmony patch on Quest.ResolveReward, the actual choke point for both ordinary and \"gamble\"-quest reward paths - a first attempt hooking OnQuestComplete missed gamble-quest outcomes entirely). Confirmed live on both an ordinary ordinary Spirit-Stone quest and a gamble-type one.",
+    "delta": {
+      "changes": {
+        "description": "After a Quest rewards a Spirit Stone, gain 1 additional Spirit Stone."
+      },
+      "reason": "v9 spec was \"After completing a Quest, gain 1 Spirit Stone\" - built correctly from the start data-wise (StatTickEffect/QuestCompletedEffect/SpiritStones+1), but Sean caught a real design risk live: this would fire on EVERY quest completion regardless of what that quest itself rewards, and Spirit Stones are the single scarcest resource in the game (4 = outright win condition). No real Follower touches Spirit Stones at all, so there was no precedent to lean on either way. Reworked per Sean's choice to ONLY grant the bonus when the completed quest's own reward was already a Spirit Stone - doubling it, rather than being a blanket accelerant on every single quest. This could not be done as pure data (QuestCompletedEffect has no native way to condition on a specific quest's own reward type) - required real custom C# (ArmelloCustomCards.dll, a Harmony postfix on Quest.ResolveReward checking reward.Type==Stat && reward.StatType==SpiritStones before granting the bonus to a hero with WYL20 equipped). The card's own live StatTickEffect/PeriodicStatChange was zeroed to 0 magnitude (StatsAmount 1->0) so the native data-driven effect no longer double-grants - all real logic now lives in the patch. First patch attempt (hooked BaseCreatureStatusEffectManager.OnQuestComplete, checked QuestInfo.TestStat) worked for 8 ordinary quests but was completely silent on a \"gamble\"-style quest (a dice-roll stake) that also rewarded a Spirit Stone - that quest type resolves through a different code path that never fires OnQuestComplete at all. Fixed by hooking Quest.ResolveReward instead, the actual single choke point both the ordinary reward-list path and the gamble/outcome path fund through. Confirmed live twice: works on ordinary Spirit-Stone-reward quests, AND on a gamble-type Spirit Stone quest (log explicitly showed isOutcome=True for the successful case).",
+      "liveEdits": [
+        {
+          "field": "CardData.Effects[0].PeriodicStatChange.StatsAmount",
+          "from": 1,
+          "to": 0,
+          "via": "seteffectperiodicstat WYL20 0 9 0 (neutralizes native auto-grant, real logic moved to custom code)"
+        },
+        {
+          "field": "CARD_WYL20_DESCRIPTION (resources.assets)",
+          "from": "After completing a Quest, gain 1 Spirit Stone.",
+          "to": "After a Quest rewards a Spirit Stone, gain 1 additional Spirit Stone."
+        },
+        {
+          "field": "ArmelloCustomCards.dll",
+          "from": "n/a",
+          "to": "new StonesingerQuestRewardPatch - Harmony postfix on Quest.ResolveReward(QuestRewardInfo, InstanceId, bool), grants +1 SpiritStones only when reward.Type==Stat && reward.StatType==SpiritStones and the hero has WYL20 equipped"
+        }
+      ]
+    }
+  },
+  {
+    "id": "warden-of-the-treeline",
+    "name": "Warden of the Treeline",
+    "type": "Follower",
+    "deckCount": 1,
+    "cost": {
+      "type": "Cost",
+      "stat": "Gold",
+      "amount": 0
+    },
+    "duration": "permanent",
+    "mechanic": "passive:on kill",
+    "mechanicNote": "On Kill, +1 Prestige.",
+    "targetText": "Equip to Hero",
+    "flavorText": "The treeline holds because someone stands on it.",
+    "flavorTextAuthor": "~ Warden's proverb",
+    "image": "cards/warden-of-the-treeline.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 2,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed-with-changes",
+    "similarCards": [],
+    "notes": "No design/value change at all - card data was already correct, this was a pure bug fix. Sean's live testing (multiple clean one-sided melee kills) showed the card doing nothing beyond the game's own separate native baseline Prestige-for-a-kill - traced it down to a genuine, previously-unknown vanilla Armello engine bug (BaseCreatureStatusEffectManager.OnCombatEnd misroutes its KilledCombatOpponentEffect tick to the dead opponent instead of the killer - invisible until now since zero real shipped cards use that trigger type) plus a second, deeper native bug that stops the stat change applying even once correctly targeted. Fixed by granting the +1 Prestige directly via custom code (WardenDirectGrantPatch) instead of relying on the broken native dispatch - same proven pattern as The Stonesinger's own fix. Also extended to spell-card kills (confirmed the real baseline mechanic grants Prestige for those too, so Warden's own trigger should): WardenSpellKillGrantPatch hooks ConsumableCardEffects.ApplyAllEffects and checks whether the played card's target ended up dead, after three other candidate native hooks (ProcessKillerEffects, BaseCreature.Kill) were tested live and confirmed to never fire for either melee or spell kills. Confirmed live multiple times: net +2 Prestige per kill (native baseline +1, Warden's own +1), for both a melee kill (River) and a spell kill (Immolation on Barnaby).",
+    "delta": {
+      "changes": {},
+      "reason": "Design/value unchanged - card always said 'On Kill, +1 Prestige' and that's still exactly what it does. This was a pure correctness bug: the card's own data (StatTickEffect/KilledCombatOpponentEffect, PeriodicStatChange Prestige+1, Expiry=Unequip) was confirmed correct and was never touched - Sean reported the card felt non-functional (confirmed live across multiple clean, one-sided melee kills: only the game's own separate native baseline +1 Prestige-for-killing-a-hero ever showed up, never Warden's own bonus on top). Root-caused via a deep live-trace investigation (3 new Harmony trace patches logging every real combat-resolution and StatTick-dispatch call) to a GENUINE VANILLA ARMELLO ENGINE BUG, not anything in our card: BaseCreatureStatusEffectManager.OnCombatEnd correctly self-ticks KillCombatEffect(12) onto the real killer, but for KilledCombatOpponentEffect(13) it calls StatusEffectManager.ApplyStatChangeTicksToCreature with the DEAD OPPONENT as the target creature instead of the killer (confirmed via direct log: 'ApplyStatChangeTicksToCreature creature=Rabbit01 statTickEffectType=KillCombatEffect' immediately followed by 'ApplyStatChangeTicksToCreature creature=Bear01[the corpse] statTickEffectType=KilledCombatOpponentEffect'). Near-certainly a copy-paste mistake in the native dispatch, invisible until now because zero real shipped Armello cards use this trigger type at all - Warden is the first thing in this engine's history to exercise that code path. Even after confirming/fixing that specific misrouting (WardenKillTargetFixPatch, preserved disabled - see below), a SEPARATE, deeper native bug meant the stat change still never actually applied (StatusEffect.StatChangeTick fired correctly targeted but never produced a second ChangeStatRelative call) - not worth fully reverse-engineering with no decompiled method bodies available. Real fix: WardenDirectGrantPatch grants the +1 Prestige directly (same proven shape as The Stonesinger's own fix - check EquippedFollowers for WYL23, then ChangeStatRelative directly), completely bypassing the broken native dispatch for melee-combat kills. Confirmed live, twice, net +2 Prestige per melee kill (native baseline +1, this patch's +1). Sean separately pointed out the real baseline mechanic ALSO grants Prestige for a spell-card kill (e.g. Immolation), not just melee combat, so Warden's own trigger should cover that too or the mechanic is only half-built. Investigated and ruled out three native 'something died' hooks (BaseCreatureStatusEffectManager.OnCombatEnd - confirmed via decompile-adjacent live trace to never fire for a non-combat kill at all; BaseCreature.ProcessKillerEffects - looked promising by name/signature but fired zero times in either a melee or spell kill test; BaseCreature.Kill(CreatureHealthChangeSource) - same, zero hits across the whole session) before concluding there's no single native death-resolution entry point this game version actually exercises for a non-combat kill. Real fix: WardenSpellKillGrantPatch hooks the same proven ConsumableCardEffects.ApplyAllEffects dispatch point this whole project already relies on for custom card effects, and checks whether the played card's own target ended up dead right after its effect resolved - if so, and the source creature has Warden equipped, grants +1 Prestige directly. Cannot double-grant with the melee-combat fix (combat and card-play resolution are two disjoint code paths with no overlap). Confirmed live: Immolation kill on Barnaby correctly logged 'granted +1 Prestige to Rabbit01 for killing Rabbit02 via card MAG05'.",
+      "liveEdits": [
+        {
+          "field": "ArmelloCustomCards.dll",
+          "from": "n/a",
+          "to": "new WardenDirectGrantPatch - Harmony prefix on BaseCreatureStatusEffectManager.OnCombatEnd, grants +1 Prestige directly to a killer with WYL23 equipped (opponent actually killed, opponent not a King) for a melee-combat kill, bypassing the native KilledCombatOpponentEffect dispatch (confirmed broken, see reason above)"
+        },
+        {
+          "field": "ArmelloCustomCards.dll",
+          "from": "n/a",
+          "to": "new WardenSpellKillGrantPatch - Harmony postfix on ConsumableCardEffects.ApplyAllEffects, grants +1 Prestige to a card's source creature (if it has WYL23 equipped) when the card's own target ends up dead - extends Warden's bonus to spell/card-damage kills (e.g. Immolation), not just melee combat"
+        },
+        {
+          "field": "ArmelloCustomCards.dll",
+          "from": "n/a",
+          "to": "ALSO SHIPPED, confirmed real vanilla engine bug fix, but currently DISABLED (inert for Warden's own function due to the separate deeper native bug described above - see reason) - WardenKillTargetFixPatch, a Harmony prefix on StatusEffectManager.ApplyStatChangeTicksToCreature that redirects a misrouted KilledCombatOpponentEffect tick from the dead opponent back to the real killer. Preserved commented-out (re-enable by uncommenting its [HarmonyPatch] attribute) rather than deleted, in case the deeper bug ever gets understood/fixed too."
+        },
+        {
+          "field": "ArmelloCustomCards.dll",
+          "from": "n/a",
+          "to": "A full diagnostics toolkit (6 trace-only Harmony patches covering every real Prestige stat change, every combat resolution outcome, and every StatTick dispatch call) built during this investigation is preserved commented-out (not deleted) in Class1.cs, per Sean's request - intended as the basis for a real ship-time 'diagnostic logging' feature later so a player's bug report can be diagnosed from a log instead of guesswork. See project-armello-custom-effects memory for the full list and how to re-enable."
+        }
+      ]
+    }
+  },
+  {
+    "id": "creedspeaker-of-the-blighted",
+    "name": "Creedspeaker of the Blighted",
+    "type": "Follower",
+    "deckCount": 1,
+    "cost": {
+      "type": "Cost",
+      "stat": "Gold",
+      "amount": 0
+    },
+    "duration": "permanent",
+    "mechanic": "passive:on inflicting a combat wound",
+    "mechanicNote": {
+      "from": "When you Wound an opponent in Battle, steal 1 Health.",
+      "to": "Immune to Rot damage. At the end of your turn, poisons any adjacent Hero or King's Guard."
+    },
+    "targetText": "Equip to Hero",
+    "flavorText": "Hunger is holy, says the creed. It does not say whose.",
+    "flavorTextAuthor": "~ Creed of the Blighted",
+    "image": "cards/creedspeaker-of-the-blighted.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed-with-changes",
+    "similarCards": [],
+    "notes": "Original wound-steal-Health ability (matched v9 spec exactly, no drift) was DROPPED entirely per Sean's final design call. Built out as this expansion's villain-coded counterpart to Brother Fennick with two new abilities instead: RotDamageImmunity (the trait originally pulled off Fennick for reading as too villain-coded for a healer-monk) and a 'poisons any Hero who ends their turn adjacent to you' aura (EndTurnAdjacentOpponentEffectType.ApplySpecialStatus->Poisoned) - confirmed via a full-game scan to have zero real precedent anywhere (same risk category as Warden of the Treeline), but worked correctly live on the first try, confirmed on multiple different opponents. RotDamageImmunity also confirmed live (Rot held at 6, no Dawn Health loss). Original ability's only real precedent (TRK35 Blood Money: one-turn, Bane-only, steals Gold) made clear it was considerably more generous as a permanent any-opponent Health-steal once stacked with the two new abilities - also surfaced a live-testing confound (boosted Fight stat let one kill land multiple simultaneous wound-hits, each separately triggering the steal, producing inflated/inconsistent totals unrelated to the card's own design). Sean chose to simplify rather than tune magnitude down. Final 2-ability card compared side-by-side with Brother Fennick and confirmed to read as well-balanced opposites - no Fennick buff needed after all.",
+    "delta": {
+      "changes": {
+        "description": {
+          "from": "When you Wound an opponent in Battle, steal 1 Health.",
+          "to": "Immune to Rot damage. Poisons any Hero who ends their turn adjacent to you."
+        }
+      },
+      "reason": "v9 spec's only ability (StatStealEffect/CombatWoundInflictedStealEffect, steal 1 Health per wound) was confirmed to still match live data exactly - no drift. Per the standing plan reserved from Brother Fennick's own redesign session (see that card's delta entry), built out Creedspeaker as this expansion's villain-coded background character, paired opposite Fennick: added RotDamageImmunity (SimpleEffect, the exact trait pulled OFF Fennick earlier for reading as a villain 'shrugs off corruption' trait, not a healer-monk one) and a new 'poisons anyone who ends their turn adjacent to you' aura - EndTurnAdjacentOpponentEffectType.ApplySpecialStatus(1) -> SpecialStatusType.Poisoned(7), confirmed via a full-game scan (every one of the 219 real cards plus our own 45) to have ZERO real precedent anywhere - the first thing in this engine's entire history to set that field to a non-zero value, same risk category as Warden of the Treeline's own never-before-exercised trigger earlier this session. Unlike Warden, this one worked correctly the first time, confirmed live multiple times (Sean poisoned several different opponents by ending his turn next to them, each one visibly Poisoned afterward) - real native Poisoned status is already a persistent per-Dawn/Dusk tick until cured, not a one-turn effect, matching Sean's explicit design intent ('poisoned until dead, not poisoned for one turn'). RotDamageImmunity also confirmed live: set Rot to 6 (buffer above GameConfig.CorruptedRot=5, accounting for Fennick's own -1 Rot/Dawn also being equipped) and confirmed Health stayed at 12/12 across a Dawn that would otherwise have cost 1 Health to an Infected/Corrupted creature.\n\nSean then flagged (correctly) that the original wound-steal-Health ability is considerably more generous than its only real precedent (TRK35 Blood Money: a one-turn Trickery trick, Bane-only, steals Gold not Health) once combined with the two new abilities - live testing surfaced a real confound too (a boosted Fight stat meant one kill could land several simultaneous wound-hits in one combat, each separately triggering the steal, producing oversized and inconsistent totals like +2+1 or +4 per kill that had nothing to do with the card itself). Rather than tune magnitude/cost to compensate, Sean chose to simplify: dropped the original wound-steal ability entirely, leaving Creedspeaker a clean two-ability card (RotDamageImmunity + the poison aura). Compared side-by-side with Brother Fennick afterward and confirmed they read as well-balanced opposites at this final shape - no further buff to Fennick needed.",
+      "liveEdits": [
+        {
+          "field": "CardData.Effects[1] (new)",
+          "from": "n/a",
+          "to": "cloned from Effects[0]'s own shape via addeffectfromdonor (self-clone), then retargeted via new seteffectadjacent command: StatusEffectConfig._type SimpleEffect/StatStealEffect -> 'EndTurnAdjacentOpponentEffect' (PersistentEffectType 24), EndTurnAdjacentOpponentEffectType 0 -> 1 (ApplySpecialStatus), EndTurnAdjacentOpponentSpecialStatusType 0 -> 7 (Poisoned)"
+        },
+        {
+          "field": "CardData.Effects[2] (new, later renumbered to Effects[1] after Effects[0] removal)",
+          "from": "n/a",
+          "to": "cloned from Effects[0]'s own shape, then retargeted via new seteffecttype + existing seteffectsimpletype commands: StatusEffectConfig._type -> 'SimpleEffect', _simpleEffectType -> 'RotDamageImmunity'"
+        },
+        {
+          "field": "CardData.Effects[0] (original wound-steal ability)",
+          "from": "StatusEffect/StatStealEffect/CombatWoundInflictedStealEffect, Health+1 per wound",
+          "to": "REMOVED entirely via new removeeffect command (Effects count 3 -> 2), per Sean's final design call to simplify the card rather than tune its magnitude down"
+        },
+        {
+          "field": "CARD_WYL14_DESCRIPTION (resources.assets)",
+          "from": "When you Wound an opponent in Battle, steal 1 Health.",
+          "to": "Immune to Rot damage. Poisons any Hero who ends their turn adjacent to you. (passed through an intermediate 3-ability version live-tested before the final 2-ability simplification)"
+        },
+        {
+          "field": "ArmelloModTool/Program.cs",
+          "from": "n/a",
+          "to": "4 new generic commands added, all reusable for future cards: seteffectadjacent (sets _type + EndTurnAdjacentOpponentEffectType + EndTurnAdjacentOpponentSpecialStatusType together by effect index), seteffecttype (sets just the outer _type string by effect index, for when a cloned donor's own _type doesn't match the new slot's intended shape), scanfield (recursively scans every CARD's Effects[] for any leaf field matching a name substring, across real + our own cards - used to confirm EndTurnAdjacentOpponentEffectType had zero real precedent before trusting it), scananyasset (same but scans EVERY MonoBehaviour's full field tree, not just card-shaped ones - used to read GameConfig.CorruptedRot/InfectedRot's real live threshold values), removeeffect (deletes an Effects[] entry entirely by index, not just neutralizing it in place)"
+        },
+        {
+          "field": "ArmelloCustomCards.dll",
+          "from": "n/a",
+          "to": "new StatSetTriggerPatch + tools/set_stat.py - a generic testing-convenience trigger (same proven trigger-file pattern as FollowerGrantTriggerPatch) that sets any CreatureStatsType directly to a target value on the local human player's own creature, built specifically to push Rot to a controlled threshold for testing RotDamageImmunity without grinding it up through real play. Reusable for any future Rot/stat-threshold testing need."
+        }
+      ]
+    }
+  },
+  {
+    "id": "the-hollow-market-fence",
+    "name": "The Hollow-Market Fence",
+    "type": "Follower",
+    "deckCount": 1,
+    "cost": {
+      "type": "Cost",
+      "stat": "Gold",
+      "amount": 0
+    },
+    "duration": "permanent",
+    "mechanic": "passive:on losing Prestige",
+    "mechanicNote": "Whenever you lose Prestige, gain a Consumable Item.",
+    "targetText": "Equip to Hero",
+    "flavorText": "No questions in the Hollow Market. Answers cost extra.",
+    "flavorTextAuthor": "~ Ledger of the Hollow Market",
+    "image": "cards/the-hollow-market-fence.jpg",
+    "source": "ours",
+    "Fight": 0,
+    "Health": 0,
+    "Body": 0,
+    "Wits": 0,
+    "Spirit": 0,
+    "Magic": 0,
+    "Rot": 0,
+    "Gold": 0,
+    "SpiritStones": 0,
+    "Prestige": 0,
+    "ActionPoints": 0,
+    "RefillActionPoints": 0,
+    "status": "reviewed-with-changes",
+    "similarCards": [],
+    "notes": "Card data confirmed matching v9 spec exactly, no drift (DrawCardEffect/OnLosePrestigeEffect, GrantedCardCategory=3 ConsumableItem, GrantedCardCount=1 - all correctly nested under StatusEffectConfig; a dumpcard tooling quirk reads a different, unused top-level field and shows 0/0 there, not an actual data bug). This exact mechanism had real precedent (TESTFENCE, confirmed working in the original 2026-08-12 batch-build), unlike Warden/Creedspeaker's novel mechanics - but live testing (quest completion + a King's Guard kill, confirmed real Prestige loss via the in-game banner) produced no card at all. Traced the real dispatch chain: BaseCreatureStatusEffectManager.OnLosePrestige() and GrantTemporaryCards(GrantCardPersistentEffectType) both fire correctly with the right identity and effect type, but never reach DeckManager.GetRandomGrantedCardFromCategory or CreateTemporaryCard afterward - a second genuine vanilla Armello engine bug found this session (same silent-internal-failure shape as Warden of the Treeline's own bug). Fixed by granting the card directly (HollowMarketFenceDirectGrantPatch): pick+create a real ConsumableItem via the same DeckManager APIs the native path uses, then Player.OnAddCard to place it in hand. Confirmed live: a real Consumable Item (CON04) appeared immediately after the same kill that previously produced nothing. Closes out the full 45-card review pass (45/45).",
+    "delta": {
+      "changes": {},
+      "reason": "Design/value unchanged - card data confirmed matching v9 spec exactly (DrawCardEffect/OnLosePrestigeEffect, GrantedCardCategory=3/ConsumableItem, GrantedCardCount=1 - all correctly nested under StatusEffectConfig, not the top-level Effects[] fields dumpcard's own print statement happens to read, which stay at their unused default 0/0 for this effect type - a tooling display quirk, not a data bug). This exact trigger mechanism had real historical precedent too (TESTFENCE, confirmed firing correctly back in the original 2026-08-12 batch-build phase) - unlike Warden of the Treeline or Creedspeaker's new poison aura, this wasn't a never-before-exercised mechanic going in.\n\nLive testing (Sean completed a quest, then killed a King's Guard, confirmed via the real 'Amber has lost prestige for killing a King's Guard' banner that a genuine Prestige loss occurred) initially produced NO card at all. Traced the real dispatch chain via reflection + Harmony traces: BaseCreatureStatusEffectManager.OnLosePrestige() and GrantTemporaryCards(GrantCardPersistentEffectType) both fired correctly, with the right creature and the right OnLosePrestigeEffect type - but the trace never once reached DeckManager.GetRandomGrantedCardFromCategory or CreateTemporaryCard afterward, meaning the native dispatch silently fails PAST its own entry point, before ever picking or creating a card. Same shape as Warden of the Treeline's own bug earlier this session (confirmed entry, silent internal failure, no decompiled method body available to find the exact root cause) - a second genuine vanilla Armello engine bug found via this review, on a mechanism that happened to work in an earlier, simpler bespoke test but fails on this real trigger path (a King's Guard kill specifically).\n\nReal fix: HollowMarketFenceDirectGrantPatch grants the card directly, using the same real APIs the native path almost certainly calls internally (DeckManager.GetRandomGrantedCardFromCategory to pick a real ConsumableItem, CreateTemporaryCard to materialize it) plus Player.OnAddCard (found via reflection - confirmed public, the real 'put this card in a player's hand' entry point, distinct from the Follower-equipping APIs this project already uses elsewhere) to actually place it in the hero's hand. Confirmed live: a real Consumable Item (CON04) appeared in hand immediately after the same King's Guard kill that previously produced nothing.\n\nThis closes out the full 45-card review pass.",
+      "liveEdits": [
+        {
+          "field": "ArmelloCustomCards.dll",
+          "from": "n/a",
+          "to": "new HollowMarketFenceDirectGrantPatch - Harmony postfix on BaseCreatureStatusEffectManager.OnLosePrestige(), checks EquippedFollowers for WYL19, and if present directly picks+creates a random ConsumableItem card and adds it to the hero's hand via Player.OnAddCard - bypasses the confirmed-broken native GrantTemporaryCards dispatch entirely"
+        }
+      ]
+    }
+  }
+]

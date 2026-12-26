@@ -1,0 +1,40 @@
+{
+ "card": "Wayfinder's Bark-Map",
+ "steps": [
+  {
+   "script": "fx2.py",
+   "args": [
+    "--tag",
+    "final",
+    "--slow",
+    "--desync",
+    "--shaftmod",
+    "0.2",
+    "--twinkle",
+    "0.35",
+    "--spmin",
+    "1",
+    "--spmax",
+    "2",
+    "--spdecay",
+    "1.5",
+    "--sporadic",
+    "0.3",
+    "--selfmod",
+    "0.08",
+    "--aura",
+    "80,100,60,150,0.4,0,0.55,0.1,0.98,0.9",
+    "--motes",
+    "25",
+    "--motecolor",
+    "0.7,1,0.95",
+    "--moteroi",
+    "0.5,0.05,0.99,0.9",
+    "--moteorbit",
+    "0.5",
+    "--motesize",
+    "1.8"
+   ]
+  }
+ ]
+}

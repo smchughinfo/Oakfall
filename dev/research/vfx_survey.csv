@@ -1,0 +1,239 @@
+AssetIdString,DebugName,CardType,DeckCount,EffectType,AttachType,ParticleName,SecondaryParticleName,EffectObjectName,HasAudio
+"ITM04","Royal Shield",2,1,"StatusEffect",0,"","","",False
+"TRK21","Expendables",4,3,"Expendables",0,"Particle_Battle","","",False
+"TRK04","Mercenaries",4,3,"Instant",0,"Particle_Battle","","",False
+"KING02","Wyldhide",6,0,"StatusEffect",1,"","","",False
+"MAG22","Mirror Image",3,3,"StatusEffect",1,"Magic Generic Effect","","",False
+"ITM05","Masquerade Mask",2,1,"StatusEffect",0,"","","",False
+"FOL14","Diplomat",0,1,"StatusEffect",0,"","","",False
+"TRK30","Hidden Trap",4,3,"Instant",0,"","","Bear_Trap",False
+"MAG03","Bloodthirst",3,2,"StatusEffect",0,"Particle_Gen.Buff","","",False
+"MAG02","Tanglevine",3,2,"Instant",0,"Particle_Vines","","",False
+"CON01","Wyld Weed",1,4,"Instant",1,"Particle_Heal","","",False
+"MAG30","Wall of Thorns",3,2,"StatusEffect",0,"","","",False
+"MAG09","Focus",3,3,"StatusEffect",1,"Particle_Wyld","","",False
+"ITM28","Heavy Flail",1,2,"StatusEffect",0,"","","",False
+"ITM11","Trusty Shield",1,4,"StatusEffect",0,"","","",False
+"FOL04","Explorer",0,1,"StatusEffect",0,"","","",False
+"TRK38","Betty's Bargain Brews",4,2,"SecretEncounterSpawnTag",0,"","","",False
+"ITM35","Poppet",2,1,"StatusEffect",0,"","","",False
+"ITM17","Marauder Gauntlets",1,1,"StatusEffect",0,"","","",False
+"PPE001","",5,1,"ForcedRetreat",0,"","","",False
+"TRK12","Strategist",4,1,"Instant",0,"Particle_AP.Buff","","",False
+"CON10","Poisoned Gift",1,5000,"StatusEffect",0,"Particle_Poison","","",False
+"FOL18","Trader",0,1,"StatusEffect",0,"","","",False
+"ITM41","Tower Shield",1,2,"StatusEffect",0,"","","",False
+"PPN001","",5,1,"ForcedRetreat",0,"","","",False
+"ITM47","Silver Lance",2,1,"StatusEffect",0,"","","",False
+"ITM09","Winged Boots",2,1,"StatusEffect",0,"","","",False
+"TRK40","Devious Ruse",4,3,"StatusEffect",0,"","","",False
+"FOL07","The Stranger",0,1,"StatusEffect",0,"","","",False
+"MAG31","Shimmer Shield",3,4,"ShimmerShield",1,"Particle_Shimmer_Shield","","",False
+"MAG19","Wake the Trees",3,2,"Instant",1,"Particle_Plant","","",False
+"TRK17","Witch Hunters",4,2,"Instant",0,"Particle_Fire","","",False
+"CON09","Bubble Tea",1,1,"Instant",1,"Particle_Wyld","","",False
+"ITM26","Sailor's Lantern",1,2,"StatusEffect",0,"Particle_ScoutTrigger","","",False
+"MAG29","Teleport",3,2,"Teleport",2,"Particle_Teleport","","",False
+"ITM21","War Horn",1,1,"StatusEffect",0,"","","",False
+"CON13","Illusion",1,0,"SpawnIllusion",0,"","","",False
+"FOL09","Bard",0,1,"StatusEffect",0,"","","",False
+"TRK13","Patronage & Industry",4,2,"StatusEffect",0,"","","",False
+"ITM13","Adventurer's Kit",1,4,"StatusEffect",0,"","","",False
+"MAG27","Wyld Born",3,1,"StatusEffect",1,"Particle_Wyld","","",False
+"CON12","Snake Venom",1,2,"StatusEffect",0,"","","",True
+"ITM01","Helm of Heroes",2,1,"StatusEffect",0,"","","",False
+"TRK15","Game of Thorns",4,1,"StealStatFromAllPlayers",1,"Particle_GoT","","",False
+"TRK42","Sharpshooter",4,2,"SharpShooter",0,"Particle_Sharpshooter","","",True
+"TRK05","Merry Thieves",4,3,"MerryThieves",1,"Particle_CoinLoss","","",False
+"MAG16","Wyld's Warning",3,2,"StatusEffect",1,"Particle_Wyld","","",False
+"TRK24","Merchant's Agreement",4,3,"PactEffect",0,"","","",False
+"MAG33","Divination",3,3,"StatusEffect",1,"Particle_Gen.Buff","","",False
+"TRK37","Stone Wards",4,2,"StatusEffect",0,"","","",False
+"CON04","Throwing Axe",1,3,"Instant",1,"","","Tomahawk",False
+"TRK22","Bribery",4,2,"StealEquippedFollowers",0,"","","",False
+"TRK10","Spy Network",4,2,"PactEffect",1,"Particle_ScoutTrigger","","",False
+"ITM33","Wyld Talisman",2,1,"StatusEffect",0,"","","",False
+"TRK36","Blackmail",4,2,"PactEffect",0,"Particle_Reprieve","","",False
+"MAG08","Malice Rising",3,1,"MaliceRising",0,"Particle_Rot","","",False
+"TRK16","Incite Revolt",4,3,"InciteRevolt",0,"Particle_Battle","","",False
+"TRK39","Simeon's Arms",4,2,"SecretEncounterSpawnTag",0,"","","",False
+"FOL13","Conjurer",0,1,"StatusEffect",0,"","","",False
+"FOL17","Coin Master",0,1,"StatusEffect",0,"","","",False
+"TRK07","Rangers",4,4,"Rangers",0,"Particle_ScoutTrigger","","",False
+"CON03","Cub's Blood",1,1,"CubsBlood",0,"Particle_Rot","","",False
+"ITM15","Battle Armour",1,3,"StatusEffect",0,"","","",False
+"TRK28","Vile Official",4,1,"VileOfficial",1,"Particle_CoinLoss","","",False
+"BRW03","Curse of Eye",3,0,"PactEffect",1,"Particle_Curse_Eye","","",False
+"ITM36","Lionheart Breastplate",2,1,"StatusEffect",0,"","","",False
+"MAG15","Plague",3,1,"StatusEffect",1,"Particle_Plague","","",False
+"MAG01","Haste",3,2,"StatusEffect",0,"Particle_AP.Buff","","",False
+"MAG14","Crystallise",3,1,"Crystallise",0,"","","",False
+"TRK09","Reprieve",4,2,"Reprieve",0,"Particle_Reprieve","","",False
+"MAG10","Rite of Wyld",3,1,"BurningPrayers",0,"Particle_stonezap","","",False
+"KING01","Crown of Armello",6,0,"StatusEffect",1,"","","",False
+"ITM45","Hero's Shield",2,1,"StatusEffect",0,"","","",False
+"FOL06","Blacksmith",0,1,"StatusEffect",0,"","","",False
+"BRW01","Curse of Valour",3,0,"PactEffect",1,"Particle_Curse_Valor","","",False
+"MAG04","Lightning Strike",3,2,"Instant",0,"Particle_Lightning","","",False
+"ITM42","Iron Pike",1,4,"StatusEffect",0,"","","",False
+"ITM52","Mahogany Staff",1,2,"StatusEffect",0,"","","",False
+"ITM14","War Hammer",1,2,"StatusEffect",0,"","","",False
+"ITM16","Battle Axe",1,5000,"StatusEffect",0,"","","",False
+"ITM22","Lord's Scepter",1,1,"StatusEffect",0,"","","",False
+"PPW001","",5,1,"ForcedRetreat",0,"","","",False
+"TRK11","Grand Heist",4,1,"StealStat",1,"Particle_Battle","","",True
+"CON07","Hot Rot Wine",1,3,"Instant",0,"Particle_AP.Buff","","",False
+"TRK14","Crime Lord",4,1,"StealStatFromAllPlayers",0,"Particle_CL","","",False
+"WYL01","Dawnpetal Salve",1,3,"CurePoison",1,"Particle_Heal","","",False
+"WYL02","Wyldsap Draught",1,3,"Instant",1,"Particle_Heal","","",False
+"WYL03","Rootwoven Charm",1,1,"StatusEffect",1,"Particle_Wyld","","",False
+"WYL04","Heart of the Old Oak",1,1,"Instant",1,"Particle_Heal","","",False
+"WYL05","Wyldwind Passage",3,3,"ForcedTeleport",1,"Particle_Banish","","",False
+"WYL06","Feast of Ruin",3,3,"GrantHealthForEachBane",3,"Particle_Syphon","Particle_Syphon_Drain","",True
+"WYL07","Whispers of the Worm",3,2,"GrantTemporaryCards",0,"Particle_Rot","","",False
+"WYL08","Barkward",3,3,"FortifySettlement",0,"","","",False
+"WYL09","Rotgold Tithe",4,3,"StealStat",1,"Particle_Battle","","",True
+"WYL10","Creeping Malaise",4,1,"StealStatFromAllPlayers",1,"Particle_GoT","","",False
+"WYL11","Cry of the Banes",4,2,"StatusEffect",0,"Particle_Battle","","",False
+"WYL12","Tangleroot Snare",4,4,"ForcedRetreat",0,"clouds","","",True
+"WYL22","Whispered Blame",4,2,"StealStat",1,"Particle_Battle","","",True
+"WYL13","Brother Fennick",0,1,"StatusEffect",0,"","","",False
+"WYL14","Creedspeaker of the Blighted",0,1,"StatusEffect",0,"","","",False
+"WYL15","Deepwood Reverie",3,3,"GrantTemporaryCards",0,"Particle_AP.Buff","","",False
+"WYL16","Grandmother Vole",0,1,"StatusEffect",0,"","","",False
+"WYL17","Marchers' Ration",1,2,"Instant",1,"Particle_Heal","","",False
+"WYL18","Secrets of the Hollow",4,3,"StealCards",1,"Particle_Wyld","","",False
+"WYL19","The Hollow-Market Fence",0,1,"StatusEffect",0,"","","",False
+"WYL20","The Stonesinger",0,1,"StatusEffect",0,"","","",False
+"WYL21","The Vanished Courier",0,1,"StatusEffect",0,"","","",False
+"WYL23","Warden of the Treeline",0,1,"StatusEffect",0,"","","",False
+"WYL24","Withering Whisper",3,3,"StatusEffect",1,"Particle_Gen.Buff","","",False
+"WYL25","Wormbone Dirk",1,1,"StatusEffect",0,"","","",False
+"WYL26","Bramble Mail",1,3,"StatusEffect",0,"","","",False
+"WYL27","Wayfinder's Bark-Map",1,3,"StatusEffect",0,"Particle_AP.Buff","","",False
+"WYL28","Wyldstone Cache",1,2,"Instant",1,"Particle_Heal","","",False
+"WYL29","Offering Bowl",1,1,"Instant",1,"Particle_Heal","","",False
+"WYL30","Mirefall",3,2,"ForcedTeleport",1,"Particle_Banish","","",False
+"WYL31","Roots Remember",3,2,"ForcedTeleport",0,"Particle_AP.Buff","","",False
+"WYL32","Terror of the Treeline",4,2,"Rout",1,"Particle_Wyld","","",False
+"WYL33","Fingers of the Mire",4,1,"StealEquippedItems",1,"Particle_Wyld","","",False
+"WYL34","Fled at First Howl",4,5000,"LoseEquippedFollowers",1,"Particle_Wyld","","",False
+"WYL35","Heartwood Buckler",1,2,"StatusEffect",0,"","","",False
+"WYL36","Fallen Oak Aegis",1,1,"StatusEffect",0,"","","",False
+"WYL37","Circlet of the New Canopy",1,2,"StatusEffect",0,"","","",False
+"WYL38","Wyldheart Talisman",1,2,"StatusEffect",0,"","","",False
+"WYL39","Blightbrand",1,2,"StatusEffect",0,"","","",False
+"WYL40","Lantern of the Old Roads",1,3,"StatusEffect",0,"","","",False
+"WYL41","Sprig of the First Forest",1,2,"StatusEffect",0,"","","",False
+"WYL42","Hollowash Tincture",1,2,"Instant",1,"Particle_Heal","","",False
+"WYL43","Stonesung Draught",1,2,"Instant",1,"Particle_Heal","","",False
+"WYL44","Emberwine",1,2,"Instant",1,"Particle_Heal","","",False
+"WYL45","The Charm-Seller",0,1,"StatusEffect",0,"","","",False
+"CUSTOMTEST","Custom Dispatch Test",1,0,"DEBUGSpawnKingsGuard",1,"Particle_Wyld","","",False
+"TESTSC","Test: StealCards",4,0,"StealCards",1,"Particle_Wyld","","",False
+"TESTLF","Test: LoseEquippedFollowers",4,0,"LoseEquippedFollowers",1,"Particle_Wyld","","",False
+"TESTSI","Test: StealEquippedItems",4,0,"StealEquippedItems",1,"Particle_Wyld","","",False
+"TESTRT","Test: Rout",4,0,"Rout",1,"Particle_Wyld","","",False
+"TESTFOL","Test: Follower Flood",0,0,"Alchemist",0,"","","",False
+"TESTITM","Test: Item Flood",1,0,"StatusEffect",0,"","","",False
+"TESTCOIN","Test: Follower Passive (Coin Master clone)",0,0,"StatusEffect",0,"","","",False
+"TESTSTONE","Test: Follower Passive (QuestCompleted->SpiritStones)",0,0,"StatusEffect",0,"","","",False
+"TESTCHARM","Test: Follower Passive (SettlementGoldBoost)",0,0,"StatusEffect",0,"","","",False
+"TESTFENCE","Test: Follower Passive (OnLosePrestige->GrantCard)",0,0,"StatusEffect",0,"","","",False
+"TESTPRESTIGE","Test: Spend Prestige Trigger",4,0,"Instant",1,"Particle_Wyld","","",False
+"TESTCOURIER","Test: Follower Passive (Dawn->Wits+1, fixed)",0,0,"StatusEffect",0,"","","",False
+"TESTWARDEN","Test: Follower Passive (KilledCombatOpponent->Prestige)",0,0,"StatusEffect",0,"","","",False
+"TESTCREED","Test: Follower Passive (CombatWoundInflicted->StealHealth)",0,0,"StatusEffect",0,"","","",False
+"WORMBONE","Test: Wormbone Dirk (Tier-2 equip)",1,0,"DEBUGSpawnKingsGuard",1,"Particle_Wyld","","",False
+"TESTFENNICK","Test: Follower Passive (PoisonImmunity)",0,0,"StatusEffect",0,"","","",False
+"TESTBLAME","Test: StealStat (Prestige)",1,0,"StealStat",1,"Particle_Wyld","","",False
+"TESTBUCKLER","Test: StatusEffect Body+1 (equip)",1,0,"StatusEffect",0,"","","",False
+"TESTWITHER","Test: StatusEffect Fight-1, next 2 turns",3,0,"StatusEffect",1,"Particle_Gen.Buff","","",False
+"TESTMAP","Test: StatusEffect Wits+1, next 2 turns",3,0,"StatusEffect",0,"Particle_AP.Buff","","",False
+"ITM27","Oak Spear",1,2,"StatusEffect",0,"","","",False
+"TRK31","Pick Pockets",4,3,"PickPockets",1,"Particle_CoinLoss","","",False
+"CON06","Moon Juice",1,5000,"Instant",1,"Particle_Gen.Buff","","",False
+"TRK34","Armistice",4,2,"PactEffect",1,"","","",False
+"BRW02","Curse of Blood",3,0,"PactEffect",1,"Particle_Curse_Blood","","",False
+"ITM25","Longbow",1,3,"StatusEffect",0,"","","",False
+"TRK99","DEBUG Royal Rising",4,0,"DEBUGSpawnKingsGuard",0,"","","",False
+"TRK03","False Orders",4,2,"FalseOrders",0,"Particle_Reprieve","","",False
+"ITM29","Feathered Helm",1,2,"StatusEffect",0,"","","",False
+"MAG12","Banish",3,2,"ForcedTeleport",1,"Particle_Banish","","",False
+"ITM19","Royal Banner",2,1,"StatusEffect",0,"","","",False
+"ITM44","Reliable Short Sword",1,4,"StatusEffect",0,"","","",False
+"TRK20","Beheaded",4,1,"Beheaded",0,"","","",False
+"ITM10","Wyldfyre Staff",2,1,"StatusEffect",0,"","","",False
+"FOL11","Berserker",0,1,"StatusEffect",0,"","","",False
+"TRK45","Biff's Black Market",4,2,"SecretEncounterSpawnTag",0,"","","",False
+"ITM03","Bane Blade",2,1,"StatusEffect",0,"","","",False
+"FOL03","Warlock",0,1,"StatusEffect",0,"","","",False
+"FOL01","Alchemist",0,1,"Alchemist",0,"","","",False
+"TRK33","Emissary",4,2,"Emissary",0,"Particle_Emissary","","",False
+"TRK44","Roxy's Recruiting",4,2,"SecretEncounterSpawnTag",0,"","","",False
+"ITM20","Ranger's Cloak",1,2,"StatusEffect",0,"","","",False
+"FOL15","Miner",0,1,"StatusEffect",0,"","","",False
+"TRK19","Cat Burglar",4,2,"StealEquippedItems",0,"Particle_CoinLoss","","",False
+"TRK46","Palisade Walls",4,3,"FortifySettlement",0,"","","",False
+"MAG23","Bark Skin",3,3,"StatusEffect",1,"Magic Generic Effect","","",True
+"MAG26","Evil Eye",3,2,"StatusEffect",1,"Particle_Gen.Buff","","",False
+"FOL02","Apothecary",0,1,"StatusEffect",0,"","","",False
+"ITM06","Moon Scythe",2,1,"StatusEffect",0,"","","",False
+"TRK06","Disguise",4,2,"StatusEffect",0,"","","",False
+"MAG17","Dark Influence",3,1,"Instant",0,"Particle_Rot","","",False
+"ITM12","Shining Steel Sword",1,4,"StatusEffect",0,"","","",False
+"ITM31","Bastard Sword",1,2,"StatusEffect",0,"","","",False
+"CON08","Mountain Moss",1,3,"StatusEffect",1,"Particle_Wyld","","",False
+"TRK27","Crooks",4,3,"Crooks",1,"Particle_Battle","","",False
+"ITM24","Spy Glass",1,2,"StatusEffect",0,"","","",False
+"MAG32","Call of the Worm",3,1,"CallOfTheWorm",0,"Particle_Rot","","",False
+"MAG13","Regeneration",3,3,"StatusEffect",1,"Particle_Heal","","",False
+"ITM32","Raven's Beak Dagger",2,1,"StatusEffect",0,"","","",False
+"MAG24","Feral",3,3,"StatusEffect",1,"Particle_Gen.Buff","","",False
+"KING03","Pride's Edge",6,0,"StatusEffect",1,"","","",False
+"ITM48","Reaper's Trident",2,1,"StatusEffect",0,"","","",False
+"ITM08","Royal Pardon",2,1,"StatusEffect",0,"","","",False
+"TRK43","Arson",4,2,"Arson",0,"","","",True
+"TRK32","Welcoming Party",4,2,"ForcedTeleport",0,"Particle_Battle","","",False
+"TRK01","Hoodwinked",4,2,"Stripped",0,"Particle_CoinLoss","","",False
+"TRK29","Agent of Misfortune",4,3,"StatusEffect",0,"Particle_Rot","","",False
+"BRW04","Curse of Fate",3,0,"PactEffect",1,"Particle_Curse_Fate","","",False
+"TRK26","Wandering Circus",4,4,"StealCards",0,"Particle_CardSpill","","",False
+"TRK08","Saboteur",4,3,"StatusEffect",0,"","","",False
+"ITM38","Poisoned Dagger",1,1,"StatusEffect",0,"","","",False
+"MAG05","Immolation",3,3,"Raybeam",0,"Particle_Fire","","",False
+"ITM07","Bane's Claw",2,1,"StatusEffect",0,"","","",False
+"CON05","Brazenberry Ale",1,3,"StatusEffect",0,"Particle_Gen.Buff","","",False
+"FOL16","Spy Master",0,1,"StatusEffect",0,"","","",False
+"MAG18","The Cleansing Wyld",3,2,"Instant",1,"Particle_Wyld","","",False
+"FOL10","Poison Taster",0,1,"StatusEffect",0,"","","",False
+"MAG36","Spirit Seeds",3,1,"WyldSeeds",0,"","","",True
+"PPS001","",5,1,"ForcedRetreat",0,"","","",False
+"ITM30","Chainmail Shirt",1,2,"StatusEffect",0,"","","",False
+"TRK02","Slanderous Toads",4,2,"SlanderousToads",0,"Particle_Reprieve","","",False
+"MAG46","Rotten Fog",3,2,"StatusEffect",0,"","","",False
+"MAG20","Glamour",3,4,"StealCards",1,"Particle_Gen.Buff","","",False
+"MAG11","Aflame",3,2,"StatusEffect",0,"Particle_Fire","","",False
+"MAG06","Syphon",3,1,"GrantHealthForEachBane",3,"Particle_Syphon","Particle_Syphon_Drain","",True
+"TRK23","Plague Bearers",4,2,"PlagueBearers",0,"Particle_Plague","","",False
+"CON11","Blackberry Dust",1,3,"Instant",0,"","","",False
+"CON02","Wyldsap",1,4,"Instant",1,"Particle_Heal","","",False
+"ITM40","Torch",1,3,"StatusEffect",0,"","","",False
+"BRW05","Curse of Skill",3,0,"PactEffect",1,"Particle_Curse_Skill","","",False
+"TRK35","Blood Money",4,2,"StatusEffect",0,"Particle_Buff","","",False
+"ITM50","King's Guard Armour",1,2,"StatusEffect",0,"","","",False
+"ITM23","Hare's Halberd",1,2,"StatusEffect",0,"","","",False
+"TRK25","Allies' Pact",4,3,"PactEffect",0,"Particle_AP-A","","",False
+"FOL05","Apprentice",0,1,"StatusEffect",0,"","","",False
+"ITM18","Heavy Plate Armour",1,2,"StatusEffect",0,"","","",False
+"MAG28","Cursed Lands",3,4,"CursedLands",0,"Particle_Rot","","",False
+"FOL12","Squire",0,1,"StatusEffect",0,"","","",False
+"TRK18","Bounty",4,4,"Bounty",0,"","","",False
+"MAG07","Spirit Strike",3,1,"SpiritStrike",1,"Particle_Spirit_Strike","","",False
+"MAG34","Leech",3,3,"StealStat",4,"Particle_Leech","Particle_Leech_Drain","",False
+"FOL08","Brilliant Fool",0,1,"StatusEffect",0,"","","",False
+"ITM34","Mirror Cape",2,1,"StatusEffect",0,"","","",False
+"ITM02","Hand Cannons",2,1,"StatusEffect",0,"","","",False
+"MAG25","Moonbite",3,2,"Moonbite",1,"Particle_Moon_Night","","",False
+"ITM37","Leather Armour",1,4,"StatusEffect",0,"","","",False
+"MAG21","Blizzard",3,2,"Instant",0,"clouds","","",True

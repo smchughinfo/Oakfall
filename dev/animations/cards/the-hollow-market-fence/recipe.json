@@ -1,0 +1,30 @@
+{
+ "card": "The Hollow-Market Fence",
+ "steps": [
+  {
+   "script": "fx2.py",
+   "args": [
+    "--tag",
+    "final",
+    "--slow",
+    "--desync",
+    "--shaftmod",
+    "0.2",
+    "--twinkle",
+    "0.35",
+    "--spmin",
+    "1",
+    "--spmax",
+    "2",
+    "--spdecay",
+    "1.5",
+    "--sporadic",
+    "0.3",
+    "--selfmod",
+    "0.08",
+    "--aura",
+    "10,28,80,220,0.25,0,0.5,0.35,0.7,0.7"
+   ]
+  }
+ ]
+}

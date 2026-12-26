@@ -1,0 +1,40 @@
+{
+ "card": "Rotgold Tithe",
+ "steps": [
+  {
+   "script": "fx2.py",
+   "args": [
+    "--tag",
+    "final",
+    "--slow",
+    "--desync",
+    "--shaftmod",
+    "0.2",
+    "--twinkle",
+    "0.35",
+    "--spmin",
+    "1",
+    "--spmax",
+    "2",
+    "--spdecay",
+    "1.5",
+    "--sporadic",
+    "0.4",
+    "--selfmod",
+    "0.06",
+    "--aura",
+    "15,32,110,190,0.12,0,0.38,0.18,0.85,1.0",
+    "--glint",
+    "0.12,0.38,0.18,0.85,1.0",
+    "--glintkey",
+    "15,32,100,150",
+    "--glintspan",
+    "0.95",
+    "--glintdist",
+    "0.6",
+    "--glintwidth",
+    "1.2"
+   ]
+  }
+ ]
+}

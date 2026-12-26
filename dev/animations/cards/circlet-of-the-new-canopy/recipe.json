@@ -1,0 +1,37 @@
+{
+ "card": "Circlet of the New Canopy",
+ "steps": [
+  {
+   "script": "fx2.py",
+   "args": [
+    "--tag",
+    "final",
+    "--slow",
+    "--desync",
+    "--pulse",
+    "0.08",
+    "--shaftmod",
+    "0.2",
+    "--twinkle",
+    "0.35",
+    "--shafts",
+    "0.06",
+    "--light",
+    "0.15,0",
+    "--motes",
+    "35",
+    "--motecolor",
+    "0.85,1.0,0.6",
+    "--moteroi",
+    "0.4,0.05,1,0.85",
+    "--roi",
+    "0.0,0.0,0.7,0.8",
+    "--aura",
+    "28,50,40,225,0.4,0,0.55,0.38,0.9,0.78"
+   ]
+  }
+ ],
+ "env": {
+  "FX_LEGACY_RNG": "1"
+ }
+}

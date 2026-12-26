@@ -1,0 +1,30 @@
+{
+ "card": "Lantern of the Old Roads",
+ "steps": [
+  {
+   "script": "fx2.py",
+   "args": [
+    "--tag",
+    "final",
+    "--slow",
+    "--desync",
+    "--shaftmod",
+    "0.2",
+    "--twinkle",
+    "0.35",
+    "--spmin",
+    "1",
+    "--spmax",
+    "2",
+    "--spdecay",
+    "1.0",
+    "--sporadic",
+    "0.5",
+    "--selfmod",
+    "0.1",
+    "--aura",
+    "8,35,80,170,0.5,0,0.7,0.45,0.78,0.65,-1,-1,-1,2,4"
+   ]
+  }
+ ]
+}

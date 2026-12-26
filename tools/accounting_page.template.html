@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oakfall card accounting</title>
+<meta name="claude:search" content="A reading page that compares the 45 Oakfall expansion cards as they exist in the live game against the project's spec file and design manifest. Each card shows the spec value beside the live value with changed words highlighted; cards changed in the latest session are flagged. Tabs switch between the spec and manifest comparisons, and chips filter by field. Also called a diff report or reconciliation sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow reading column; each card is a ruled ledger block, old value above/left, live value below/right. */
+:root {
+  --bg: #f1f4f1;
+  --panel: #ffffff;
+  --ink: #1d2a24;
+  --muted: #5d6c64;
+  --line: #d3dbd5;
+  --moss: #2f6b4a;
+  --moss-soft: #dcebe1;
+  --del-bg: #f6dcd8;
+  --del-ink: #8a2b20;
+  --add-bg: #d3ebd9;
+  --add-ink: #1c5a35;
+  --flag: #a86a12;
+  --flag-soft: #f6e6c6;
+  --font-display: "Alegreya", Georgia, serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #131a16; --panel: #1b2520; --ink: #e5ece7; --muted: #99a89f; --line: #2d3b33;
+    --moss: #6fc08f; --moss-soft: #223a2b;
+    --del-bg: #4a2420; --del-ink: #ffb4a8; --add-bg: #1f4a31; --add-ink: #a9e6c0;
+    --flag: #f0b955; --flag-soft: #3d2e10;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #131a16; --panel: #1b2520; --ink: #e5ece7; --muted: #99a89f; --line: #2d3b33;
+  --moss: #6fc08f; --moss-soft: #223a2b;
+  --del-bg: #4a2420; --del-ink: #ffb4a8; --add-bg: #1f4a31; --add-ink: #a9e6c0;
+  --flag: #f0b955; --flag-soft: #3d2e10;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 var(--font-body); }
+main { max-width: 780px; margin: 0 auto; padding: 28px 16px 64px; display: flex; flex-direction: column; gap: 20px; }
+h1 { font: 700 34px/1.1 var(--font-display); margin: 0; text-wrap: balance; letter-spacing: .2px; }
+.sub { color: var(--muted); margin: 6px 0 0; max-width: 62ch; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.tab { font: 600 15px var(--font-body); padding: 9px 14px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 8px; cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--moss); border-color: var(--moss); color: #fff; }
+:root[data-theme="dark"] .tab[aria-selected="true"], :root:not([data-theme="light"]) .tab[aria-selected="true"] { color: #0f1b14; }
+.tab:focus-visible, .chip:focus-visible, summary:focus-visible { outline: 3px solid var(--moss); outline-offset: 2px; }
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.stat b { display: block; font: 700 28px/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: 14px; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.filters .lbl { color: var(--muted); font-size: 14px; margin-right: 2px; }
+.chip { font: 500 14px var(--font-body); padding: 6px 11px; border-radius: 99px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--moss-soft); border-color: var(--moss); color: var(--moss); font-weight: 600; }
+.chip .n { color: var(--muted); font-variant-numeric: tabular-nums; margin-left: 4px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.card.today { border-color: var(--flag); }
+.card > header { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.card h2 { font: 700 21px/1.2 var(--font-display); margin: 0; }
+.id { font: 500 13px var(--font-mono); color: var(--muted); }
+.tag { font: 600 12px var(--font-body); padding: 2px 8px; border-radius: 99px; background: var(--flag-soft); color: var(--flag); }
+.livebar { margin-left: auto; font: 500 13px var(--font-mono); color: var(--muted); }
+.row { display: grid; grid-template-columns: 112px 1fr; gap: 4px 14px; padding: 12px 16px; border-top: 1px solid var(--line); }
+.row:first-of-type { border-top: 0; }
+.field { font: 600 13px var(--font-body); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; padding-top: 2px; }
+.vals { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.val { display: grid; grid-template-columns: 44px 1fr; gap: 10px; align-items: baseline; }
+.src { font: 600 12px var(--font-mono); color: var(--muted); }
+.txt { overflow-wrap: anywhere; }
+.empty { color: var(--muted); font-style: italic; }
+del, ins { text-decoration: none; padding: 0 2px; border-radius: 3px; }
+del { background: var(--del-bg); color: var(--del-ink); text-decoration: line-through; text-decoration-thickness: 1px; }
+ins { background: var(--add-bg); color: var(--add-ink); font-weight: 500; }
+.clean { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 4px 16px; }
+.clean summary { cursor: pointer; font-weight: 600; padding: 10px 0; }
+.clean ul { margin: 0 0 12px; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 4px 16px; color: var(--muted); font-size: 15px; }
+.none { color: var(--muted); text-align: center; padding: 28px 0; }
+.legend { color: var(--muted); font-size: 14px; display: flex; gap: 14px; flex-wrap: wrap; }
+@media (max-width: 520px) {
+  .row { grid-template-columns: 1fr; }
+  h1 { font-size: 28px; }
+  .livebar { margin-left: 0; width: 100%; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <h1>Oakfall card accounting</h1>
+    <p class="sub">The live game against the spec file and the design manifest, for all 45 Oakfall cards. The live game is the source of truth, so every difference below is a place where a file is out of date.</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Compare the live game against">
+    <button class="tab" role="tab" id="tab-spec" data-tab="spec">Spec file</button>
+    <button class="tab" role="tab" id="tab-manifest" data-tab="manifest">Design manifest</button>
+  </div>
+  <div class="summary" id="summary"></div>
+  <div class="filters" id="filters" aria-label="Filter by field"></div>
+  <div class="legend"><span><del>old file value</del></span><span><ins>live game value</ins></span><span><span class="tag">changed today</span> cards edited in the 2026-12-25 session</span></div>
+  <div id="list"></div>
+  <details class="clean" id="clean"></details>
+</main>
+<script>
+const DATA = /*__DATA__*/[];
+const state = { tab: location.hash === "#manifest" ? "manifest" : "spec", fields: new Set(), todayOnly: false };
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// Word-level diff (longest common subsequence). Returns [oldHtml, newHtml].
+function wordDiff(a, b) {
+  const A = a.split(/(\s+)/).filter(x => x !== ""), B = b.split(/(\s+)/).filter(x => x !== "");
+  const n = A.length, m = B.length;
+  const L = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--)
+    L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  let i = 0, j = 0, ao = "", bo = "";
+  while (i < n && j < m) {
+    if (A[i] === B[j]) { ao += esc(A[i]); bo += esc(B[j]); i++; j++; }
+    else if (L[i + 1][j] >= L[i][j + 1]) { ao += /\S/.test(A[i]) ? "<del>" + esc(A[i]) + "</del>" : esc(A[i]); i++; }
+    else { bo += /\S/.test(B[j]) ? "<ins>" + esc(B[j]) + "</ins>" : esc(B[j]); j++; }
+  }
+  for (; i < n; i++) ao += /\S/.test(A[i]) ? "<del>" + esc(A[i]) + "</del>" : esc(A[i]);
+  for (; j < m; j++) bo += /\S/.test(B[j]) ? "<ins>" + esc(B[j]) + "</ins>" : esc(B[j]);
+  return [ao, bo];
+}
+
+function valHtml(old, nw, field) {
+  if (field === "description" || field === "flavorText" || field === "targetText") return wordDiff(old, nw);
+  return [old === "" ? '<span class="empty">empty</span>' : "<del>" + esc(old) + "</del>", nw === "" ? '<span class="empty">empty</span>' : "<ins>" + esc(nw) + "</ins>"];
+}
+
+function visible() {
+  return DATA.filter(c => c[state.tab].length && (!state.todayOnly || c.today))
+    .map(c => ({ ...c, rows: c[state.tab].filter(d => state.fields.size === 0 || state.fields.has(d.f)) }))
+    .filter(c => c.rows.length);
+}
+
+function render() {
+  for (const t of document.querySelectorAll(".tab")) t.setAttribute("aria-selected", t.dataset.tab === state.tab);
+  const all = DATA.filter(c => c[state.tab].length);
+  const diffs = all.reduce((n, c) => n + c[state.tab].length, 0);
+  const todayCards = all.filter(c => c.today).length;
+  document.getElementById("summary").innerHTML =
+    `<div class="stat"><b>${all.length}</b><span>of ${DATA.length} cards differ</span></div>` +
+    `<div class="stat"><b>${diffs}</b><span>differing values</span></div>` +
+    `<div class="stat"><b>${todayCards}</b><span>of those changed today</span></div>` +
+    `<div class="stat"><b>${DATA.length - all.length}</b><span>cards fully match</span></div>`;
+
+  const counts = {};
+  for (const c of all) for (const d of c[state.tab]) counts[d.f] = (counts[d.f] || 0) + 1;
+  const labels = {}; for (const c of all) for (const d of c[state.tab]) labels[d.f] = d.label;
+  const order = ["description", "costAmount", "costStat", "deckCount", "targetText", "flavorText", "flavorAuthor", "type"];
+  let fh = '<span class="lbl">Show</span>' +
+    `<button class="chip" data-today aria-pressed="${state.todayOnly}">Changed today</button>`;
+  for (const f of order) if (counts[f]) fh += `<button class="chip" data-field="${f}" aria-pressed="${state.fields.has(f)}">${esc(labels[f])}<span class="n">${counts[f]}</span></button>`;
+  document.getElementById("filters").innerHTML = fh;
+
+  const vis = visible();
+  document.getElementById("list").innerHTML = vis.length ? vis.map(c => {
+    const rows = c.rows.map(d => {
+      const [o, n] = valHtml(d.old, d.new, d.f);
+      return `<div class="row"><div class="field">${esc(d.label)}</div><div class="vals">` +
+        `<div class="val"><span class="src">FILE</span><span class="txt">${o}</span></div>` +
+        `<div class="val"><span class="src">LIVE</span><span class="txt">${n}</span></div></div></div>`;
+    }).join("");
+    return `<article class="card${c.today ? " today" : ""}"><header><h2>${esc(c.name)}</h2><span class="id">${esc(c.id)}</span>` +
+      (c.today ? '<span class="tag">changed today</span>' : "") +
+      `<span class="livebar">${esc(c.live.cost)} · deck ${esc(c.live.deck)}</span></header>${rows}</article>`;
+  }).join("") : '<p class="none">No differences match these filters.</p>';
+
+  const clean = DATA.filter(c => !c[state.tab].length);
+  const cl = document.getElementById("clean");
+  cl.innerHTML = `<summary>${clean.length} cards fully match this file</summary><ul>` +
+    clean.map(c => `<li>${esc(c.name)} <span class="id">${esc(c.id)}</span></li>`).join("") + "</ul>";
+}
+
+document.addEventListener("click", e => {
+  const tab = e.target.closest(".tab");
+  if (tab) { state.tab = tab.dataset.tab; state.fields.clear(); history.replaceState(null, "", "#" + state.tab); render(); return; }
+  const chip = e.target.closest(".chip");
+  if (!chip) return;
+  if (chip.hasAttribute("data-today")) state.todayOnly = !state.todayOnly;
+  else { const f = chip.dataset.field; state.fields.has(f) ? state.fields.delete(f) : state.fields.add(f); }
+  render();
+});
+addEventListener("hashchange", () => { state.tab = location.hash === "#manifest" ? "manifest" : "spec"; render(); });
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+ "card": "Feast of Ruin",
+ "steps": [
+  {
+   "script": "fx2.py",
+   "args": [
+    "--tag",
+    "final",
+    "--slow",
+    "--desync",
+    "--shaftmod",
+    "0.2",
+    "--twinkle",
+    "0.35",
+    "--spmin",
+    "1",
+    "--spmax",
+    "2",
+    "--spdecay",
+    "1.0",
+    "--sporadic",
+    "0.5",
+    "--selfmod",
+    "0.35",
+    "--aura",
+    "140,175,90,200,5.0,0,0.55,0.15,0.99,0.7"
+   ]
+  }
+ ]
+}

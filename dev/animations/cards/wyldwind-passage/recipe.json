@@ -1,0 +1,68 @@
+{
+ "card": "Wyldwind Passage",
+ "steps": [
+  {
+   "script": "fx2.py",
+   "args": [
+    "--tag",
+    "step1",
+    "--slow",
+    "--desync",
+    "--shaftmod",
+    "0.2",
+    "--twinkle",
+    "0.35",
+    "--spmin",
+    "1",
+    "--spmax",
+    "2",
+    "--spdecay",
+    "1.5",
+    "--sporadic",
+    "0.3",
+    "--selfmod",
+    "0.06",
+    "--aura",
+    "8,28,60,170,0.1,0,0.5,0.05,1.0,0.8"
+   ]
+  },
+  {
+   "script": "flash.py",
+   "args": [
+    "--src",
+    "step1",
+    "--tag",
+    "step2",
+    "--amp",
+    "0.035",
+    "--ambient",
+    "0.12",
+    "--cx",
+    "0.7",
+    "--cy",
+    "0.12",
+    "--rad",
+    "300",
+    "--smoke",
+    "125,160,30,60",
+    "--smokegain",
+    "1.4"
+   ]
+  },
+  {
+   "script": "storm.py",
+   "args": [
+    "--src",
+    "step2",
+    "--tag",
+    "final",
+    "--flash",
+    "0",
+    "--drift",
+    "0",
+    "--leaflight_at",
+    "8"
+   ]
+  }
+ ]
+}

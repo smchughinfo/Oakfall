@@ -1,0 +1,49 @@
+{
+ "card": "Wyldheart Talisman",
+ "steps": [
+  {
+   "script": "fx2.py",
+   "args": [
+    "--tag",
+    "step1",
+    "--slow",
+    "--desync",
+    "--shaftmod",
+    "0.2",
+    "--twinkle",
+    "0.35",
+    "--spmin",
+    "1",
+    "--spmax",
+    "2",
+    "--spdecay",
+    "1.5",
+    "--sporadic",
+    "0.3",
+    "--selfmod",
+    "0.05",
+    "--aura",
+    "5,28,80,220,0.1,0,0.6,0.15,0.88,0.9",
+    "--aura",
+    "5,30,40,90,0.03,0,0.4,0.1,1,0.95,-1,-1,-1,1,1,0,0.01"
+   ]
+  },
+  {
+   "script": "sparkle.py",
+   "args": [
+    "--src",
+    "step1",
+    "--tag",
+    "final",
+    "--scatter",
+    "4",
+    "--boxes",
+    "0.62,0.2,0.84,0.85",
+    "--gain",
+    "0.9",
+    "--size",
+    "1.1"
+   ]
+  }
+ ]
+}

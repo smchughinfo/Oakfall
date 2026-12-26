@@ -1,0 +1,18 @@
+{
+ "card": "Brother Fennick",
+ "steps": [
+  {
+   "script": "fx.py",
+   "args": [
+    "--tag",
+    "final",
+    "--bloom",
+    "0.14",
+    "--shafts",
+    "0.10",
+    "--motes",
+    "55"
+   ]
+  }
+ ]
+}

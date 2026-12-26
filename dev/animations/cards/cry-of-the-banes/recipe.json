@@ -1,0 +1,26 @@
+{
+ "card": "Cry of the Banes",
+ "steps": [
+  {
+   "script": "fx2.py",
+   "args": [
+    "--tag",
+    "final",
+    "--slow",
+    "--desync",
+    "--sporadic",
+    "0.5",
+    "--shaftmod",
+    "0.2",
+    "--twinkle",
+    "0.35",
+    "--spmin",
+    "1",
+    "--spmax",
+    "2",
+    "--aura",
+    "130,175,80,120,1.8"
+   ]
+  }
+ ]
+}

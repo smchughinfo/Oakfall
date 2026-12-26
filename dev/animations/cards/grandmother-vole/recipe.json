@@ -1,0 +1,43 @@
+{
+ "card": "Grandmother Vole",
+ "steps": [
+  {
+   "script": "fx2.py",
+   "args": [
+    "--tag",
+    "final",
+    "--slow",
+    "--desync",
+    "--shaftmod",
+    "0.2",
+    "--twinkle",
+    "0.35",
+    "--spmin",
+    "1",
+    "--spmax",
+    "2",
+    "--spdecay",
+    "1.5",
+    "--sporadic",
+    "0.4",
+    "--selfmod",
+    "0.04",
+    "--aura",
+    "10,40,15,235,0.1,0,0.83,0.0,0.96,0.55",
+    "--shafts",
+    "0.09",
+    "--shaftflip",
+    "--light",
+    "0.88,0.0",
+    "--roi",
+    "0.4,0.0,1.0,0.8",
+    "--motes",
+    "26",
+    "--motecolor",
+    "1,0.9,0.6",
+    "--moteroi",
+    "0.55,0.0,1.0,0.75"
+   ]
+  }
+ ]
+}

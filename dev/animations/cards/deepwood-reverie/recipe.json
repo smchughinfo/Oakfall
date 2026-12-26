@@ -1,0 +1,36 @@
+{
+ "card": "Deepwood Reverie",
+ "steps": [
+  {
+   "script": "fx2.py",
+   "args": [
+    "--tag",
+    "final",
+    "--slow",
+    "--desync",
+    "--sporadic",
+    "0.5",
+    "--shaftmod",
+    "0.2",
+    "--twinkle",
+    "0.35",
+    "--spmin",
+    "1",
+    "--spmax",
+    "2",
+    "--selfmod",
+    "0.06",
+    "--aura",
+    "110,150,30,170,0.75,0,0.5,0.0,0.85,0.5",
+    "--motes",
+    "26",
+    "--motecolor",
+    "0.8,0.75,1.0",
+    "--moteroi",
+    "0.5,0.0,0.82,0.5",
+    "--roi",
+    "0.5,0.0,0.82,0.5"
+   ]
+  }
+ ]
+}

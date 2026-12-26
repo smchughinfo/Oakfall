@@ -1,0 +1,17 @@
+{
+ "card": "Blightbrand",
+ "steps": [
+  {
+   "script": "fx2.py",
+   "args": [
+    "--tag",
+    "final",
+    "--slow",
+    "--aura",
+    "35,85,60,90,1.0",
+    "--glint",
+    "0.30,0.62,0.0,0.76,0.72"
+   ]
+  }
+ ]
+}

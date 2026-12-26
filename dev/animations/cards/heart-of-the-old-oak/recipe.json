@@ -1,0 +1,36 @@
+{
+ "card": "Heart of the Old Oak",
+ "steps": [
+  {
+   "script": "fx2.py",
+   "args": [
+    "--tag",
+    "final",
+    "--slow",
+    "--desync",
+    "--shaftmod",
+    "0.2",
+    "--twinkle",
+    "0.35",
+    "--spmin",
+    "1",
+    "--spmax",
+    "2",
+    "--spdecay",
+    "1.5",
+    "--sporadic",
+    "0.4",
+    "--selfmod",
+    "0.1",
+    "--aura",
+    "8,32,120,150,0.4,0,0.58,0.4,0.78,0.8",
+    "--motes",
+    "12",
+    "--motecolor",
+    "1,0.7,0.3",
+    "--moteroi",
+    "0.58,0.25,0.8,0.75"
+   ]
+  }
+ ]
+}

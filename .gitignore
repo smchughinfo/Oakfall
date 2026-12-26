@@ -1,0 +1,17 @@
+tools/ArmelloModTool/bin/
+tools/ArmelloModTool/obj/
+tools/ArmelloCustomCards/bin/
+tools/ArmelloCustomCards/obj/
+_install_work/
+backup_*/
+classdata.tpk
+__pycache__/
+*.pid
+*.log
+dev/animations/_build/
+dev/animations/cards/*/frames*/
+dev/captures/
+dev/rig/art_offset_debug/
+dev/rig/art_credit_debug/
+dev/rig/rig.config.json
+dist/
