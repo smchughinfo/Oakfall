@@ -62,7 +62,7 @@ def one(args):
     Image.fromarray(comp(still[...,:3], L)).save(out/"stills"/f"{name}.png", optimize=True)
     fr = [Image.fromarray(comp(pad(f.astype(np.float32)/255)[...,:3], L)) for f in webp_frames(CAP/"animated"/f"{name}.webp")]
     fr[0].save(out/"animated"/f"{name}.webp", save_all=True, append_images=fr[1:], duration=50, loop=0,
-               quality=90, alpha_quality=100, method=4)
+               lossless=True, quality=100, method=4)
     return name
 
 if __name__ == "__main__":

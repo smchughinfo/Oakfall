@@ -77,5 +77,5 @@ if __name__ == "__main__":
             rgb = cv2.cvtColor(np.clip(comp, 0, 255).astype(np.uint8), cv2.COLOR_BGR2RGB)
             im = Image.fromarray(np.dstack([rgb, base[..., 3]])).crop(CROPBOX)
             outs.append(im)
-        outs[0].save(OUT / f"{n}.webp", save_all=True, append_images=outs[1:], duration=FRAME_MS, loop=0, quality=90, alpha_quality=100, method=4)
+        outs[0].save(OUT / f"{n}.webp", save_all=True, append_images=outs[1:], duration=FRAME_MS, loop=0, lossless=True, quality=100, method=4)
         print("wrote", n)
