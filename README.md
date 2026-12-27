@@ -9,7 +9,7 @@ a tired animal — and by morning, the whole Wyldwood knew.**
 
 Two brand-new mechanics headline the set: **Creedspeaker of the Blighted**
 (rot damage immunity + a poison aura that spreads to adjacent players) and
-her counterpart **Brother Fennick** — built as opposing villain/hero
+his counterpart **Brother Fennick** — built as opposing villain/hero
 answers to each other. The rest of the set ranges across new Items,
 Spells, Trickery, and Followers, including three new Follower-only
 mechanics the base game never tried (one of which turned out to expose
