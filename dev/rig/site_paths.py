@@ -7,5 +7,5 @@ from pathlib import Path
 def site_dir() -> Path:
     v = os.environ.get("VIBES_DIR")
     if not v:
-        raise RuntimeError("Set VIBES_DIR to the vibes repo folder (it holds static/old-oak-fell).")
-    return Path(v) / "static" / "old-oak-fell"
+        raise RuntimeError("Set VIBES_DIR to the vibes repo folder (it holds static/oakfall).")
+    return Path(v) / "static" / "oakfall"
