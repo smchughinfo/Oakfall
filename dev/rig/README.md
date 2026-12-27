@@ -38,7 +38,7 @@ Two uses, and almost every script serves both:
 | `open_inventory.py` | Open the hero inventory | yes | yes |
 | `find_card_in_hand.py`, `find_follower_in_party.py` | Zoom a card and match it by its art | yes | yes |
 | `vanity_check.py` | Capture all 45 card images in one long run | yes (long) | |
-| `grant_followers.py`, `set_stat.py` | Give Followers / set a stat (needs a **DEV** plugin build) | | yes |
+| `grant_followers.py`, `set_stat.py` | Give Followers / set a stat (needs a special plugin build, see below) | | yes |
 | `desktop_automation.py` | Screenshot, click, keys, window focus, crop, compare | | yes |
 | `check_armello_window.py` | Check the game window is where the config expects | yes | yes |
 | `status_overlay.py` | On-screen text of what the rig is doing | yes | yes |
@@ -47,6 +47,13 @@ Two uses, and almost every script serves both:
 | `find_art_offset.py`, `verify_art_credit.py` | Match live art / the credit tooltip against references | | yes |
 | `build_*texture*.py`, `build_atlas_sheet.py` | Build card art sheets (no game needed) | | yes |
 | `build_card_check_data.py` | Build the website's card data (needs `VIBES_DIR`) | | yes |
+
+### Plugin build for granting Followers
+
+A plain `DEV` build leaves the Follower hook switched off, and `grant_followers.py` then fails with an
+unconsumed trigger file. Build with
+`-p:DefineConstants=DEV%3BSTATSET_ONLY%3BWITH_FOLLOWERS -o <temp folder>`, copy the DLL into the game's
+`BepInEx/plugins`, and put the release DLL back when you're done.
 
 ## Set it up on your computer
 

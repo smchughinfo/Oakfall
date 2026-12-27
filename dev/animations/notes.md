@@ -87,3 +87,11 @@ New scripts (all overlay on an existing `work/frames_<tag>/` set, exact loops, n
   `flame.py` (additive blue/purple flame tongues + sparks); `orbit.py`/`storm.py` (leaves orbiting a tornado on fitted ellipse rings, CCW).
 fx2.py: `--moteorbit` (smaller = slower), `--motesize`, `--moteexcl x0,y0,x1,y1` (keep particles out of a box), `--starharm`, per-aura param 16 (1 = one unified glow, no per-cluster phases) and 17 (per-aura selfmod); env `FX_ORIG=<file>` renders from an alternate still (stonesinger no-antler, made with an OpenAI masked edit, patch-only).
 Lessons: Sean always wants things calmer (default glows low, sporadic 0.2-0.3); "pulse" = rejected, "light passing over" = liked; whole-card flashes must be tiny; sky/cloud motion and any warp look terrible; particles OK when slow, big, and kept off faces; he judges motion himself, so numbers + one frame check then ask.
+
+## Animated WebP: rectangle artifacts (Brother Fennick, 2026-12-27)
+Faint rectangles in the middle of an animated card came from WebP encoding, not from the frames. By default the
+encoder stores most frames as a changed rectangle pasted over the last one, and with lossy compression its edges
+show. Fix: store whole frames (`kmin=1, kmax=1`) or save lossless (`lossless=True`). Raising quality alone does
+not stop the patching. Sean approved lossless at 960 px for Fennick's website image (about 5 MB).
+NOT yet applied to the scripts: `dev/rig/build_animated_cards.py`, `build_effected.py` and `build_site_images.py`
+still save lossy with patching, so re-running them (the site one especially) would bring the rectangles back.
