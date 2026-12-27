@@ -2,7 +2,7 @@
 """Website card images from the paper-outline cards (captures/effected/paper).
 
   <out>/cards-thumb/<slug>.webp   static, 400 px wide  (table rows, the Fennick/Creedspeaker pair)
-  <out>/cards-large/<slug>.webp   ANIMATED, 960 px wide (the click-to-zoom view), 24 frames @ 50 ms
+  <out>/cards-large/<slug>.webp   ANIMATED, 960 px wide (the click-to-zoom view), 24 frames @ 50 ms, lossless
 
 <slug> is the site's own slug of the card's CURRENT name (data/english.txt), e.g. rootpull, sticky-fingers,
 the same rule /oakfall's JS uses. Usage: python3 build_site_images.py <out dir, e.g. <vibes>/static/oakfall> [--only slug ...]"""
@@ -38,7 +38,7 @@ def one(args):
     h = round(still.height * THUMB_W / still.width)
     still.resize((THUMB_W, h), Image.LANCZOS).save(Path(outdir) / "cards-thumb" / f"{slug}.webp", quality=88, alpha_quality=95, method=5)
     frames = [Image.fromarray(f).resize((LARGE_W, round(f.shape[0] * LARGE_W / f.shape[1])), Image.LANCZOS) for f in webp_frames(PAPER / "animated" / f"{stem}.webp")]
-    frames[0].save(Path(outdir) / "cards-large" / f"{slug}.webp", save_all=True, append_images=frames[1:], duration=50, loop=0, quality=78, alpha_quality=90, method=4)
+    frames[0].save(Path(outdir) / "cards-large" / f"{slug}.webp", save_all=True, append_images=frames[1:], duration=50, loop=0, lossless=True, quality=100, method=6)
     return slug
 
 if __name__ == "__main__":

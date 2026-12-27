@@ -93,5 +93,5 @@ Faint rectangles in the middle of an animated card came from WebP encoding, not 
 encoder stores most frames as a changed rectangle pasted over the last one, and with lossy compression its edges
 show. Fix: store whole frames (`kmin=1, kmax=1`) or save lossless (`lossless=True`). Raising quality alone does
 not stop the patching. Sean approved lossless at 960 px for Fennick's website image (about 5 MB).
-NOT yet applied to the scripts: `dev/rig/build_animated_cards.py`, `build_effected.py` and `build_site_images.py`
-still save lossy with patching, so re-running them (the site one especially) would bring the rectangles back.
+`dev/rig/build_site_images.py` now saves lossless. NOT yet applied: `build_animated_cards.py` and `build_effected.py`
+still save lossy with patching, and the site images are made from their output, so those rectangles carry through.
