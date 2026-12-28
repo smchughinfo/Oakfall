@@ -75,11 +75,14 @@ $StockSha = @{
     "cards.unity3d"        = "a044a3e442352eadd1ac36454091b41d2d543e1503b5de9bb77e6ce969f90cdc"
 }
 function Say($m)  { Write-Host $m }
+# Appends to <Armello>\Oakfall\install.log once that folder exists, so "Send logs" includes failures.
+function Write-Log($m) { if ($script:LogFile -and (Test-Path (Split-Path $script:LogFile))) { Add-Content $script:LogFile ("{0}  {1}" -f (Get-Date -Format s), $m) } }
+trap { Write-Log "ERROR: $_ (line $($_.InvocationInfo.ScriptLineNumber))"; break }
 $script:StepNo = 0; $script:StepTotal = 0
 function Step($m) { if ($script:StepTotal) { $script:StepNo++; $m = "[$($script:StepNo)/$($script:StepTotal)] $m" }; Write-Host "`n==> $m" -ForegroundColor Cyan }
 function Ok($m)   { Write-Host "    OK: $m" -ForegroundColor Green }
 function Warn($m) { Write-Host "    WARNING: $m" -ForegroundColor Yellow }
-function Die($m)  { Write-Host "`nFAILED: $m" -ForegroundColor Red; Write-Host "If you think this is a bug, run installer\send_crash_report.ps1 (optional, sends only what it shows you) and open an issue on the project GitHub page." -ForegroundColor DarkGray; exit 1 }
+function Die($m)  { Write-Log "FAILED: $m"; Write-Host "`nFAILED: $m" -ForegroundColor Red; Write-Host "If you think this is a bug, run installer\send_crash_report.ps1 (optional, sends only what it shows you) and open an issue on the project GitHub page." -ForegroundColor DarkGray; exit 1 }
 
 # ---------------------------------------------------------------- locating Armello
 function Find-Armello {
@@ -129,7 +132,7 @@ function Get-State {
     return $st
 }
 function Save-State($s) { New-Item -ItemType Directory -Path $OakDir -Force | Out-Null; $s | ConvertTo-Json -Depth 5 | Set-Content $StateFile -Encoding UTF8 }
-function Log($m) { if (Test-Path $OakDir) { Add-Content $LogFile ("{0}  {1}" -f (Get-Date -Format s), $m) } }
+function Log($m) { Write-Log $m }
 
 function Assert-GameClosed {
     if (Get-Process -Name armello -ErrorAction SilentlyContinue) { Die "Armello is running. Close it and run this again." }
@@ -190,6 +193,8 @@ function Swap-Files($fromDir, $toDir) {
     }
 }
 
+$PluginRel = "BepInEx\plugins\ArmelloCustomCards.dll"
+
 if ($Disable -or $Enable -or $Uninstall) {
     Assert-GameClosed
     $s = Get-State
@@ -201,7 +206,11 @@ if ($Disable) {
     Confirm-GameClosed "OFF"
     Step "Turning Oakfall OFF"
     Swap-Files $OrigDir $ModDir
-    Set-IniValue $DoorIni "enabled" "false"
+    if ($s.bepinexOwned) { Set-IniValue $DoorIni "enabled" "false" }
+    else {   # their BepInEx and other mods keep running; only our plugin steps aside
+        $plugin = Join-Path $ArmelloPath $PluginRel
+        if (Test-Path $plugin) { Move-Item $plugin (Join-Path $ModDir "ArmelloCustomCards.dll") -Force }
+    }
     $s.enabled = $false; Save-State $s; Log "disabled"
     Ok "Oakfall is OFF. Your original game files are back. Saved games containing Oakfall cards may not load until you turn it back ON."
     exit 0
@@ -211,6 +220,8 @@ if ($Enable) {
     Confirm-GameClosed "ON"
     Step "Turning Oakfall ON"
     Swap-Files $ModDir $OrigDir
+    $parked = Join-Path $ModDir "ArmelloCustomCards.dll"
+    if (Test-Path $parked) { Move-Item $parked (Join-Path $ArmelloPath $PluginRel) -Force }
     Set-IniValue $DoorIni "enabled" "true"
     $s.enabled = $true; Save-State $s; Log "enabled"
     Ok "Oakfall is ON."
@@ -225,7 +236,11 @@ if ($Uninstall) {
     }
     Step "Uninstalling Oakfall"
     # Make sure the ORIGINAL files are the ones in the game.
-    if (-not $s.enabled) { Swap-Files $ModDir $OrigDir; $s.enabled = $true }
+    if (-not $s.enabled) {
+        Swap-Files $ModDir $OrigDir; $s.enabled = $true
+        # Earlier releases switched BepInEx off here even when it was yours; switch it back on.
+        if (-not $s.bepinexOwned -and (Test-Path $DoorIni)) { Set-IniValue $DoorIni "enabled" "true" }
+    }
     foreach ($name in $PatchedFiles.Keys) {
         Copy-Item (Join-Path $OrigDir $name) (Join-Path $ArmelloPath $PatchedFiles[$name]) -Force
     }
@@ -307,8 +322,9 @@ Step "Installing BepInEx 6.0.0-be.793"
 $bepCore = Join-Path $ArmelloPath "BepInEx\core\BepInEx.Unity.IL2CPP.dll"
 $bepExisting = (Test-Path $bepCore) -or (Test-Path (Join-Path $ArmelloPath "winhttp.dll")) -or (Test-Path (Join-Path $ArmelloPath "BepInEx\core"))
 $bepOwned = $true; $bepFiles = @(); $doorWas = $null
+$BepMarker = Join-Path $OakDir "bepinex-is-ours"   # left behind only if an install fails part way
 if ($state -and $state.PSObject.Properties.Name -contains "bepinexOwned") { $bepOwned = [bool]$state.bepinexOwned; $bepFiles = @($state.bepinexFiles); $doorWas = $state.doorstopIgnoreWas }
-elseif ($bepExisting) { $bepOwned = $false }
+elseif ($bepExisting -and -not (Test-Path $BepMarker)) { $bepOwned = $false }
 
 if (-not $bepOwned) {
     $ver = if (Test-Path $bepCore) { (Get-Item $bepCore).VersionInfo.ProductVersion } else { "unknown" }
@@ -337,6 +353,7 @@ if (-not $bepOwned) {
     $bepFiles = @()
     $za = [System.IO.Compression.ZipFile]::OpenRead($zip)
     try { foreach ($e in $za.Entries) { if ($e.Name) { $bepFiles += $e.FullName } } } finally { $za.Dispose() }
+    Set-Content $BepMarker "Oakfall installed this BepInEx."
     Expand-Archive -Path $zip -DestinationPath $ArmelloPath -Force
     Set-IniValue $DoorIni "ignore_disable_switch" "true"
     Set-IniValue $DoorIni "enabled" "true"
@@ -349,8 +366,9 @@ $env:ARMELLO_PATH = $ArmelloPath
 $env:ARMELLO_DATA_DIR = Join-Path $ArmelloPath "armello_Data"
 $env:ARMELLO_MODTOOL_TPK = $P.Tpk
 function Tool { param([string[]]$a)
+    $ErrorActionPreference = "Continue"   # else PS 5.1 aborts on the tool's first stderr line, skipping the message below
     $out = & $P.Tool @a 2>&1
-    if ($LASTEXITCODE -ne 0) { Write-Host ($out -join "`n"); Die "ArmelloModTool $($a[0]) failed (exit $LASTEXITCODE). Your game files were not changed by this step." }
+    if ($LASTEXITCODE -ne 0) { $text = ($out | ForEach-Object { "$_" }) -join "`n"; Write-Host $text; Write-Log $text; Die "ArmelloModTool $($a[0]) failed (exit $LASTEXITCODE). Your game files were not changed by this step." }
     return $out
 }
 $work = Join-Path $OakDir "work"
@@ -412,7 +430,7 @@ while ($todo.Count -gt 0 -or $running.Count -gt 0) {
     foreach ($k in @($running.Keys)) {
         if ($running[$k].HasExited) {
             $code = $running[$k].ExitCode
-            if ($code -ne 0) { Die "Building the art for $k failed (exit $code). Nothing in your game has been changed." }
+            if ($code -ne 0) { Write-Log (Get-Content (Join-Path $artWork "$k.err"), (Join-Path $artWork "$k.out") -Raw -ErrorAction SilentlyContinue); Die "Building the art for $k failed (exit $code). Nothing in your game has been changed." }
             $running.Remove($k); $doneArt++
             $added += "armello_Data\StreamingAssets\ResourceBundles\card_$($k.ToLower())~2048x1536.unity3d"
             Say "    [art $doneArt/$artTotal] $k"
@@ -473,6 +491,7 @@ Save-State ([pscustomobject]@{
     bepinexOwned = $bepOwned; bepinexFiles = @($bepFiles); doorstopIgnoreWas = $doorWas
     addedFiles  = @($added + "BepInEx\plugins\ArmelloCustomCards.dll")
 })
+Remove-Item $BepMarker -Force -ErrorAction SilentlyContinue
 Log "install complete"
 
 Write-Host "`n========== Oakfall is installed ==========" -ForegroundColor Cyan

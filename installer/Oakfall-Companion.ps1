@@ -263,7 +263,7 @@ $browse.add_Click({
 $pathBox.add_TextChanged({ Refresh-All })
 $btnFolder.add_Click({ Start-Process explorer.exe $script:Armello })
 $btnInstall.add_Click({
-    $ok = Run-Installer @() "Installing Oakfall (about 7 minutes - this window stays responsive)..."
+    $ok = Run-Installer @() "Installing Oakfall (usually a minute or a few - this window stays responsive)..."
     if ($ok) { [void][System.Windows.Forms.MessageBox]::Show("Oakfall is installed.`n`nLaunch Armello from Steam as usual.`n`nHeads up: the FIRST launch takes noticeably longer (about a minute on our test PC). BepInEx downloads a few Unity files (so you need to be online) and builds its working files once. Just let it reach the menu - the game does not restart itself. Every launch after that is normal.`n`nWe put an 'Oakfall' link on your desktop. It's optional - come back to it any time to see logs, turn Oakfall on/off, send logs, or uninstall.", "Oakfall") }
     else { [void][System.Windows.Forms.MessageBox]::Show("The install didn't finish. Your game files were not changed unless the log above says otherwise.`n`nOn the Logs tab you can send the logs to the developer, and then open a GitHub issue with the report ID.", "Oakfall"); $tabs.SelectedTab = $tabLogs }
 })

@@ -44,6 +44,12 @@ if (Test-Path $logPath) {
     Write-Host "No BepInEx log found at $logPath - sending your description only."
 }
 
+# The installer's own log holds the error when an install fails.
+$installLog = Join-Path $ArmelloPath "Oakfall\install.log"
+if (Test-Path $installLog) { $logText += "`n===== install.log =====`n" + (Get-Content $installLog -Raw); Write-Host "Found install log: $installLog" }
+$logText = $logText -replace [regex]::Escape($env:USERNAME), "<user>"
+if ($logText.Length -gt 1500000) { $logText = $logText.Substring($logText.Length - 1500000) }
+
 if (-not $Description) {
     $Description = Read-Host "Briefly describe what happened (optional, press Enter to skip)"
 }

@@ -4,7 +4,6 @@ tools/ArmelloCustomCards/bin/
 tools/ArmelloCustomCards/obj/
 _install_work/
 backup_*/
-classdata.tpk
 __pycache__/
 *.pid
 *.log

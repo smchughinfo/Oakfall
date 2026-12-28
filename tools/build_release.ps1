@@ -5,6 +5,7 @@
 .DESCRIPTION
     Package layout (what a user downloads):
       Install Oakfall.cmd          double-click installer (runs installer\install.ps1)
+      Oakfall.cmd                  double-click to open the companion window
       installer\install.ps1        the PowerShell installer (all switches)
       installer\send_crash_report.ps1
       payload\tool\                ArmelloModTool.exe (self-contained, no .NET needed), classdata.tpk,
@@ -67,11 +68,13 @@ Copy-Item (Join-Path $Root "LICENSE") $Out
 if ($BepInExZip) { Copy-Item $BepInExZip "$Out\payload\tool\BepInEx-be793.zip" }
 
 Set-Content "$Out\Install Oakfall.cmd" "@echo off`r`npowershell -NoProfile -ExecutionPolicy Bypass -File `"%~dp0installer\install.ps1`"`r`npause`r`n"
+Set-Content "$Out\Oakfall.cmd" "@echo off`r`nstart `"`" powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"%~dp0installer\Oakfall-Companion.ps1`"`r`n"
 Set-Content "$Out\README.txt" @"
 Oakfall - The Year the Old Oak Fell (45-card Armello expansion), release $Version
 
 INSTALL: close Armello, double-click "Install Oakfall.cmd". It finds Armello through Steam,
 backs up the files it changes, and installs everything. The first Armello launch afterwards is slow.
+Prefer a window? Double-click "Oakfall.cmd".
 
 WINDOWS MAY WARN YOU: this is not code-signed. If you see "Windows protected your PC", choose
 More info > Run anyway. installer\install.ps1 is plain text - read it first if you like.
