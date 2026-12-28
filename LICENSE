@@ -27,5 +27,5 @@ and original artwork (art/) in this repository. It does not cover Armello
 itself or any of its assets - Armello is © League of Geeks. This is an
 unofficial fan project, not affiliated with or endorsed by League of Geeks.
 No proprietary Armello game files are included in this repository; see
-docs/install.md for how the tooling works against your own legally-owned
+documentation/installer.md for how the tooling works against your own legally-owned
 copy of the game instead.

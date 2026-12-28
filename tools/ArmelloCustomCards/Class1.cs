@@ -191,7 +191,7 @@ namespace ArmelloCustomCards
     // DISABLED for the shipped expansion - CUSTOMTEST isn't a real card in
     // this set, this was only ever a proof-of-concept for the dispatch
     // technique itself. Left in place as a documented, reusable pattern -
-    // see docs/for-agents.md.
+    // see documentation/agents/.
     // [HarmonyPatch(typeof(ConsumableCardEffects), "ApplyAllEffects")]
     public static class CustomCardDispatchPatch
     {
@@ -285,7 +285,7 @@ namespace ArmelloCustomCards
     // DISABLED for the shipped expansion - this force-equips TESTWARDEN/
     // TESTCREED/TESTCOURIER/ITM11/TESTBUCKLER on every creature the first
     // time anyone plays a card. It was a testing convenience during card
-    // development (see docs/for-agents.md's "auto-equip pattern"), not
+    // development (see documentation/agents/'s "auto-equip pattern"), not
     // something a player installing this expansion should get - it would
     // silently hand out free gear that has nothing to do with the real
     // 45-card set. Re-enable only for your own dev testing.
