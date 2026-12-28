@@ -10,14 +10,6 @@
     "75,100,60,150,0.24",
     "--bloom",
     "0.035",
-    "--motes",
-    "35",
-    "--motecolor",
-    "0.7,1,0.95",
-    "--moteroi",
-    "0.45,0.2,0.99,0.98",
-    "--moteexcl",
-    "0.66,0.0,0.98,0.58",
     "--slow",
     "--desync",
     "--shaftmod",
@@ -27,11 +19,7 @@
     "--pulse",
     "0.23",
     "--selfmod",
-    "0.048",
-    "--moteorbit",
-    "0.5",
-    "--motesize",
-    "1.8"
+    "0.048"
    ],
    "original": "00_original_no_antler.jpg"
   }

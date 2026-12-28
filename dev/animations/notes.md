@@ -95,3 +95,7 @@ show. Fix: store whole frames (`kmin=1, kmax=1`) or save lossless (`lossless=Tru
 not stop the patching. Sean approved lossless at 960 px for Fennick's website image (about 5 MB).
 All three image scripts (`build_animated_cards.py`, `build_effected.py`, `build_site_images.py`) now save
 animations lossless. The captures rebuilt this way average about 8 MB a card.
+
+## Motes (orbiting specks): use sparingly (2026-12-27)
+The same circling specks on card after card read as one repeated effect. They are now only on Heart of the Old Oak,
+Wayfinder's Bark-Map, Whispers of the Worm and Creedspeaker. Don't add `--motes` to another card without a reason.
