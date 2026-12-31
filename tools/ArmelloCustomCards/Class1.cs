@@ -650,6 +650,45 @@ namespace ArmelloCustomCards
     // playedCardData.TargetBaseCreature for ANY play of WYL33, which doesn't
     // apply the same way once the card targets a tile instead of a creature.
 
+    // +Body equipment: taking it off takes back the Health that putting it on gave.
+    // The game adds Health whenever Body goes up, but when Body goes down it only
+    // trims Health to the new maximum. A wounded hero could therefore gain 1 Health
+    // per unequip/re-equip. At 1 Health, unequipping now kills (intended).
+    // Patches Creature, not BaseCreature, so AI simulations are left alone.
+    [HarmonyPatch(typeof(Creature), nameof(Creature.UnequipCard))]
+    public static class BodyGearUnequipPatch
+    {
+        // Heartwood Buckler, Fallen Oak Aegis, Wyldheart Talisman
+        static readonly HashSet<string> BodyGear = new HashSet<string> { "WYL35", "WYL36", "WYL38" };
+
+        static void Prefix(Creature __instance, Card __0, out (int Body, int Health)? __state)
+        {
+            __state = null;
+            var stats = __instance?.BaseCreatureStats;
+            if (__0 == null || stats == null || !BodyGear.Contains(__0.AssetIdString) || stats.IsDead) return;
+            __state = (stats.Body, stats.Health);
+        }
+
+        static void Postfix(Creature __instance, Card __0, (int Body, int Health)? __state)
+        {
+            if (__state == null) return;
+            try
+            {
+                var stats = __instance.BaseCreatureStats;
+                int bodyLost = __state.Value.Body - stats.Body;
+                // The game may already have trimmed Health to the new Body; only take the rest.
+                int delta = __state.Value.Health - bodyLost - stats.Health;
+                Plugin.Instance?.Log.LogInfo($"ArmelloCustomCards: {__0.AssetIdString} unequipped from {__instance.AssetIdString} - Body {__state.Value.Body}->{stats.Body}, Health {__state.Value.Health}->{stats.Health}, adjusting by {Math.Min(delta, 0)}");
+                if (bodyLost > 0 && delta < 0)
+                    stats.ChangeStatRelative(CreatureStatsType.Health, delta, CreatureHealthChangeSource.BodyChange, CreatureResourceChangeSource.CardEffect, null, __0, true);
+            }
+            catch (Exception ex)
+            {
+                Plugin.Instance?.Log.LogError($"ArmelloCustomCards: BodyGearUnequipPatch failed: {ex}");
+            }
+        }
+    }
+
     // REAL FIX for Terror of the Treeline's Rout-safety bug (2026-11-27).
     // Confirmed live, TWICE independently (a creature routed into a castle
     // tile; separately, routed off the edge of the map into invalid

@@ -47,3 +47,4 @@ These are fixed in the code, and reach players with the next release.
 | **Send logs** doesn't include why an install failed, and a failing patch step shows a raw PowerShell error | paste the red text into a GitHub issue |
 | `send_crash_report.ps1` doesn't hide your Windows user name | use the **Send logs** button instead |
 | No `Oakfall.cmd` to open the window from the download | right-click `installer\Oakfall-Companion.ps1` → **Run with PowerShell** |
+| A wounded hero gains 1 Health each time they unequip and re-equip Heartwood Buckler or Wyldheart Talisman (2 with Fallen Oak Aegis) | don't swap them to heal |

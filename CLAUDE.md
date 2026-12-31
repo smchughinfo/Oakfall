@@ -1,7 +1,7 @@
 # Oakfall
 
 A 45-card fan expansion for Armello: card data and art patched into the player's own copy of the game,
-plus a BepInEx plugin for nine cards.
+plus a BepInEx plugin for 12 cards.
 
 ## Read before changing anything
 

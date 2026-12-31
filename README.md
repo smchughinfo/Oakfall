@@ -50,13 +50,13 @@ Who knew you could make a GUI in PowerShell? Claude, apparently. I had no idea.
 
 ## 2. How it works
 
-We add cards to the game's data. Nine tricky ones get help from a small plugin
+We add cards to the game's data. Twelve tricky ones get help from a small plugin
 ([BepInEx](https://github.com/BepInEx/BepInEx)). The game's code files are never edited.
 
 ```mermaid
 flowchart LR
     c["45 new cards"] --> g["Armello"]
-    p["Little helper plugin<br>for 9 tricky cards"] --> g
+    p["Little helper plugin<br>for 12 tricky cards"] --> g
     g --> y["You play"]
 ```
 
